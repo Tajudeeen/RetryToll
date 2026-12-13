@@ -5,6 +5,7 @@ from coordinator import Coordinator, Blocked
 
 class PaymentTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch("funding.inspect_channel"))
         self.job = Coordinator(":memory:", 1000)
 
     @patch("coordinator.rpc", side_effect=TimeoutError)

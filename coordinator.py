@@ -35,7 +35,7 @@ class Coordinator(Ledger):
         raise Blocked(f"{h} unresolved. No further spending allowed.")
 
     def purchase_once(self, key, provider, work, amount=1000):
-        # Atomically bind the reservation to a hash before the first RPC.
+        # Atomically bind the reservation to a hash before payment dispatch.
         secret = secrets.token_bytes(32)
         h = "0x" + hashlib.sha256(secret).hexdigest()
         self.db.execute("BEGIN IMMEDIATE")
@@ -46,6 +46,8 @@ class Coordinator(Ledger):
                 (key,),
             ).fetchone()
             if not prior:
+                from funding import inspect_channel
+                inspect_channel(provider, amount)
                 if not self.reserve(key, amount):
                     raise Blocked("Budget unavailable or payment outstanding")
                 self.resolve(key, "unknown")

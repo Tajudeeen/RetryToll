@@ -2,6 +2,10 @@
 
 **Verdict.** Worth submitting as a working experiment. The hardest question is why an agency would pay for RetryToll when its runner can already cap spending and reuse results. This run shows a decision the operator can make. It offers no evidence yet that customers value that decision enough to switch.
 
+## Follow-up after the review
+
+The [new capture](evidence/settlement.json) addresses the technical part of the Fiber and CKB objection below. Before purchase the coordinator checks a committed, live CKB funding output. Five Fiber payments match the balance changes at both endpoints. An interrupted hold was cancelled without a debit. Run `python audit.py`. This improves technical evidence while independent supplier adoption and buyer demand remain open. The table preserves the original review.
+
 ## Entry checks
 
 The [announcement](https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371) allows a hosted interface with video of local Fiber functionality. The [public replay](https://retrytoll.sharpcucumber512.chatgpt.site) worked through approval and completion. The [recording](https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4) shows private devnet execution. Keep both accessible alongside the source. The hosted browser simulates purchases. All three nodes belong to the builder.

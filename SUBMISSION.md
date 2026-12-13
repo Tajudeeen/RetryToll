@@ -8,9 +8,11 @@
 
 **Demo video.** The recording above shows local Qwen inference, a private CKB development chain and three Fiber nodes operated by one developer. The narration is synthetic. Both provider services run locally. Prices are experimental. The final attempt uses a guided formula template. No real funds move.
 
+**Follow the money.** Open “Inspect Fiber payments and CKB funding” in the replay. The latest [capture](evidence/settlement.json) uses a fresh run after the video. A worker stopped with a received hold. Cancellation released 1,000 dev shannons with no balance change. The completed repair then moved 3,000 to the model and 2,000 to the verifier over two channels. The same CKB funding outputs stayed live. Both services are builder-operated.
+
 **Testing.** Open the interactive replay. Leave 6,000 selected and start. After two failures, inspect the repeated formula and the three recorded receipts. Keep paused, reopen the job from history, approve and download the patch and report. Try 2,000 to see the budget stop. No wallet or login is needed. The hosted version plays back saved outputs, simulates spend, and stores up to 30 assignments in browser storage. It cannot dispatch payments. See the [local instructions](README.md) for live execution.
 
-**Current scope.** One Python checkout repair, a three-attempt limit, test reuse, human approval, receipts and post-settlement recovery work in the controlled lab. There is no arbitrary repository integration, independent provider adoption or customer pilot. Before expanding, test interrupted holds, compare against simple caching on real agency traces and recruit a provider willing to quote and settle through Fiber.
+**Current scope.** One Python checkout repair, a three-attempt limit, test reuse, human approval, receipts and post-settlement recovery work in the controlled lab. There is no arbitrary repository integration, independent provider adoption or customer pilot. Before expanding, compare against simple caching on real agency traces and recruit a provider willing to quote and settle through Fiber.
 
 ## Quest 2 · Product and commercial evidence
 

@@ -3,6 +3,39 @@
 
 A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.
 
+## Follow the money
+
+Open **Inspect Fiber payments and CKB funding** in the hosted replay. Compare the interrupted hold, approval and completed repair. Expand either provider to match its off-chain receipts with the balance changes on a channel funded on CKB. [Download the capture](evidence/settlement.json) or run `python audit.py` to check it offline.
+
+| Recorded checkpoint | Model received | Verifier received | Payer spent |
+| --- | ---: | ---: | ---: |
+| Interrupted verifier hold, then cancelled | 0 | 0 | 0 |
+| Two unsuccessful repairs | 2,000 | 1,000 | 3,000 |
+| Guided repair approved and verified | 3,000 | 2,000 | 5,000 |
+
+Figures are cumulative changes in dev shannons from the start of this run. The channels had prior activity. Each funding cell holds 600 dev CKB, including reserves. This capacity is separate from the available balance and the assignment cap. Each payment updates channel balances without spending the funding cell. No channel close was tested.
+
+Before a new live purchase, [funding.py](funding.py) compares both nodes' chain hashes with the local CKB genesis and checks the direct channel, liquidity and mirrored balances. It looks up the committed transaction and live native funding output. A failed check prevents invoice creation. The node views are snapshots. Channel state can change after inspection, so the coordinator still reserves the quote before dispatch.
+
+**What Fiber adds.** The verifier can see a received hold before running tests. A delivered report earns a separately settled payment even if the formula fails. A crash before delivery can instead end with a cancelled invoice and a failed payer transfer. The agency can reconcile what each provider earned even when a task spans multiple attempts. A single owner could keep an internal ledger more simply. All nodes here are local and the coordinator is trusted. Participation by independent providers remains a hypothesis.
+
+### Reproduce the capture
+
+After the [lab setup below](#reproduce-in-an-isolated-disposable-linux-x86-64-environment) and [model setup](MODEL.md), run the following from this directory with LAB exported and no other lab running.
+
+```bash
+bash dev.sh bash local_agent.sh --settlement
+python audit.py settlement.json
+```
+
+For recorded model proposals with fresh devnet payments, use `bash dev.sh bash -ec 'python channels.py && python settlement.py'` instead. Both exercises stop a child after a hold arrives, recover it and automatically decline then approve the repair. A new run produces new hashes. The hosted inspector uses the newer Qwen capture. The video, local Python replay and original comparison use the earlier experiment.
+
+The offline audit reruns the oracle and checks five receipt records, cancellation and channel deltas for consistency. It cannot authenticate a private chain. The original RPCs are only available while running a lab.
+
+### Recover a stranded hold
+
+Stop the worker first. For a known undelivered job on the same running disposable lab, use `python recover_hold.py PATH_TO_JOB.sqlite PAYMENT_HASH`. This deliberately cancels a received hold. The command refuses saved work, quote mismatches and unrecognized states. It unlocks the reservation only after the provider confirms cancellation or expiry and the payer confirms failure. A cancelled operation cannot be reused. Start a new assignment for new work. If either side is uncertain, keep the database and investigate.
+
 ## What approval changes
 
 Run `python compare.py` to check the [recorded repair against two automatic policies](JUDGING.md). Reusing one report saved 1,000 dev shannons. Both the cached runner and the approved run finished at 5,000. Pausing at 3,000 let the operator decide whether to spend the last 2,000 needed for this fix.
@@ -57,7 +90,7 @@ LAB="$LAB" bash dev.sh bash -c 'python channels.py && python review.py --cap 400
 The scripted agent repeats a bad rounding fix. The second evaluation reuses the first pair of receipts. Enter n to keep the partial patch. Repeat the command and enter y to approve the final repair. The approval is saved before dispatch. Inspect review.json and review.patch. For the automated equivalent substitute bash verify_review.sh for python review.py --cap 4000 in a clean directory without review.sqlite.
 
 ## Recovery and limits
-The live checkout path stores a hash and reservation before RPC, then saves the provider output before settlement. After a crash, replay queries the original invoice and payer. Only a matching paid invoice and successful zero-fee transfer release the saved work. The recovery_demo.py test exits the child process after settlement but before the local receipt update, resumes, then replays the job. See recovery.log. The separate payment.py smoke test is intentionally outside the assignment budget.
+The live checkout path stores a hash and reservation before the first payment request, then saves the provider output before settlement. After a crash, replay queries the original invoice and payer. Only a matching paid invoice and successful zero-fee transfer release the saved work. The recovery_demo.py test exits the child process after settlement but before the local receipt update, resumes, then replays the job. See recovery.log. The separate payment.py smoke test is intentionally outside the assignment budget.
 
 Serial execution only. An interrupted request before settlement may leave an unresolved hold or an unsent reservation. The coordinator blocks new spending until reconciliation. It cannot restore a lost preimage or automatically repair a missing invoice. Never delete a job database to bypass this safeguard. The demo uses fixed operation IDs for the bundled fixture only. Separate projects require separate databases. No public funds, production wallets or external repositories.
 

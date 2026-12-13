@@ -1,4 +1,4 @@
-# RetryToll | December 13 engineering checkpoint
+# RetryToll | Budgeted checkout repair
 A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.
 
 ## Findings
@@ -25,5 +25,18 @@ bash dev.sh bash run.sh
 
 Setup uses fixed funding waits. Inspect chain.log and 1.log–3.log in the extracted Fiber tests directory if indexing lags. Rebuild a disposable lab for a clean run. Never blindly replay a payment after timeout.
 
-## Limits
-The live runner is sequential and checks the whole round before paying. The SQLite reservation tests cover contention, uncertainty, persistence and terminal states separately. Wiring that ledger to every RPC, durable recovery of invoice secrets, replay prevention and real human approval are open release blockers. A timeout stops the script and may leave a held invoice. Do not run as a production wallet.
+## Review an interrupted assignment
+Run the following in the same shell after setup. Preserve the job database and use the same devnet for restarts.
+
+```bash
+LAB="$LAB" bash dev.sh bash -c 'python channels.py && python review.py --cap 4000'
+```
+
+The scripted agent repeats a bad rounding fix. The second evaluation reuses the first pair of receipts. Enter n to keep the partial patch. Repeat the command and enter y to approve the final repair. The approval is saved before dispatch. Inspect review.json and review.patch. For the automated equivalent substitute bash verify_review.sh for python review.py --cap 4000 in a clean directory without review.sqlite.
+
+## Recovery and limits
+The live checkout path stores a hash and reservation before RPC, then saves the provider output before settlement. After a crash, replay queries the original invoice and payer. Only a matching paid invoice and successful zero-fee transfer release the saved work. The recovery_demo.py test exits the child process after settlement but before the local receipt update, resumes, then replays the job. See recovery.log. The separate payment.py smoke test is intentionally outside the assignment budget.
+
+Serial execution only. An interrupted request before settlement may leave an unresolved hold or an unsent reservation. The coordinator blocks new spending until reconciliation. It cannot restore a lost preimage or automatically repair a missing invoice. Never delete a job database to bypass this safeguard. The demo uses fixed operation IDs for the bundled fixture only. Separate projects require separate databases. No public funds, production wallets or external repositories.
+
+The original replay counts repeated purchases for comparison. Live mode caches identical work, so the replay's modeled savings do not measure additional live savings from pausing. Historical paid.log and live.json describe the first devnet run.

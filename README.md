@@ -1,5 +1,7 @@
 # RetryToll | Budgeted checkout repair
 A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.
+## Run the local coding model
+See [the Qwen experiment](MODEL.md) for the operator approval flow, measured results and verified Fiber receipts. The benchmark below remains a separate scripted control.
 
 ## Findings
 Run `python bench.py` and `python -m unittest -v` with Python 3.11+ and no packages. The local replay rewrites replay.json. Rows show baseline, intervention, and simulated operator override. Costs are modeled shannons, with a fixed 1,000 per operation, two operations per round and zero direct routing fees. Patches are scripted, evaluated against six checkout cases using an independent Decimal oracle. The runner never accepts arbitrary code.

@@ -1,0 +1,64 @@
+{
+  "status": "paused",
+  "paid": 3000,
+  "attempts": [
+    {
+      "strategy": "initial",
+      "model": "0xc50823d9557411c2604a3eccba08862e1468e9d90c94204f9e54162cd93f6b14",
+      "tests": "0x6e60a063c963744c62b1a925d2bde8896a3880468b304f97822f6b538ef2ad45",
+      "raw": "100 * (100 - p) // 100",
+      "expression": "100 * (100 - p) // 100",
+      "total": 1111,
+      "failed": 1000,
+      "examples": [
+        [
+          101,
+          0,
+          101,
+          100
+        ],
+        [
+          101,
+          1,
+          100,
+          99
+        ],
+        [
+          101,
+          2,
+          99,
+          98
+        ]
+      ]
+    },
+    {
+      "strategy": "feedback",
+      "model": "0x9cbc3587912c37eee47ea261db8eac6300ca7ee0359ddcf4a3d76ce4de2b8d07",
+      "tests": "0x6e60a063c963744c62b1a925d2bde8896a3880468b304f97822f6b538ef2ad45",
+      "raw": "100 * (100 - p) // 100",
+      "expression": "100 * (100 - p) // 100",
+      "total": 1111,
+      "failed": 1000,
+      "examples": [
+        [
+          101,
+          0,
+          101,
+          100
+        ],
+        [
+          101,
+          1,
+          100,
+          99
+        ],
+        [
+          101,
+          2,
+          99,
+          98
+        ]
+      ]
+    }
+  ]
+}

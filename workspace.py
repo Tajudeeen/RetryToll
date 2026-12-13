@@ -146,13 +146,13 @@ def start(params):
 
 
 class Console(BaseHTTPRequestHandler):
-    def reply(self, data, status=200):
+    def reply(self, data, status=200, mime=None):
         html = isinstance(data, bytes)
         body = data if html else json.dumps(data).encode()
         self.send_response(status)
         self.send_header(
             "Content-Type",
-            ("text/html" if html else "application/json") + "; charset=utf-8",
+            (mime or ("text/html" if html else "application/json")) + "; charset=utf-8",
         )
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Frame-Options", "DENY")
@@ -164,7 +164,20 @@ class Console(BaseHTTPRequestHandler):
         if self.headers.get("Host") != host:
             return self.send_error(403)
         if self.path == "/":
+            page = (ROOT / "landing.html").read_text()
+            if mode == "devnet":
+                page = page.replace("Interactive replay · No wallet or real funds needed",
+                                    "Example only · Workspace runs local devnet payments")
+            return self.reply(page.encode())
+        if self.path in ("/workspace/", "/workspace"):
             return self.reply((ROOT / "console.html").read_bytes())
+        if self.path in ("/payments/", "/payments"):
+            from pages import payments
+            return self.reply(payments().encode())
+        if self.path == "/retrytoll.svg":
+            return self.reply((ROOT / "retrytoll.svg").read_bytes(), mime="image/svg+xml")
+        if self.path == "/settlement.json":
+            return self.reply((ROOT / "evidence/settlement.json").read_bytes(), mime="application/json")
         if self.path != "/jobs":
             return self.send_error(404)
         with LOCK:

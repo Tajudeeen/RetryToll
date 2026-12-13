@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetryToll · Spending limits for coding agents</title>
+<meta name="description" content="Set a repair budget, inspect Fiber payments and decide whether another attempt is worth it. Try a recorded coding task without a wallet.">
+<link rel="icon" href="/retrytoll.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#11172e;--sub:#4a5572;--blue:#373bde;--line:#dfe3f0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font:16px/1.6 "Inter","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #8087ff;outline-offset:4px}
+.wrap{width:min(1140px,90%);margin:auto}
+.row,nav,.brand,.actions,.links{display:flex;align-items:center;gap:20px}
+.row,nav{justify-content:space-between}
+.brand{font-size:24px;font-weight:800;letter-spacing:-1.2px;gap:9px}
+.brand img{width:39px;height:39px}
+nav{min-height:80px;font-size:14px;font-weight:600}
+.links{color:var(--sub);gap:32px}
+.links a:hover,footer a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;border-radius:10px;background:var(--blue);color:#fff;border:1px solid transparent;padding:14px 22px;font-size:15px;font-weight:650;transition:transform .18s,background .18s}
+.btn:hover{transform:translateY(-2px);background:#2a30b9}
+.btn span{font-size:20px;line-height:1}
+nav .btn{padding:10px 17px;font-size:14px}
+.hero{border-block:1px solid var(--line);background:radial-gradient(ellipse at 82% 38%,#cbcaff 0,transparent 43%),radial-gradient(ellipse at 90% 110%,#c3f5ee,transparent 45%),linear-gradient(110deg,#f8faff,#eef1ff);position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#6874d444 .9px,transparent 1px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent 28%,black 85%);z-index:-1}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:6%;align-items:center;padding:76px 0 82px}
+.eyebrow{font:700 12px/1.5 ui-monospace,monospace;color:var(--blue);letter-spacing:.11em;text-transform:uppercase}
+.eyebrow:before{content:"";display:inline-block;width:21px;height:3px;vertical-align:middle;background:currentColor;margin-right:10px}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.058em;line-height:1.04;font-weight:750}
+h1{font-size:clamp(49px,5.25vw,74px);margin:20px 0 22px}
+h1 span{color:var(--blue);display:block}
+p{color:var(--sub)}
+.intro{font-size:18px;max-width:510px}
+.actions{margin:30px 0 16px;gap:12px;flex-wrap:wrap}
+.secondary{color:var(--ink);background:white;border-color:#d6dcec}
+.secondary:hover{background:#f5f6ff}
+.note{font-size:13px}
+.panel{position:relative;background:#131b38;border:1px solid #313e65;border-radius:24px;padding:26px 29px;color:white;box-shadow:0 22px 46px -19px #10194380,0 0 0 7px #ffffff60;max-width:475px;width:100%;margin:auto}
+.panel:before,.panel:after{content:"";height:1px;width:50vw;position:absolute;background:linear-gradient(90deg,transparent,#717dee);top:63%;right:100%;max-width:130px;z-index:-1}
+.panel:after{left:100%;top:30%;transform:rotate(180deg)}
+.panel .row{font-size:14px;font-weight:600}
+.state{color:#ffda9d;background:#493936;padding:5px 10px;border-radius:7px;font:600 12px/1.4 ui-monospace,monospace}
+#meter{width:min(94%,330px);display:block;margin:6px auto -6px}
+#arc{transition:stroke-dasharray .45s ease}
+.panel p{color:#c2ccea;font-size:14px;line-height:1.48}
+.panel h3{font-size:19px;letter-spacing:-.03em;margin-bottom:5px}
+.decision{border-top:1px solid #35436a;padding-top:18px}
+.panel .actions{margin:19px 0 0;gap:10px}
+.panel button{flex:auto;background:#283555;color:white;border:1px solid #455376;min-height:44px;border-radius:9px;font-size:14px;font-weight:650}
+.panel button:first-child{background:#8af5d9;color:#112640;border-color:transparent}
+.panel button:hover{filter:brightness(1.1)}
+[hidden]{display:none!important}
+section.wrap{padding:76px 0}
+h2{font-size:clamp(34px,3.6vw,48px);margin:13px 0 34px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+article{padding:26px;border:1px solid var(--line);border-radius:18px}
+article b{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:#eef0ff;color:var(--blue);border-radius:12px;font:700 16px ui-monospace,monospace}
+article h3{font-size:21px;letter-spacing:-.035em;margin:18px 0 6px}
+article p,details p{font-size:15px}
+.proof{background:#121932;color:white;border-radius:22px;padding:42px;display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:9%}
+.proof h2{font-size:35px;margin-bottom:16px}.proof p{color:#c8d2ef}.proof .eyebrow{color:#92f3d8}
+.proof a{display:inline-block;color:#9ff9e3;margin-top:18px;font-weight:600}
+.proof .row{padding:15px 0;border-bottom:1px solid #35405e;font-size:15px}.proof b{font-size:22px;letter-spacing:-.04em}
+details{border-top:1px solid var(--line);padding:19px 0}
+summary{font-weight:650;cursor:pointer;font-size:18px}
+details p{max-width:735px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:28px 0;background:#f8f9fc}
+footer .row{flex-wrap:wrap}footer .links{font-size:14px}
+@media(max-width:950px){.split{gap:4%;padding:54px 0}.panel{padding:21px}.links{gap:16px}h1{font-size:48px}.intro{font-size:16px}.actions .btn{padding:12px 15px;font-size:14px}.proof{padding:30px}}
+@media(max-width:780px){.split,.cards,.proof{grid-template-columns:1fr;gap:22px}.split{gap:38px;padding:43px 0}.panel{margin:0;max-width:100%}nav{min-height:70px}nav .links{display:none}nav .btn{font-size:13px;padding:9px 12px;gap:8px}.brand{font-size:21px;gap:7px}.brand img{width:34px;height:34px}h1{font-size:clamp(39px,9.8vw,60px);margin:15px 0 18px}.actions{margin-top:23px}.panel:before,.panel:after{display:none}section.wrap{padding:48px 0}h2{margin-bottom:23px}.proof{padding:24px}.proof h2{font-size:30px}.cards{gap:12px}article{padding:20px}.panel .row{gap:6px;font-size:13px}footer .links{flex-wrap:wrap}.panel{padding:19px}#meter{max-width:290px}}
+@media(max-width:370px){nav .btn{padding:8px;font-size:12px}.brand{font-size:19px}.brand img{width:29px;height:29px}.panel button{font-size:13px}.actions .btn{padding:11px;font-size:13px;gap:7px}h1{font-size:35px}.eyebrow{font-size:10px}.panel{padding:15px}.state{font-size:11px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="/"><img src="/retrytoll.svg" alt="">RetryToll</a>
+<div class="links"><a href="#steps">How it works</a><a href="#settlement">Fiber payments</a><a href="#questions">FAQ</a></div>
+<a class="btn" href="/workspace/" id="enter">Open workspace <span>↗</span></a>
+</nav></header>
+<main>
+<div class="hero"><div class="wrap split">
+<div>
+<div class="eyebrow">Budget control for coding agents</div>
+<h1>Two fixes failed.<span>Pay for a third?</span></h1>
+<p class="intro">RetryToll lets you cap spending on a coding task, see what each attempt cost and decide whether your agent should try again.</p>
+<div class="actions"><a class="btn" href="/workspace/">Try a repair <span>→</span></a><a class="btn secondary" href="#steps">How it works</a></div>
+<p class="note" id="scope">Interactive replay · No wallet or real funds needed</p>
+</div>
+<div class="panel" aria-label="Interactive budget example">
+<div class="row"><span>checkout.py</span><span id="state" class="state">Awaiting approval</span></div>
+<svg id="meter" viewBox="0 0 320 189" role="img" aria-label="Example budget, in dev shannons">
+<defs><linearGradient id="scale"><stop stop-color="#828aff"/><stop offset="1" stop-color="#7ff6d6"/></linearGradient></defs>
+<g fill="none" stroke-width="15" stroke-linecap="round"><path d="M29 151a131 131 0 0 1 262 0" stroke="#303d63"/>
+<path id="arc" d="M29 151a131 131 0 0 1 262 0" stroke="url(#scale)" pathLength="6000" stroke-dasharray="3000 6000"/></g>
+<g fill="white" text-anchor="middle" font-family="Arial,sans-serif"><text font-size="13" x="160" y="89" fill="#b7c6eb">SPENT</text><text id="spent" x="160" y="133" font-size="45" font-weight="700" letter-spacing="-2">3,000</text><text x="160" y="157" fill="#b7c6eb" font-size="14">of 6,000 dev shannons</text></g></svg>
+<div class="decision" aria-live="polite">
+<h3 id="question">Approve one more attempt?</h3>
+<p id="answer">Two proposals and one test report cost 3,000. A guided retry can spend up to 2,000 more.</p></div>
+<div class="actions"><button id="approve">Approve retry</button><button id="pause">Stay paused</button><button id="reset" hidden>Reset example ↻</button></div>
+</div></div></div>
+<section class="wrap" id="steps">
+<div class="eyebrow">How it works</div>
+<h2>One task. One spending limit.</h2>
+<div class="cards">
+<article><b>01</b><h3>Set the budget</h3><p>Try a checkout rounding fix. Choose 2,000 for one round or 6,000 to see the approval step. Each new round needs room for a proposal and a test.</p></article>
+<article><b>02</b><h3>Review the failed tests</h3><p>The agent sends the same wrong formula twice. It pays for both proposals, but reuses the first test report. You can see the failures before deciding.</p></article>
+<article><b>03</b><h3>Choose the next move</h3><p>Leave the job paused or approve a guided retry within the original limit. Download the final patch and an itemized report when the repair passes.</p></article>
+</div></section>
+<div class="wrap proof" id="settlement"><div>
+<div class="eyebrow">Fiber Network on CKB</div>
+<h2>Where did the money go?</h2>
+<p>In our private lab, two channels funded on CKB carried five off-chain payments. The model earned a fee for each valid formula. The verifier earned a fee for each new report, even when tests failed.</p>
+<a href="/payments/" id="evidence">Inspect the recorded payments →</a></div>
+<div><p>Completed repair · Dev shannons</p><div class="row">Model · 3 proposals <b>3,000</b></div><div class="row">Verifier · 2 reports <b>2,000</b></div><div class="row">Unspent budget <b>1,000</b></div></div></div>
+<section class="wrap" id="questions"><div class="eyebrow">Common questions</div><h2>Before you start</h2>
+<details><summary>Can I connect my own repository?</summary><p>The current demo is limited to one Python checkout task. It cannot run your code or limit API charges outside RetryToll.</p></details>
+<details><summary>Does the example spend money?</summary><p>The example on this page is a simulation. The public workspace replays recorded model outputs and payment receipts. The private lab uses development assets. All nodes are operated by the builder.</p></details>
+<details><summary>Does approval save money?</summary><p>In this run, reusing a report avoided a 1,000-shannon charge. Both the automatic cached runner and the approved repair cost 5,000. Pausing lets you decline the next purchase, which also leaves this task unfinished.</p></details>
+<details><summary>What is a shannon?</summary><p>One CKB contains 100 million shannons. The amounts here are experimental prices for a private development network.</p></details>
+<div class="actions"><a href="/workspace/" class="btn">Open workspace <span>→</span></a></div>
+</section>
+</main>
+<footer><div class="wrap row"><a class="brand" href="/"><img src="/retrytoll.svg" alt="">RetryToll</a><div class="links"><a href="/retrytoll.svg" download>Download logo</a><a href="https://github.com/Tajudeeen/RetryToll">GitHub ↗</a><a href="https://github.com/Tajudeeen/RetryToll/blob/main/README.md">Documentation ↗</a></div></div></footer>
+<script>
+const el=id=>document.getElementById(id);
+const hash=location.hash.slice(1);
+if(/^[a-f0-9]{8}(?:[a-f0-9]{4})?$/i.test(hash)) location.replace("/workspace/#"+hash);
+function decide(choice){
+  const approved=choice==="approve", initial=choice==="reset";
+  el("spent").textContent=approved?"5,000":"3,000";
+  el("arc").setAttribute("stroke-dasharray",approved?"5000 6000":"3000 6000");
+  el("state").textContent=initial?"Awaiting approval":approved?"Verified":"Paused";
+  el("question").textContent=initial?"Approve one more attempt?":approved?"All 1,111 checks passed":"The repair stays unfinished";
+  el("answer").textContent=initial?"Two proposals and one test report cost 3,000. A guided retry can spend up to 2,000 more.":approved?"The guided fix cost 2,000 more. You have 1,000 left and can download the patch in the full replay.":"You kept 3,000 available. No further work was purchased. You can still approve the guided retry.";
+  el("approve").hidden=approved;
+  el("pause").hidden=!initial;
+  el("reset").hidden=initial;
+  el(approved?"reset":"approve").focus({preventScroll:true});
+}
+for(const key of ["approve","pause","reset"])el(key).onclick=()=>decide(key);
+</script>
+</body></html>

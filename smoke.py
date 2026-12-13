@@ -10,8 +10,14 @@ with sync_playwright() as p:
     )
     page = b.new_page(viewport={"width": 390, "height": 844})
     page.on("pageerror", lambda e: print(str(e), flush=True))
-    page.goto("http://127.0.0.1:8765")
+    page.goto(os.environ.get("RETRYTOLL_URL", "http://127.0.0.1:8765"))
     page.set_default_timeout(45000)
+    page.locator("#pause").click()
+    assert page.locator("#state").inner_text() == "Paused"
+    page.locator("#approve").click()
+    assert page.locator("#spent").text_content() == "5,000"
+    page.locator("#reset").click()
+    page.get_by_text("Try a repair", exact=False).click()
     page.locator("#cap").fill("6000")
     page.locator("#start").click()
     page.locator("[data-act=leave]").click()
@@ -19,6 +25,14 @@ with sync_playwright() as p:
     page.locator("[data-act=approve]").click()
     page.locator("[data-act=patch]").wait_for()
     page.reload()
+    page.locator("[data-act=patch]").wait_for()
+    original = page.url
+    page.get_by_text("Payments",exact=True).click()
+    page.get_by_text("Interrupted hold",exact=True).click()
+    page.get_by_text("At approval",exact=True).click()
+    page.locator("#back").click()
+    assert page.url == original
+    page.locator("[data-act=patch]").wait_for()
     for action in ("report", "patch"):
         with page.expect_download() as d:
             page.locator("[data-act=" + action + "]").click()

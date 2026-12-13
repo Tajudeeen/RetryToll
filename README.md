@@ -5,7 +5,7 @@ A local experiment for an agency deciding whether to pay for the next coding att
 
 ## Try the workspace
 
-Start with **Full run**. When two fixes fail, check the amount available and approve or leave the job paused. **Run history** reopens stored assignments. **Payments** opens the full earlier capture on the hosted page. **Compare costs** includes reviewer time and uses only the amounts you enter. See the [pilot protocol](PILOT.md) for what constitutes a fair comparison.
+On the [homepage](https://retrytoll.sharpcucumber512.chatgpt.site/), try pausing or approving the example. Open the [workspace](https://retrytoll.sharpcucumber512.chatgpt.site/workspace/) and choose **Full run**. When two fixes fail, check the amount available and approve or leave the job paused. **Run history** reopens stored assignments. **Payments** opens the full earlier capture on the hosted page. **Compare costs** includes reviewer time and uses only the amounts you enter. See the [pilot protocol](PILOT.md) for what constitutes a fair comparison.
 
 ## Separate verifier process
 
@@ -15,7 +15,7 @@ Run `python audit.py evidence/provider-run.json` for the newer [separate-process
 
 ## Follow the money
 
-Open **Inspect Fiber payments and CKB funding** in the hosted replay. Compare the interrupted hold, approval and completed repair. Expand either provider to match its off-chain receipts with the balance changes on a channel funded on CKB. [Download the capture](evidence/settlement.json) or run `python audit.py` to check it offline.
+Open [Payments](https://retrytoll.sharpcucumber512.chatgpt.site/payments/) from the workspace. Compare the interrupted hold, approval and completed repair. Expand either provider to match its off-chain receipts with the balance changes on a channel funded on CKB. [Download the capture](evidence/settlement.json) or run `python audit.py` to check it offline.
 
 | Recorded checkpoint | Model received | Verifier received | Payer spent |
 | --- | ---: | ---: | ---: |

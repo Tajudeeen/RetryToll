@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">RetryToll</title>
+  <rect width="64" height="64" rx="17" fill="#373BDE"/>
+  <path d="M14 12h22a15 15 0 0 1 4 29.45L51 53H38L20 33h16a6 6 0 1 0 0-12H14Z" fill="#fff"/>
+  <path d="M10 36l8-10 8 10h-4v16h-8V36Z" fill="#7FF6D6"/>
+</svg>

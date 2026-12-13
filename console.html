@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RetryToll · Agent spending controls</title>
+<link rel="icon" href="/retrytoll.svg"><title>RetryToll · Agent spending controls</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#131b31;--muted:#57637a;--line:#dde3ee;--blue:#344cdb;--paper:#f5f7fb}
@@ -26,15 +26,11 @@ button:disabled{cursor:wait;opacity:.68}
 #mode,.tag{border-radius:7px;color:#3047c0;background:#edf1ff;padding:6px 10px}
 #mode:before{content:"";display:inline-block;background:currentColor;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
 main{min-height:calc(100vh - 195px);padding:28px 0 48px}
-.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 79% 70%,#263d8a,transparent 42%),linear-gradient(115deg,#11172a,#141f45);color:white;padding:38px 44px;border-radius:20px;overflow:hidden}
-.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff42 1px,transparent 1px) 0 0/16px 16px;mask-image:linear-gradient(90deg,transparent 43%,black);z-index:-2}
-.hero>svg{position:absolute;width:45%;height:100%;right:1%;top:0;z-index:-1}
 .eyebrow{color:#a5baff;text-transform:uppercase;letter-spacing:.14em}
 h1,h2,h3,p{margin:0 0 12px}
 h1,h2,h3{line-height:1.14;letter-spacing:-.04em}
 h1{font-size:clamp(34px,4vw,54px);margin:12px 0 14px;line-height:1.03}
 h1 span{color:#adbbff}
-.hero p{max-width:53%;color:#d1d9ee;font-size:16px;margin-bottom:0}
 h2{font-size:23px}h3{font-size:18px}
 .toolbar{margin:26px 0 16px}.toolbar h2{font-size:25px;margin:0}
 #history{font-size:14px;min-width:180px}
@@ -82,44 +78,38 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
 #splash .brand{color:white;font-size:32px}#splash .logo{width:48px;height:48px}
 @keyframes fade{to{opacity:0;visibility:hidden}}
 [hidden]{display:none!important}
-@media(max-width:870px){.grid{grid-template-columns:1fr 1fr;gap:14px}section{padding:18px}.hero{padding:28px}.hero p{max-width:59%}nav{padding:14px 0}.tabs{order:3;width:100%}.tabs button{flex:1}.foot{justify-content:start}}
-@media(max-width:700px){.grid{display:block}.hero{padding:24px 20px}.hero>svg{width:46%;height:118px;right:-4%;top:5px;opacity:.5}.hero h1{font-size:clamp(29px,7.6vw,38px);max-width:83%;margin-top:18px}.hero p{font-size:14px;max-width:100%}.eyebrow{font-size:10px}.tabs button{padding:6px;font-size:13px}.brand{font-size:19px}#mode{font-size:11px}.toolbar h2{font-size:21px}#history{min-width:0;width:47%;padding:8px;font-size:13px}main{padding:16px 0}.toolbar{margin:20px 0 12px}section,#proof{padding:17px}#stages button{flex:auto;font-size:13px;padding:7px}.links{gap:13px}.foot .brand{width:100%}pre{font-size:13px}.hero:after{opacity:.45}h2{font-size:21px}.foot{gap:7px}.hero h1 span{display:block}}
+@media(max-width:870px){.grid{grid-template-columns:1fr 1fr;gap:14px}section{padding:18px}nav{padding:14px 0}.tabs{order:3;width:100%}.tabs button{flex:1}.foot{justify-content:start}}
+@media(max-width:700px){.grid{display:block}.eyebrow{font-size:10px}.tabs button{padding:6px;font-size:13px}.brand{font-size:19px}#mode{font-size:11px}.toolbar h2{font-size:21px}#history{min-width:0;width:47%;padding:8px;font-size:13px}main{padding:16px 0}.toolbar{margin:20px 0 12px}section,#proof{padding:17px}#stages button{flex:auto;font-size:13px;padding:7px}.links{gap:13px}.foot .brand{width:100%}pre{font-size:13px}h2{font-size:21px}.foot{gap:7px}}
 .jump{display:none}
 @media(max-width:700px){.jump{display:inline-block;color:#c7d6ff;font-size:14px;font-weight:600;margin-top:14px}.tabs button{flex:1 0 auto}.money input{scroll-margin:130px}}
-@media(max-width:375px){.tabs button{font-size:12px;padding:4px}.hero{padding:20px 15px}.hero h1{font-size:25px;max-width:100%}.hero>svg{width:32%;top:-10px;right:-3%}.hero p{font-size:14px}.eyebrow{font-size:9px}.toolbar h2{font-size:17px}.toolbar{gap:6px}#history{width:44%;font-size:12px}.brand{font-size:17px}#mode{padding:5px 7px}.money input{padding-right:108px;font-size:22px}.money span{font-size:12px}.choices button{font-size:13px}}
+@media(max-width:375px){.tabs button{font-size:12px;padding:4px}.eyebrow{font-size:9px}.toolbar h2{font-size:17px}.toolbar{gap:6px}#history{width:44%;font-size:12px}.brand{font-size:17px}#mode{padding:5px 7px}.money input{padding-right:108px;font-size:22px}.money span{font-size:12px}.choices button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#splash{display:none}*{transition:none!important}}
+ .logo{background:none;padding:0}
+.tabs a{font-weight:600;color:var(--muted);font-size:14px;padding:10px 13px;text-decoration:none;border-radius:9px}
+.tabs a:hover,.tabs a[aria-current=page]{background:#eef1ff;color:var(--blue)}
+.workspaceHead{padding:20px 0 8px}
+.workspaceHead h1{font-size:clamp(32px,4vw,45px)}
+.workspaceHead p{color:var(--muted);max-width:620px}
+.workspaceHead .eyebrow,.jump{color:var(--blue)}
+.resume{margin-bottom:16px;color:#2339b0;background:#ecefff;border-color:#c8cffd}
+@media(max-width:870px){.tabs{justify-content:space-between}.tabs a,.tabs button{flex:auto;text-align:center;padding:8px 4px;font-size:13px}}
+@media(max-width:450px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs a,.tabs button{font-size:14px}.workspaceHead{padding:6px 0}.toolbar{margin-top:14px}}
 </style>
-<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
-<symbol id="mark" viewBox="0 0 32 32"><path d="M6 12a11 11 0 1 1 2 12M6 4v9h9" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 12h4v11h-4z" fill="currentColor"/></symbol>
-</defs></svg>
-<div id="splash" aria-hidden="true"><span class="brand"><svg class="logo"><use href="#mark"/></svg>RetryToll</span></div>
+<div id="splash" aria-hidden="true"><span class="brand"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</span></div>
 <header><nav>
-<a class="brand" href="./"><svg class="logo"><use href="#mark"/></svg>RetryToll</a>
-<div class="tabs"><button onclick="home()" aria-current="true">Workspace</button><button id="network" hidden onclick="networkView()">Payments</button><button onclick="$('pilot').showModal()">Compare costs</button></div>
+<a class="brand" href="/"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</a>
+<div class="tabs"><a href="/">Overview</a><a href="/workspace/" aria-current="page">Workspace</a><a href="/payments/">Payments</a><button onclick="$('pilot').showModal()">Compare costs</button></div>
 <span id="mode">Connecting…</span></nav></header>
 <main>
-<div class="hero" id="hero">
-<div class="eyebrow">AI agent budget control</div>
-<h1>Give your agent<br><span>a spending limit.</span></h1>
-<p>Set a budget for a coding task. When two fixes fail, review what you paid for before approving another attempt.</p><a class="jump" href="#cap" onclick="event.preventDefault();$('cap').scrollIntoView({block:'center'});$('cap').focus({preventScroll:true})">Set your budget ↓</a>
-<svg viewBox="0 0 500 285" aria-hidden="true">
-<defs>
-<linearGradient id="edge"><stop stop-color="#6177ef"/><stop offset=".46" stop-color="#2038bd"/><stop offset=".53" stop-color="#6585ff"/><stop offset="1" stop-color="#2336b0"/></linearGradient>
-<linearGradient id="face" x2=".85" y2="1"><stop stop-color="#94beff"/><stop offset=".6" stop-color="#4661ff"/><stop offset="1" stop-color="#3744db"/></linearGradient>
-<g id="layer"><path d="M-120 0v18q0 6 9 11L-9 82Q0 87 9 82L111 29Q120 24 120 18V0" fill="url(#edge)" stroke="#819aff"/>
-<path d="M-112 -9L-10 -62Q0 -67 10 -62L112 -9Q129 0 112 9L10 62Q0 67 -10 62L-112 9Q-129 0 -112 -9" fill="url(#face)" stroke="#c7d7ff" stroke-width="1.7"/>
-<path d="M-90 29l20 10m6 3 6 3" fill="none" stroke="#9bfce2" stroke-width="4" stroke-linecap="round"/></g></defs>
-<g stroke="#789bff" stroke-width="1.4" fill="none"><path d="M0 132l75 39 68-35m-98 110 137-72m135 6 83 42 93-48M300 88l113-59M63 53l101 52M372 122l69-37 60 31"/><path stroke-dasharray="4 6" d="M0 213l200-104m160 50 140-73M48 71l112 60M262 285l184-96"/></g>
-<g fill="#96ffde" stroke="#596ddc" stroke-width="4"><circle cx="75" cy="171" r="6"/><circle cx="400" cy="222" r="6"/><circle cx="441" cy="85" r="5"/><circle cx="63" cy="53" r="5"/><circle cx="413" cy="29" r="5"/></g>
-<use href="#layer" x="252" y="178" opacity=".6"/><use href="#layer" x="252" y="134" opacity=".85"/><use href="#layer" x="252" y="90"/>
-<g transform="translate(252 89) scale(1 .61)" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M0-56L51-36V-3Q51 33 0 58Q-51 33-51-3V-36Z"/><path d="M-21 0l14 15 30-32"/></g>
-</svg></div>
+<div class="workspaceHead" id="hero"><div class="eyebrow">Coding agent · Python</div><h1>Repair workspace</h1>
+<p>Choose a limit for this checkout fix. Review the tests before paying for another attempt.</p>
+<a class="jump" href="#cap" onclick="event.preventDefault();$('cap').scrollIntoView({block:'center'});$('cap').focus({preventScroll:true})">Set your budget ↓</a></div>
 <div class="row toolbar"><h2 id="heading">New assignment</h2><select aria-label="Assignment history" id="history"></select></div>
 <div id="notice" role="alert"></div>
 <div id="view"></div>
-<div id="auditMount"></div>
+<div class="row"><a href="/payments/">Inspect recorded Fiber payments →</a><a href="/#steps">How it works</a></div>
 </main>
-<footer><div class="foot"><a class="brand" href="./"><svg class="logo"><use href="#mark"/></svg>RetryToll</a><span>Fiber Network · CKB devnet · No real funds</span>
+<footer><div class="foot"><a class="brand" href="/"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</a><span>Fiber Network · CKB devnet · No real funds</span>
 <div class="links"><button class="link" onclick="$('guide').showModal()">How it works</button><a href="https://github.com/Tajudeeen/RetryToll">GitHub ↗</a><a href="https://github.com/Tajudeeen/RetryToll/blob/main/README.md">Docs ↗</a></div></div></footer>
 <dialog id="guide"><div class="row"><h2>How it works</h2><button onclick="this.closest('dialog').close()">Close</button></div>
 <ol><li>Choose 6,000 dev shannons to review a retry or 2,000 to see a budget stop. A shannon is one hundred-millionth of a CKB.</li><li>Each valid formula and each new test report costs 1,000. A failed check still counts as delivered work. Identical formulas reuse their report.</li><li>After two failures, the job pauses if another round fits. Approve up to 2,000 more or keep it paused. Reopen assignments from the history menu.</li><li>Download the resulting patch and receipts. The hosted replay simulates payments from a recorded private lab run.</li></ol></dialog>
@@ -132,6 +122,19 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
 <output id="difference" aria-live="polite">Enter all four amounts to compare.</output>
 <p class="muted">Calculated on this device. Nothing is uploaded or stored.</p>
 </dialog>
+<script>
+  (function(){
+    const $ = (id) => document.getElementById(id);
+    $("pilot").oninput = () => {
+      const values = ["baseline","reviewed","minutes","rate"].map(k=>$(k).valueAsNumber);
+      const [base, cost, minutes, rate] = values;
+      const net = base - cost - minutes * rate / 60;
+      $("difference").textContent = values.every(x=>Number.isFinite(x)&&x>=0) && Number.isFinite(net)
+        ? "Net change per job including review time: " + Math.abs(net).toLocaleString("en-US",{maximumFractionDigits:6}) + (net>0?" saved.":net<0?" extra.":" (break-even).")
+        : "Enter four non-negative values.";
+    };
+  })();
+</script>
 <template id="setup"><div class="grid">
 <div><section>
 <div class="row"><span class="tag">PYTHON</span><button class="link" onclick="$('guide').showModal()">How it works ↗</button></div>
@@ -148,7 +151,7 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
 <p class="muted" id="explain"></p>
 <button class="primary" id="start">Start repair</button></form>
 <p class="muted" id="scope" style="margin:12px 0 0"></p></section></div></div></template>
-  <script>
+  <script id="workspace-script">
     const $ = (id) => document.getElementById(id),
       fmt = (n) => n.toLocaleString("en-US"),
       esc = (x) =>
@@ -171,23 +174,6 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
       failed: "Checks failed",
       budget: "Budget reached",
     };
-    function home(){
-      select("");
-      window.scrollTo(0,0);
-    }
-    function networkView(){
-      $("proof").open = true;
-      $("proof").scrollIntoView({block:"start"});
-      $("proof").querySelector("summary").focus({preventScroll:true});
-    }
-    $("pilot").oninput = () => {
-      const values = ["baseline","reviewed","minutes","rate"].map(k=>$(k).valueAsNumber);
-      const [base, cost, minutes, rate] = values;
-      const net = base - cost - minutes * rate / 60;
-      $("difference").textContent = values.every(x=>Number.isFinite(x)&&x>=0) && Number.isFinite(net)
-        ? "Net change per job including review time: " + Math.abs(net).toLocaleString("en-US",{maximumFractionDigits:6}) + (net>0?" saved.":net<0?" extra.":" (break-even).")
-        : "Enter four non-negative values.";
-    };
     function setupBudget(){
       const input = $("cap");
       const presets = document.querySelectorAll("[data-cap]");
@@ -203,7 +189,7 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
       input.oninput();
       $("scope").textContent = data.mode==="replay" ? "Recorded run · Simulated charges · No wallet needed" : "Live local Qwen · Private development funds";
     }
-    if ($("proof")) $("network").hidden=false;
+
     function render() {
       const j = (current = data.jobs.find((x) => x.id === id));
       const menu =
@@ -221,15 +207,25 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
           )
           .join("");
       if ($("history").innerHTML !== menu) $("history").innerHTML = menu;
-      $("history").value = j ? id : "";
-      let key = JSON.stringify(j || "new");
+      if ($("history").value !== (j ? id : "")) $("history").value = j ? id : "";
+      let key = JSON.stringify(j || ["new",data.jobs.find(item=>item.status==="paused")?.id]);
       if (key === last) return;
       last = key;
       $("hero").hidden=!!j;
+      document.querySelectorAll('a[href^="/payments/"]').forEach(a=>a.href="/payments/"+(j?"#"+j.id:""));
+      $("heading").setAttribute("aria-live","polite");
       $("heading").textContent=j ? "Repair activity" : "New assignment";
       if (!j) {
         $("view").innerHTML = $("setup").innerHTML;
         setupBudget();
+        const pending = data.jobs.find(item=>item.status==="paused");
+        if(pending){
+          const resume=document.createElement("button");
+          resume.className="resume";
+          resume.textContent="Resume paused repair #" + pending.id.slice(0,6) + " →";
+          resume.onclick=()=>select(pending.id);
+          $("view").prepend(resume);
+        }
         if (data.mode === "replay")
           $("start").textContent = "Start recorded replay";
         return;
@@ -259,7 +255,7 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
         "</span><h2>Fix checkout rounding</h2><small>Assignment #" +
         id +
         "</small></section>" +
-        action +
+        '<div aria-live="polite">'+action+'</div>' +
         "<section><h2>Repair attempts</h2>" +
         (!a ? "Waiting for the first report…" : "") +
         j.attempts
@@ -313,10 +309,11 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
     function select(x) {
       window.scrollTo(0,0);
       id = x;
-      history.replaceState(null, "", location.pathname + (x ? "#" + x : ""));
+      history.pushState(null, "", location.pathname + (x ? "#" + x : ""));
       last = "";
       render();
     }
+    window.onpopstate=()=>{id=location.hash.slice(1); last="";load()};
     $("history").onchange = (e) => select(e.target.value);
     async function send(action) {
       if (busy) return;
@@ -332,7 +329,7 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
         if (!r.ok) throw Error(x.error);
         window.scrollTo(0,0);
         id = x.id;
-        history.replaceState(null, "", "#" + id);
+        if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
         await load();
       } catch (e) {
         $("notice").textContent = e.message;

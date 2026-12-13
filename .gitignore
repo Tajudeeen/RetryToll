@@ -13,3 +13,6 @@ agent.patch
 
 *.egg-info/
 sdk/build/
+
+/dist/
+.netlify/

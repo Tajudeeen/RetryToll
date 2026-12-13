@@ -1,0 +1,20 @@
+[build]
+  command = "python export_demo.py dist"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+# Retain the original, already published recording without copying it to Git.
+[[redirects]]
+  from = "/demo.mp4"
+  to = "https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"

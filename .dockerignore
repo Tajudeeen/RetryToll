@@ -1,0 +1,7 @@
+**
+!api/
+!api/Dockerfile
+!api/service.py
+!api/requirements.txt
+!sdk/
+!sdk/retrytoll.py

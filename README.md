@@ -1,4 +1,6 @@
 # RetryToll | Budgeted checkout repair
+[Deployment guide](DEPLOY.md) · [Private API client](api/client.py)
+
 [Try the replay](https://retrytoll.sharpcucumber512.chatgpt.site) · [Watch the live devnet recording](https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4) · [Judge walkthrough](SUBMISSION.md)
 
 A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.

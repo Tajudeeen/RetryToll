@@ -1,0 +1,41 @@
+Initialized CKB directory in /tmp/lab2/fiber-0.10.1/tests/deploy/node-data
+Create specs/dev.toml
+Create ckb.toml
+Create ckb-miner.toml
+Create default.db-options
+Genesis Hash: 0x8025a20ededefa258087b61d0abcfec6ee130a775b343f63cc521d0910c8975f
+0x80a7e1ab2c8db6b89b414fc09a1571d372d0c5aa04b49797e837f0bc4eab00bb
+0xf635549346ee676148967dacde63fdd43b5a5570805bff745acaab5c33af4e6d
+0xb8fb9c8aa2eb19ced23fdbb6618342167a49485263b41057db46d0181d79044b
+{'temporary_channel_id': '0x5a01e4b31638cd6d8c3325d52e92349679356274ca7f8fe098bf64c95c49cf33'}
+{'temporary_channel_id': '0x0881c7df2184c6c7847bf68a72c0296d3184cc5a26313f03f40d8983f1fe9962'}
+{"provider": 2, "hash": "0xc4d0a227aa4028f8a7fcf999e157e5ff96880bba26883487e352e9551717f5ea", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 3, "hash": "0x383878d4b37ed8d446b21ca233f89750e3a4bee210e65edd258a4090ab36dbd9", "shannons": 1000}
+Received
+Cancelled Failed 0x0
+normal [('passed', 2000), ('passed', 2000), ('passed', 2000)]
+persistent [('stopped', 6000), ('paused', 4000), ('stopped', 6000)]
+changing [('passed', 6000), ('passed', 6000), ('passed', 6000)]
+late [('passed', 6000), ('paused', 4000), ('passed', 6000)]
+exact [('passed', 2000), ('passed', 2000), ('passed', 2000)]
+short [('cap', 0), ('cap', 0), ('cap', 0)]
+{"provider": 2, "hash": "0x5b74e10667b9556ee14ed695ae4cfab823c539eb55a944aa42908a6ffb8fc526", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 3, "hash": "0x840c5208edd3759a582ebca7439c9a23a09b6da2c7b30f1d328927541e8342da", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 2, "hash": "0x9d514f231338a588aad83cc58575dbb6a0f83ae83e53c9af296d27bb59e37339", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 3, "hash": "0xa5a2a26da3967eefc6451048bdeb6e53bd9e35e57c44fa4fc755dff03e394fcf", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 2, "hash": "0x66c5daaf1a8ee8517085beeabc3f096cfa6938e718cec33df25c94ed12203e00", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 3, "hash": "0x10047090bd483a723c2605b2825cdd2cccd1e4b5c8267ba7eb0ab4b59e385b94", "shannons": 1000}
+Received
+Paid Success 0x0

@@ -1,0 +1,6 @@
+--- a/checkout.py
++++ b/checkout.py
+@@ -1,2 +1,2 @@
+ def checkout(n,p):
+-    return n*(100-p)//100
++    return (n*(100-p)+50)//100

@@ -1,0 +1,528 @@
+{
+  "normal": {
+    "baseline": {
+      "status": "passed",
+      "spent": 2000,
+      "events": [
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "guard": {
+      "status": "passed",
+      "spent": 2000,
+      "events": [
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "scripted_resume": {
+      "status": "passed",
+      "spent": 2000,
+      "events": [
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "persistent": {
+    "baseline": {
+      "status": "stopped",
+      "spent": 6000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "guard": {
+      "status": "paused",
+      "spent": 4000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "pause": true
+        }
+      ]
+    },
+    "scripted_resume": {
+      "status": "stopped",
+      "spent": 6000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "pause": true,
+          "scripted_resume": true
+        },
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "changing": {
+    "baseline": {
+      "status": "passed",
+      "spent": 6000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 2,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-p\n",
+          "error_cents": [
+            0,
+            193,
+            0,
+            0,
+            -85,
+            32
+          ]
+        },
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "guard": {
+      "status": "passed",
+      "spent": 6000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 2,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-p\n",
+          "error_cents": [
+            0,
+            193,
+            0,
+            0,
+            -85,
+            32
+          ]
+        },
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "scripted_resume": {
+      "status": "passed",
+      "spent": 6000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 2,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-p\n",
+          "error_cents": [
+            0,
+            193,
+            0,
+            0,
+            -85,
+            32
+          ]
+        },
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "late": {
+    "baseline": {
+      "status": "passed",
+      "spent": 6000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "guard": {
+      "status": "paused",
+      "spent": 4000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "pause": true
+        }
+      ]
+    },
+    "scripted_resume": {
+      "status": "passed",
+      "spent": 6000,
+      "events": [
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "candidate": 1,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return n-n*p//100\n",
+          "error_cents": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "pause": true,
+          "scripted_resume": true
+        },
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "exact": {
+    "baseline": {
+      "status": "passed",
+      "spent": 2000,
+      "events": [
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "guard": {
+      "status": "passed",
+      "spent": 2000,
+      "events": [
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "scripted_resume": {
+      "status": "passed",
+      "spent": 2000,
+      "events": [
+        {
+          "candidate": 3,
+          "reserved": 2000,
+          "patch": "--- a/checkout.py\n+++ b/checkout.py\n@@ -1,2 +1,2 @@\n def checkout(n,p):\n-    return n*(100-p)//100\n+    return (n*(100-p)+50)//100\n",
+          "error_cents": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "short": {
+    "baseline": {
+      "status": "cap",
+      "spent": 0,
+      "events": []
+    },
+    "guard": {
+      "status": "cap",
+      "spent": 0,
+      "events": []
+    },
+    "scripted_resume": {
+      "status": "cap",
+      "spent": 0,
+      "events": []
+    }
+  }
+}

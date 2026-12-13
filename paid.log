@@ -1,0 +1,24 @@
+normal [('passed', 2000), ('passed', 2000), ('passed', 2000)]
+persistent [('stopped', 6000), ('paused', 4000), ('stopped', 6000)]
+changing [('passed', 6000), ('passed', 6000), ('passed', 6000)]
+late [('passed', 6000), ('paused', 4000), ('passed', 6000)]
+exact [('passed', 2000), ('passed', 2000), ('passed', 2000)]
+short [('cap', 0), ('cap', 0), ('cap', 0)]
+{"provider": 2, "hash": "0xb1c7c35de0710843955b303a73dd84a63d4177580a3c022cfa98c4045b2b8261", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 3, "hash": "0x247f8c973b1b45d74cafa5748d8d6608510c9882837446e492f6a6ed90a5568a", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 2, "hash": "0xe3a20f4270cc2568697bc43d400dd14c9137171abe39447e98c001183892b64c", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 3, "hash": "0x7173404099134bb911c99139e0416d6af7f1976aa273a8ca183e5e810055fbf9", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 2, "hash": "0xce56bc8f5fcbed056fc25574387e6e05fb4655df7a84697afbeb6e1f06d3ad2e", "shannons": 1000}
+Received
+Paid Success 0x0
+{"provider": 3, "hash": "0xf3711aedd9d029c829560e69f11ff266d4c6947c56bb6a481db9ed4c13e6c715", "shannons": 1000}
+Received
+Paid Success 0x0

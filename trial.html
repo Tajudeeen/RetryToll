@@ -1,0 +1,55 @@
+<style>
+#trial .grid{grid-template-columns:1fr 1.18fr}
+#trial input,#trial select{display:block;margin:6px 0 14px;width:100%;min-width:0;max-width:100%}
+#trial .meter{height:10px;border-radius:10px;background:#e7ebf8;overflow:hidden;margin:12px 0}
+#fill{height:100%;background:#4659db;transition:width .2s}
+#total{font-size:32px;letter-spacing:-.045em}
+#trail article{padding:13px 0;border-bottom:1px solid var(--line)}
+#trail article:last-child{border:none}
+#trail small{display:block;margin-top:4px}
+#trial output{display:block;margin:12px 0;color:#ad3b24}
+#trial .panel{background:#f1f4ff;color:#233470;border-radius:10px;padding:16px;margin:14px 0}
+#trial .panel p{color:inherit;margin:6px 0}
+#trial .row{justify-content:space-between}
+#trial summary{cursor:pointer}
+#trial details[open] summary{margin-bottom:12px}
+#trial [hidden]{display:none}
+</style>
+<main id="trial">
+<div class="workspaceHead"><div class="eyebrow">Checkout repair · Local simulation</div>
+<h1>Test your own checkout rules</h1>
+<p>Give the runner a few expected prices. It tries rounding down, up and then to the nearest cent. You decide whether to buy the last check.</p></div>
+<div class="grid">
+<div><section>
+<h2>Set the acceptance tests</h2>
+<p>Each completed test run costs 100 simulated credits, even if the proposed rule fails. Your inputs stay in this tab.</p>
+<label>Starting example<select id="scenario"><option>Needs a review</option><option>First rule works</option><option>No matching rule</option><option>Budget runs out</option><option>Custom cases</option></select></label>
+<label>Price in cents, discount %, expected cents
+<textarea id="cases" rows="5" spellcheck="false" aria-describedby="hint"></textarea></label>
+<p id="hint">One test per line. For example, 105 cents with 10% off leaves 94.5 cents, rounded to 95.</p>
+<label>Budget in credits<input id="budget" type="number" min="1" max="1000000" value="300"></label>
+<output role="alert" id="validation"></output>
+<div class="row"><button class="primary" id="execute">Run checks →</button><button id="saveCases">Save tests</button></div>
+</section>
+<section><details id="integrate"><summary>Run with LangGraph and MCP ↗</summary>
+<p>Save your tests as cases.json. From the repository root in a fresh Python 3.12 environment on Linux, run these commands. Use the same budget as above.</p>
+<pre id="commands"></pre>
+<p>The local agent sees pass counts. The API holds your test rows and a reviewer controls the final check. These runs use simulated credits.</p>
+<a href="https://github.com/Tajudeeen/RetryToll/blob/main/AGENT.md">Read the integration guide ↗</a>
+<label>Inspect a local report<input id="loadRun" type="file" accept=".json"></label>
+<div id="imported" role="status"></div></details></section></div>
+<div>
+<section aria-live="polite" id="decision" tabindex="-1">
+<div class="row"><h2>Run ledger</h2><span class="tag" id="status">Ready</span></div>
+<strong id="total">0 / 300</strong> credits spent
+<div class="meter"><div id="fill"></div></div><p id="available"></p>
+<div id="trail"></div>
+<div class="panel"><h3 id="action"></h3><p id="detail"></p></div>
+<div class="row" id="choices" hidden><button id="approveTrial" class="primary">Approve 100 credits</button><button id="stopTrial">Stop here</button></div>
+<div id="outcomes" hidden><h3>Automatic runner with caching</h3><p id="compare"></p>
+<div class="row"><button id="trialExport">Export report ↓</button><button id="patchTrial">Save Python fix ↓</button></div></div>
+</section>
+<section><h2>Where does Fiber come in?</h2>
+<p>This tab computes new results with a fixed search strategy. In the private lab, the LangGraph runner paid a verifier through a CKB-funded channel. Its third purchase needed a reviewer.</p>
+<a href="/payments/#agent-proof">Inspect the agent’s three Fiber payments →</a></section>
+</div></div></main>

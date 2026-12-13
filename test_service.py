@@ -59,3 +59,40 @@ class ServiceTest(unittest.TestCase):
         self.call(409,self.task+"check",dict(args,candidate="{}"),self.agent)
         self.assertNotIn(b"PRIVATE-STRING", self.path.read_bytes())
         self.assertNotIn(self.agent.encode(), self.path.read_bytes())
+
+    def test_checkout_review_is_scoped(self):
+        from trial_bench import REVIEW
+        policy = dict(cap=300,price=100,max_calls=3,review_after=2,cases=REVIEW)
+        task = self.call(201,"/v1/tasks",policy,self.admin)
+        path = "/v1/tasks/"+task["task"]+"/"
+        token = task["agent_token"]
+        for mode in ("down","up"):
+            body = dict(operation=mode,candidate=mode)
+            res = self.call(200,path+"check",body,token)
+            self.assertFalse(res["result"]["valid"])
+            self.assertNotIn("cases",json.dumps(res))
+            self.assertEqual(res,self.call(200,path+"check",body,token))
+        body = dict(operation="nearest",candidate="nearest")
+        self.call(400,path+"check",dict(body,operation="rename"),token)
+        self.call(403,path+"approve",body,token)
+        self.assertEqual(self.call(409,path+"check",body,token)["report"]["spent"],200)
+        result = self.call(200,path+"approve",body,self.admin)
+        self.assertEqual(result["report"]["spent"],300)
+        self.assertTrue(result["result"]["valid"])
+        self.assertEqual(result,self.call(200,path+"check",body,token))
+
+    def test_case_validation(self):
+        for cases in [[],[[1,True,1]],[[10,100,11]],[[10,101,5]],[[1,1,1]]*2,[[1,0,1,2]]]:
+            self.call(400,"/v1/tasks",dict(cap=300,price=100,max_calls=3,
+                      review_after=2,cases=cases),self.admin)
+
+    def test_intervention_tradeoff(self):
+        from trial_bench import REVIEW, run
+        for cap in (99,100,199,200,299,300,301,1000):
+            for rows in (REVIEW,[[101,50,49]],[[101,50,50]],[[101,50,51]]):
+                auto = run(rows,cap,"automatic")
+                self.assertEqual(auto,run(rows,cap,"approve"))
+                self.assertLessEqual(auto[0],cap)
+        self.assertEqual(run(REVIEW,300,"stop"), (200,"paused"))
+        self.assertEqual(run(REVIEW,300,"automatic"), (300,"passed"))
+        self.assertEqual(run([[101,50,49]],300,"automatic"), (300,"no match"))

@@ -4,9 +4,10 @@ The [existing public site](https://retrytoll.sharpcucumber512.chatgpt.site/) sta
 
 ## Netlify
 
-[Import the GitHub repository into Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/Tajudeeen/RetryToll). Use the repository root on main. The committed [netlify.toml](netlify.toml) sets the build to `python export_demo.py dist` and publishes only `dist`. No environment credentials are needed. Choose a site name that Netlify confirms is available. Verify all four routes directly after publishing.
+[Import the GitHub repository into Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/Tajudeeen/RetryToll). Use the repository root on main. The committed [netlify.toml](netlify.toml) sets the build to `python export_demo.py dist` and publishes only `dist`. No environment credentials are needed. Choose a site name that Netlify confirms is available. Verify all five routes directly after publishing.
 
 - `/` shows the decision example.
+- `/trial/` runs new checkout tests, compares the decision and reads local pilot reports.
 - `/workspace/` supports a pause at 3,000 and a completed repair at 5,000 development shannons.
 - `/tasks/` validates JSON locally. Names and summary information stay in that browser's history.
 - `/payments/` displays the private lab capture. The video link redirects to the original hosted MP4. Keep that source online.

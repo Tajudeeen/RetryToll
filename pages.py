@@ -23,6 +23,7 @@ def payments(hosted=False):
 <div class="eyebrow">Fiber Network · CKB devnet</div>
 <h1>Payment history</h1>
 <p>Explore the full recorded repair, independent of your workspace budget. Each provider used a separate CKB-funded channel. One developer operated all three nodes.</p></div>
+<p><a href="#agent-proof">See the separate LangGraph agent run ↓</a></p>
 <section id="proof">
 <h2>Channel balances</h2>
 <p>Choose a checkpoint, then expand a provider to see the funding output and individual Fiber receipts. Amounts show changes since the start of the run.</p>
@@ -30,10 +31,20 @@ def payments(hosted=False):
 <div id="balances" aria-live="polite"></div>
 <a href="/settlement.json" download>Download the payment record ↓</a>
 </section>
+<section><h2>Reconcile the payment record</h2>
+<p>Match the five transfers against both ends of the CKB-funded channels. Check the recorded run, try a one-shannon discrepancy or load a lab export. These checks cannot authenticate private nodes.</p>
+<div class="row"><button class="primary" id="verifyCapture">Check balances</button><button id="mismatch">Try a discrepancy</button></div>
+<p id="auditResult" role="status" style="margin:16px 0;font-weight:600"></p>
+<label>Check a settlement.json file locally <input style="max-width:100%" id="auditFile" type="file" accept=".json"></label></section>
 <div class="row"><a id="back" href="/workspace/">← Back to workspace</a>""" + video + """</div>
 </main>"""
     payload = raw.replace("<", "\\u003c")
-    script = (ROOT / "payments.js").read_text()
+    from api.fiber_audit import audit as audit_agent
+    agent = (ROOT / "evidence/agent-fiber.json").read_text()
+    audit_agent(json.loads(agent))
+    body = body.replace("</main>", (ROOT / "agent_panel.html").read_text() + "</main>")
+    script = ("const agentCapture=" + agent.replace("<", "\\u003c") + ";\n"
+              + (ROOT / "payments.js").read_text())
     return head + body + foot + f"<script>const evidence={payload};\n{script}</script></html>"
 
 
@@ -47,4 +58,17 @@ def lab():
     foot = shell[shell.index("<footer>"):shell.index('<template id="setup">')]
     body = (ROOT / "lab.html").read_text()
     script = (ROOT / "lab.js").read_text()
+    return head + body + foot + "<script>" + script + "</script></html>"
+
+
+def trial():
+    shell = (ROOT / "console.html").read_text()
+    head = shell[:shell.index("<main>")].replace(
+        "RetryToll · Agent spending controls", "Checkout tests · RetryToll"
+    ).replace('href="/workspace/" aria-current="page"', 'href="/workspace/"').replace(
+        'href="/trial/"', 'href="/trial/" aria-current="page"'
+    ).replace("Connecting…", "Simulated credits")
+    foot = shell[shell.index("<footer>"):shell.index('<template id="setup">')]
+    body = (ROOT / "trial.html").read_text()
+    script = (ROOT / "trial.js").read_text()
     return head + body + foot + "<script>" + script + "</script></html>"

@@ -3,7 +3,11 @@
 
 [Try the replay](https://retrytoll.sharpcucumber512.chatgpt.site) · [Watch the live devnet recording](https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4) · [Judge walkthrough](SUBMISSION.md)
 
-A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.
+RetryToll gives an engineering lead a decision before a coding agent buys another test run. The agency can set a cap, examine failures and authorise one more purchase.
+
+**Start here.** [Run your own price tests](https://retrytoll.sharpcucumber512.chatgpt.site/trial/) and try stopping after two failures. Compare the result with an automatic runner. Then [inspect the agent payments](https://retrytoll.sharpcucumber512.chatgpt.site/payments/#agent-proof). The browser uses simulated credits. In a separate [reproducible LangGraph and MCP experiment](AGENT.md), the same search settled three verifier invoices through a private Fiber channel funded on CKB. Run `python -m api.fiber_audit` to check the capture offline.
+
+A human review can skip a useless check or miss a working fix. The [comparison](AGENT.md#measure-the-tradeoff) shows both outcomes. The buyer and provider in the lab share one operator. The [pilot plan](PILOT.md) describes what remains to be tested with customers.
 
 ## Choose a workflow
 

@@ -10,7 +10,7 @@
 
 ## Release checks
 
-From the repository root, run `python -m unittest`, `python compare.py`, `python audit.py`, `python audit.py evidence/provider-run.json` and `python audit.py evidence/http-provider.json`. Install and test the [SDK](sdk/README.md) from a fresh directory. For browser checks install Playwright and Chromium. Start `python workspace.py`, then run `python smoke.py` and `python smoke_tasks.py`. For the static build, run `python export_demo.py /tmp/retrytoll-site`, serve that directory at the root of an HTTP origin and set RETRYTOLL_URL to the origin before running both checks. Existing demo.mp4 is a separate published asset.
+From the repository root, run `python -m unittest`, `python compare.py`, `python audit.py`, `python audit.py evidence/provider-run.json` and `python audit.py evidence/http-provider.json`. Install and test the [SDK](sdk/README.md) from a fresh directory. For browser checks install Playwright and Chromium. Start `python workspace.py`, then run `python smoke.py`, `python smoke_trial.py` and `python smoke_tasks.py`. For the static build, run `python export_demo.py /tmp/retrytoll-site`, serve that directory at the root of an HTTP origin and set RETRYTOLL_URL to the origin before running all three checks. Existing demo.mp4 is a separate published asset.
 
 ## Limits and review findings
 

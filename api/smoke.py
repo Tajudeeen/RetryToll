@@ -27,7 +27,7 @@ def call(path, token="", payload=None, status=200):
 
 @contextmanager
 def running():
-    proc = subprocess.Popen([sys.executable, "-m", "gunicorn", "--workers", "1",
+    proc = subprocess.Popen([sys.executable, "-m", "gunicorn", "--no-control-socket", "--workers", "1",
         "--threads", "4", "--bind", f"127.0.0.1:{port}", "api.service:create_app()"],
         env=dict(os.environ, RAILWAY_VOLUME_MOUNT_PATH=tmp, RETRYTOLL_OPERATOR_TOKEN=admin))
     try:

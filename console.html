@@ -105,11 +105,11 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
 <div id="splash" aria-hidden="true"><span class="brand"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</span></div>
 <header><nav>
 <a class="brand" href="/"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</a>
-<div class="tabs"><a href="/">Overview</a><a href="/workspace/" aria-current="page">Workspace</a><a href="/tasks/">Custom tasks</a><a href="/payments/">Payments</a><button onclick="$('pilot').showModal()">Compare costs</button></div>
+<div class="tabs"><a href="/">Overview</a><a href="/workspace/" aria-current="page">Workspace</a><a href="/trial/">New run</a><a href="/tasks/">JSON</a><a href="/payments/">Payments</a><button onclick="document.getElementById('pilot').showModal()">Compare costs</button></div>
 <span id="mode">Connecting…</span></nav></header>
 <main>
 <div class="workspaceHead" id="hero"><div class="eyebrow">Coding agent · Python</div><h1>Repair workspace</h1>
-<p>Choose a limit for this checkout fix. Review the tests before paying for another attempt.</p>
+<p>Review this checkout fix or <a href="/trial/">run your own price tests</a>.</p>
 <a class="jump" href="#cap" onclick="event.preventDefault();$('cap').scrollIntoView({block:'center'});$('cap').focus({preventScroll:true})">Set your budget ↓</a></div>
 <div class="row toolbar"><h2 id="heading">New assignment</h2><select aria-label="Assignment history" id="history"></select></div>
 <div id="storageNote" role="status"></div>
@@ -118,34 +118,82 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
 <div class="row"><a href="/payments/">Inspect recorded Fiber payments →</a><a href="/#steps">How it works</a></div>
 </main>
 <footer><div class="foot"><a class="brand" href="/"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</a><span>Fiber Network · CKB devnet · No real funds</span>
-<div class="links"><button class="link" onclick="$('guide').showModal()">How it works</button><a href="https://github.com/Tajudeeen/RetryToll">GitHub ↗</a><a href="https://github.com/Tajudeeen/RetryToll/blob/main/README.md">Docs ↗</a></div></div></footer>
+<div class="links"><button class="link" onclick="document.getElementById('guide').showModal()">How it works</button><a href="https://github.com/Tajudeeen/RetryToll">GitHub ↗</a><a href="https://github.com/Tajudeeen/RetryToll/blob/main/README.md">Docs ↗</a></div></div></footer>
 <dialog id="guide"><div class="row"><h2>How it works</h2><button onclick="this.closest('dialog').close()">Close</button></div>
 <ol><li>Choose 6,000 dev shannons to review a retry or 2,000 to see a budget stop. A shannon is one hundred-millionth of a CKB.</li><li>Each valid formula and each new test report costs 1,000. A failed check still counts as delivered work. Identical formulas reuse their report.</li><li>After two failures, the job pauses if another round fits. Approve up to 2,000 more or keep it paused. Reopen assignments from the history menu.</li><li>Download the resulting patch and receipts. The hosted replay simulates payments from a recorded private lab run.</li></ol></dialog>
 <dialog id="pilot"><div class="row"><h2>Is a review worth it?</h2><button onclick="this.closest('dialog').close()">Close</button></div>
-<p>Use one completed job from your own logs. Compare the same outcome with caching enabled on both runs. Use one currency throughout.</p>
+<p>Compare paired runs of the same job with caching enabled. Include all retries and use one currency throughout this session.</p>
+<label>Acceptance tests
+<select style="width:100%;margin:4px 0 12px" id="matched">
+<option value="both">Both passed</option><option value="missed">Only the current runner passed</option>
+<option value="recovered">Only the reviewed run passed</option><option value="neither">Neither passed</option>
+</select></label>
 <label>Current runner cost<input id="baseline" type="number" min="0" step="any" placeholder="Amount paid"></label>
 <label>Cost after introducing approval<input id="reviewed" type="number" min="0" step="any" placeholder="Include all retries"></label>
 <label>Reviewer time in minutes<input id="minutes" type="number" min="0" step="any"></label>
 <label>Reviewer hourly cost<input id="rate" type="number" min="0" step="any"></label>
 <output id="difference" aria-live="polite">Enter all four amounts to compare.</output>
-<p class="muted">Calculated on this device. Nothing is uploaded or stored.</p>
+<div class="row" style="margin-top:12px"><button class="primary" id="recordPair" disabled>Add to pilot</button><button id="savePilot" disabled>Save pilot report ↓</button></div>
+<p role="status" id="pilotSummary"></p>
+<button class="link" id="undoPair" hidden>Undo latest entry</button>
+<p class="muted">Entries stay in memory until you reload. The download contains costs and results. Share it only with permission.</p>
 </dialog>
 <script>
   (function(){
     const $ = (id) => document.getElementById(id);
-    $("pilot").oninput = () => {
-      const values = ["baseline","reviewed","minutes","rate"].map(k=>$(k).valueAsNumber);
-      const [base, cost, minutes, rate] = values;
-      const net = base - cost - minutes * rate / 60;
-      $("difference").textContent = values.every(x=>Number.isFinite(x)&&x>=0) && Number.isFinite(net)
-        ? "Net change per job including review time: " + Math.abs(net).toLocaleString("en-US",{maximumFractionDigits:6}) + (net>0?" saved.":net<0?" extra.":" (break-even).")
-        : "Enter four non-negative values.";
-    };
+    const pairs = []
+    const keys = ["baseline","reviewed","minutes","rate"]
+    const format = x=>Number(x.toFixed(6)).toLocaleString("en-US",{maximumFractionDigits:6})
+    function readPair(){
+      const values = keys.map(k=>$(k).valueAsNumber)
+      if(!values.every(x=>Number.isFinite(x)&&x>=0&&x<=1e9))return null
+      const [baseline,reviewed,minutes,rate]=values
+      const outcome=$("matched").value
+      return {baseline,reviewed,minutes,rate,outcome,
+        net:outcome==="both"?baseline-reviewed-minutes*rate/60:null}
+    }
+    function update(){
+      const pair=readPair()
+      $("recordPair").disabled=!pair
+      $("difference").textContent=!pair?"Enter four amounts from 0 to one billion.":
+        pair.net===null?"Tracked separately. Incomplete runs are excluded from savings.":
+        "After review time, "+format(Math.abs(pair.net))+(pair.net>0?" saved.":pair.net<0?" extra.":" (break-even).")
+    }
+    function summary(){
+      const counts={both:0,missed:0,recovered:0,neither:0}
+      let net=0
+      for(const pair of pairs){counts[pair.outcome]++;net+=pair.net??0}
+      return {total:pairs.length,counts,netForMatchedSuccesses:counts.both?net:null}
+    }
+    function refresh(){
+      const {total,counts,netForMatchedSuccesses:net}=summary()
+      $("savePilot").disabled=!total
+      $("undoPair").hidden=!total
+      $("pilotSummary").textContent=total?total+" paired jobs · "+counts.both+" both passed · "+
+        counts.missed+" missed · "+counts.recovered+" recovered · "+counts.neither+" neither passed. "+
+        (net===null?"No comparable successes.":"Net savings on matching successes only (before fees) "+format(net)+"."):""
+      update()
+    }
+    $("pilot").oninput=update
+    $("recordPair").onclick=()=>{
+      const pair=readPair()
+      if(!pair)return
+      pairs.push(pair)
+      for(const key of keys.slice(0,3))$(key).value=""
+      refresh()
+    }
+    $("undoPair").onclick=()=>{pairs.pop();refresh()}
+    $("savePilot").onclick=()=>{
+      const a=document.createElement("a")
+      a.download="retrytoll-pilot.json"
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({source:"self-reported",summary:summary(),pairs},null,2)],{type:"application/json"}))
+      a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+    }
   })();
 </script>
 <template id="setup"><div class="grid">
 <div><section>
-<div class="row"><span class="tag">PYTHON</span><button class="link" onclick="$('guide').showModal()">How it works ↗</button></div>
+<div class="row"><span class="tag">PYTHON</span><button class="link" onclick="document.getElementById('guide').showModal()">How it works ↗</button></div>
 <h2>Fix checkout rounding</h2>
 <p>A 50% discount on 101 cents should leave 51 cents. The current formula rounds down to 50.</p>
 <pre><small>checkout.py</small><i>def</i> checkout(n, p):

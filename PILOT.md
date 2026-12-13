@@ -21,3 +21,9 @@ After five conversations, report the full denominator and every failed completio
 ## Test the provider assumption separately
 
 Ask an outside verifier operator how it currently quotes, handles failed delivery and reconciles invoices. Would it use a received hold before starting work? Compare settlement delays and unpaid jobs with its current arrangement. A partner trial requires a separate trust boundary, a mutually agreed quote, authenticated requests and independently controlled nodes. The current local worker is a prototype. Never expose its lab RPCs or reuse its fixture keys.
+
+## Collect paired results without uploading client work
+
+Open **Compare costs** on [New run](https://retrytoll.sharpcucumber512.chatgpt.site/trial/). For each job choose which runs passed the same acceptance tests, enter the amounts in one currency and select **Add to pilot**. Record every pair. Use **Undo latest entry** for corrections. Save the report before refreshing. Entries are self-reported and stay in memory until reload. The export contains financial amounts. Obtain consent before sharing even if the customer is unnamed.
+
+The report excludes incomplete pairs from net savings and shows missed and recovered fixes separately. Report costs of delayed or unfinished work alongside that figure. Subtract the workspace subscription and any additional channel or support costs before claiming a return on investment. Never extrapolate these examples to a monthly estimate without actual job volume.

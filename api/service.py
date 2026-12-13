@@ -31,13 +31,28 @@ def read_json(env):
 
 
 def validate_policy(policy):
-    if set(policy) != {"cap", "price", "max_calls", "review_after", "fields"}:
+    kind = "cases" if "cases" in policy else "fields"
+    if set(policy) != {"cap", "price", "max_calls", "review_after", kind}:
         raise ValueError()
     for field, maximum in (("cap", 1000000), ("price", 1000000),
                            ("max_calls", 100), ("review_after", 100)):
         value = policy[field]
         if type(value) is not int or not 1 <= value <= maximum:
             raise ValueError()
+    if kind == "cases":
+        cases = policy["cases"]
+        if not isinstance(cases, list) or not 1 <= len(cases) <= 200:
+            raise ValueError()
+        for row in cases:
+            if (not isinstance(row, list) or len(row) != 3
+                    or any(type(i) is not int for i in row)):
+                raise ValueError()
+            n, p, expected = row
+            if not (0 <= expected <= n <= 10**9 and 0 <= p <= 100):
+                raise ValueError()
+        if len({tuple(row[:2]) for row in cases}) != len(cases):
+            raise ValueError()
+        return
     fields = policy["fields"]
     if not isinstance(fields, list) or not 1 <= len(fields) <= 40:
         raise ValueError()
@@ -61,7 +76,23 @@ def validate(text, fields):
     return {"valid": not missing, "missing": missing}
 
 
+OFFSETS = {"down": 0, "up": 99, "nearest": 50}
+
+
+def checkout(mode, cases):
+    """Run a bounded integer formula. No source evaluation or arbitrary execution."""
+    offset = OFFSETS[mode]
+    failed = sum((n * (100-p) + offset) // 100 != expected
+                 for n, p, expected in cases)
+    return dict(valid=failed == 0, failed=failed, total=len(cases))
+
+
 class Service:
+    unit = "simulated credits"
+
+    def check_mode(self, task, mode, policy):
+        return checkout(mode, policy["cases"])
+
     def __init__(self, path, token):
         if not re.fullmatch(r"[A-Za-z0-9_-]{43,128}", token):
             raise RuntimeError("Configure a strong RETRYTOLL_OPERATOR_TOKEN")
@@ -79,7 +110,7 @@ class Service:
         if (method, path) == ("GET", "/health"):
             with self.connection() as db:
                 db.execute("SELECT task FROM policies LIMIT 1")
-            return 200, {"status": "ok", "mode": "simulated_credits"}
+            return 200, {"status": "ok", "mode": self.unit.replace(" ", "_")}
         auth = env.get("HTTP_AUTHORIZATION", "")
         if not auth.startswith("Bearer ") or not auth[7:].isascii() or not auth[7:]:
             return 401, {"error": "Unauthorized"}
@@ -110,7 +141,7 @@ class Service:
             return 403, {"error": "Operator required"}
         policy = json.loads(row["policy"])
         with Task(self.path, task, cap=policy["cap"], max_calls=policy["max_calls"],
-                  review_after=policy["review_after"], unit="simulated credits") as job:
+                  review_after=policy["review_after"], unit=self.unit) as job:
             if action == "report":
                 return 200, job.report()
             request = read_json(env)
@@ -119,9 +150,20 @@ class Service:
                     or not isinstance(request["operation"], str)
                     or not re.fullmatch("[a-zA-Z0-9_.-]{1,80}", request["operation"])):
                 raise ValueError()
+            operation, candidate = request["operation"], request["candidate"]
+            if "cases" in policy:
+                candidate = candidate.strip()
+                if candidate not in OFFSETS or operation != candidate:
+                    raise ValueError()
+                tool = "checkout-v1"
+                def run(mode):
+                    return self.check_mode(task, mode, policy)
+            else:
+                tool = "json-fields-v1"
+                def run(raw):
+                    return validate(raw, policy["fields"])
             try:
-                outcome = job.call(request["operation"], "json-fields-v1", request["candidate"],
-                                   policy["price"], lambda raw: validate(raw, policy["fields"]),
+                outcome = job.call(operation, tool, candidate, policy["price"], run,
                                    approved=action == "approve")
             except Stopped as exc:
                 return 409, dict(error=str(exc), report=job.report())

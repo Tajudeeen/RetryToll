@@ -16,3 +16,8 @@ sdk/build/
 
 /dist/
 .netlify/
+
+.venv/
+task-secret.json
+run.json
+cases.json

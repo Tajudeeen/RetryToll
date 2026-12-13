@@ -1,0 +1,161 @@
+{
+  "before": {
+    "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+    "channel": "0x1e10a906df40e72caa2a19a8c292c334be65302037071c4eb5779433f4215a8c",
+    "provider": 3,
+    "outpoint": {
+      "tx_hash": "0x2f2d22307c1ce90bbe55258f1619a822dae180ac0f3ff3d323fcc63264bf0637",
+      "index": "0x0"
+    },
+    "block": "0x39ca690bed5fab7b23cae345a32d33e4a346ceef73cb0256158cbe49463e9cd7",
+    "height": 77,
+    "capacity": 60000000000,
+    "payer": 40000000000,
+    "receiver": 0
+  },
+  "paused": {
+    "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+    "channel": "0x1e10a906df40e72caa2a19a8c292c334be65302037071c4eb5779433f4215a8c",
+    "provider": 3,
+    "outpoint": {
+      "tx_hash": "0x2f2d22307c1ce90bbe55258f1619a822dae180ac0f3ff3d323fcc63264bf0637",
+      "index": "0x0"
+    },
+    "block": "0x39ca690bed5fab7b23cae345a32d33e4a346ceef73cb0256158cbe49463e9cd7",
+    "height": 77,
+    "capacity": 60000000000,
+    "payer": 39999998000,
+    "receiver": 2000
+  },
+  "after": {
+    "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+    "channel": "0x1e10a906df40e72caa2a19a8c292c334be65302037071c4eb5779433f4215a8c",
+    "provider": 3,
+    "outpoint": {
+      "tx_hash": "0x2f2d22307c1ce90bbe55258f1619a822dae180ac0f3ff3d323fcc63264bf0637",
+      "index": "0x0"
+    },
+    "block": "0x39ca690bed5fab7b23cae345a32d33e4a346ceef73cb0256158cbe49463e9cd7",
+    "height": 77,
+    "capacity": 60000000000,
+    "payer": 39999997000,
+    "receiver": 3000
+  },
+  "receipts": [
+    {
+      "mode": "down",
+      "hash": "0xf9235e7480bdb7d5c073d05b674223f0df4bd6c2508d740a7c59d552a0248da1",
+      "invoice": "Paid",
+      "payer": "Success",
+      "amount": 1000,
+      "fee": 0,
+      "failed": 500
+    },
+    {
+      "mode": "up",
+      "hash": "0xb96a8447ecd1efdd7fc08b9a1ed5f222eac8f227e99ded694669e1fcc8c7c491",
+      "invoice": "Paid",
+      "payer": "Success",
+      "amount": 1000,
+      "fee": 0,
+      "failed": 383
+    },
+    {
+      "mode": "nearest",
+      "hash": "0x0114c33aabe619f6bb93c31364d3cb1cddbfcb7426700c50ab06988908a64224",
+      "invoice": "Paid",
+      "payer": "Success",
+      "amount": 1000,
+      "fee": 0,
+      "failed": 0
+    }
+  ],
+  "review": {
+    "error": "Operator approval required",
+    "report": {
+      "task": "7fe5360e3a7521eb62668ac1b88708ea",
+      "unit": "dev shannons",
+      "cap": 3000,
+      "max_calls": 3,
+      "review_after": 2,
+      "spent": 2000,
+      "held": 0,
+      "available": 1000,
+      "calls": [
+        {
+          "operation": "down",
+          "tool": "checkout-v1",
+          "digest": "de3ab95e50ad3796e3f0bf7b1ac9c2f97956f21c26db026dda5277ffe7294e34",
+          "cost": 1000,
+          "decision": "automatic",
+          "state": "completed",
+          "started": 1797192723,
+          "elapsed_ms": 602
+        },
+        {
+          "operation": "up",
+          "tool": "checkout-v1",
+          "digest": "5cc8d1cb43ae1748bf72fa3376dee404ffb2b5276db89b45976f5435183ee710",
+          "cost": 1000,
+          "decision": "automatic",
+          "state": "completed",
+          "started": 1797192724,
+          "elapsed_ms": 588
+        }
+      ]
+    },
+    "mode": "nearest"
+  },
+  "completion": {
+    "result": {
+      "failed": 0,
+      "payment": "0x0114c33aabe619f6bb93c31364d3cb1cddbfcb7426700c50ab06988908a64224",
+      "total": 1111,
+      "valid": true
+    },
+    "report": {
+      "task": "7fe5360e3a7521eb62668ac1b88708ea",
+      "unit": "dev shannons",
+      "cap": 3000,
+      "max_calls": 3,
+      "review_after": 2,
+      "spent": 3000,
+      "held": 0,
+      "available": 0,
+      "calls": [
+        {
+          "operation": "down",
+          "tool": "checkout-v1",
+          "digest": "de3ab95e50ad3796e3f0bf7b1ac9c2f97956f21c26db026dda5277ffe7294e34",
+          "cost": 1000,
+          "decision": "automatic",
+          "state": "completed",
+          "started": 1797192723,
+          "elapsed_ms": 602
+        },
+        {
+          "operation": "up",
+          "tool": "checkout-v1",
+          "digest": "5cc8d1cb43ae1748bf72fa3376dee404ffb2b5276db89b45976f5435183ee710",
+          "cost": 1000,
+          "decision": "automatic",
+          "state": "completed",
+          "started": 1797192724,
+          "elapsed_ms": 588
+        },
+        {
+          "operation": "nearest",
+          "tool": "checkout-v1",
+          "digest": "65dd68ea150d30fa14b1a41ebe376c8f5bf155619ab528db2e58ee5e0eb7c6e7",
+          "cost": 1000,
+          "decision": "approved",
+          "state": "completed",
+          "started": 1797192725,
+          "elapsed_ms": 655
+        }
+      ]
+    },
+    "mode": "nearest"
+  },
+  "agent_approval_status": 403
+}

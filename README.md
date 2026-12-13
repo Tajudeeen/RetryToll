@@ -3,6 +3,10 @@
 
 A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.
 
+## What approval changes
+
+Run `python compare.py` to check the [recorded repair against two automatic policies](JUDGING.md). Reusing one report saved 1,000 dev shannons. Both the cached runner and the approved run finished at 5,000. Pausing at 3,000 let the operator decide whether to spend the last 2,000 needed for this fix.
+
 ## Browser workspace
 
 Run `python workspace.py` from this directory and open http://127.0.0.1:8765 on the same machine. This starts **recorded replay** with no external dependencies beyond Python 3.11+. It reuses saved model responses and historical payment hashes, runs the arithmetic checks locally and simulates charges.
@@ -22,7 +26,7 @@ See [the Qwen experiment](MODEL.md) for the operator approval flow, measured res
 ## Findings
 Run `python bench.py` and `python -m unittest -v` with Python 3.11+ and no packages. The local replay rewrites replay.json. Rows show baseline, intervention, and simulated operator override. Costs are modeled shannons, with a fixed 1,000 per operation, two operations per round and zero direct routing fees. Patches are scripted, evaluated against six checkout cases using an independent Decimal oracle. The runner never accepts arbitrary code.
 
-The persistent case went from 6,000 to 4,000 before intervention. In the late case exactly the same prefix preceded a valid repair. Pausing blocked that success until an override, so the rule cannot justify automatic termination. There was no saving after resuming the persistent run. In practice prompt for review and show the changed inputs. Compare against an exact duplicate cache before attributing benefit to progress detection. No human trials or real billing savings.
+The persistent case went from 6,000 to 4,000 before intervention. In the late case exactly the same prefix preceded a valid repair. Pausing blocked that success until an override, so the rule cannot justify automatic termination. There was no saving after resuming the persistent run. In practice prompt for review and show the changed inputs. The separate Qwen comparison above isolates the effect of caching. No human trials or real billing savings.
 
 ## Real private devnet run
 paid.log and live.json record six direct payments over two channels for the changing-failure case. checkout.patch is the resulting patch. invoices.log is a separate settle/cancel smoke check. Payment hashes are private devnet references, invisible on public explorers. Each node is local and controlled by the experimenter. Both services run inside the coordinator, with separate provider nodes for receipts. Work validation relies on that trusted coordinator. No model API, external supplier, hosted demo or public testnet is involved.

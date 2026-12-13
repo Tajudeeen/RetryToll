@@ -73,7 +73,7 @@ def repair(job, ask=input, generate=propose, progress=None):
         model_hash, result = job.purchase_once(key, 2, candidate)
         current = result["expression"]
         check_key = "oracle-v1:" + digest(ast.dump(ast.parse(current, mode="eval")))
-        check_hash, report = job.purchase_once(check_key, 3, lambda: verify(current))
+        check_hash, report = job.verification(check_key, current)
         history.append(
             dict(
                 strategy=["initial", "feedback", "guided offset"][attempt],

@@ -20,6 +20,10 @@ class Replay(Ledger):
             "CREATE TABLE IF NOT EXISTS payments(key TEXT PRIMARY KEY,provider INTEGER,hash TEXT,output TEXT)"
         )
 
+    def verification(self, key, expression):
+        from coder import verify
+        return self.purchase_once(key, 3, lambda: verify(expression))
+
     def purchase_once(self, key, provider, work):
         row = self.db.execute(
             "SELECT hash,output FROM payments WHERE key=?", (key,)

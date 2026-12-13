@@ -37,6 +37,7 @@ class AgentTests(unittest.TestCase):
     @patch("coordinator.rpc")
     def test_resume(self, rpc, wait):
         self.enterContext(patch("funding.inspect_channel"))
+        self.enterContext(patch("verifier.invoke", side_effect=lambda h, x: verify(x)))
         def reply(i, method, **kwargs):
             return {
                 "new_invoice": dict(invoice_address="fixture"),

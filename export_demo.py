@@ -16,13 +16,13 @@ script = ("const evidence=" + raw.replace("<", "\\u003c") + ";\nconst finalPatch
           + json.dumps(patch(d["attempts"][-1]["expression"])) + ";\n"
           + Path("replay.js").read_text())
 html = html.replace("<script>", "<script>" + script, 1).replace(
-    '<div id="notice"', '''<p class="muted">Replay a recorded Qwen repair with simulated charges. Try 6,000 for approval or 2,000 to see the cap. History stays in this browser. <a href="./demo.mp4">Watch the earlier devnet run ↗</a></p>
+    '<div id="auditMount"></div>', '''
     <details id="proof"><summary><strong>Inspect Fiber payments and CKB funding</strong> · Private devnet</summary>
-      <p>Follow the full recorded run, regardless of your replay budget. The builder controls all three nodes. Each channel has a live funding cell on the local CKB chain at capture time. The individual payments happened off-chain.</p>
+      <p>This shows the full recorded run, separate from your simulated budget. The builder controls all three nodes. Each channel has a live funding cell on the local CKB chain at capture time. The individual payments happened off-chain.</p>
       <div id="stages" class="row"></div>
       <div id="balances" aria-live="polite"></div>
       <a href="./settlement.json" download>Download funding cells, balances and receipts ↓</a>
     </details>
-    <div id="notice"''')
+    <a href="./demo.mp4">Watch the earlier devnet recording ↗</a>''')
 assert "fetch(" not in html and 'publicJobs("/jobs"' in html
 (out / "index.html").write_text(html)

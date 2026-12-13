@@ -1,0 +1,241 @@
+{
+  "before": [
+    {
+      "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+      "channel": "0xe6d2798d8059a89d57c2faba5d8fa19ea6307e6b4c33353d478e8daaf31b6024",
+      "provider": 2,
+      "outpoint": {
+        "tx_hash": "0xf8cc930a2f095f82a329d3242b451e07d74705d0bd33c59ace7290ddfa3cf99b",
+        "index": "0x0"
+      },
+      "block": "0x6427a954bce5e56ec84a8084af4fbe3fb50c6e13979e2abffd382597c217080b",
+      "height": 59,
+      "capacity": 60000000000,
+      "payer": 39999994000,
+      "receiver": 6000
+    },
+    {
+      "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+      "channel": "0x2c315e65cbe53730ec572ca3990659b467744f7a59a2526a3842de5209b883ad",
+      "provider": 3,
+      "outpoint": {
+        "tx_hash": "0xe590a36019434341417beffd451843884e52739b4b62900b6b231a4c0874dd08",
+        "index": "0x0"
+      },
+      "block": "0xb09b387647ac16aa61245f905d56f05a2a75fd926544f417990bd2ca5bae4e17",
+      "height": 80,
+      "capacity": 60000000000,
+      "payer": 39999996000,
+      "receiver": 4000
+    }
+  ],
+  "restored": [
+    {
+      "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+      "channel": "0xe6d2798d8059a89d57c2faba5d8fa19ea6307e6b4c33353d478e8daaf31b6024",
+      "provider": 2,
+      "outpoint": {
+        "tx_hash": "0xf8cc930a2f095f82a329d3242b451e07d74705d0bd33c59ace7290ddfa3cf99b",
+        "index": "0x0"
+      },
+      "block": "0x6427a954bce5e56ec84a8084af4fbe3fb50c6e13979e2abffd382597c217080b",
+      "height": 59,
+      "capacity": 60000000000,
+      "payer": 39999994000,
+      "receiver": 6000
+    },
+    {
+      "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+      "channel": "0x2c315e65cbe53730ec572ca3990659b467744f7a59a2526a3842de5209b883ad",
+      "provider": 3,
+      "outpoint": {
+        "tx_hash": "0xe590a36019434341417beffd451843884e52739b4b62900b6b231a4c0874dd08",
+        "index": "0x0"
+      },
+      "block": "0xb09b387647ac16aa61245f905d56f05a2a75fd926544f417990bd2ca5bae4e17",
+      "height": 80,
+      "capacity": 60000000000,
+      "payer": 39999996000,
+      "receiver": 4000
+    }
+  ],
+  "paused": [
+    {
+      "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+      "channel": "0xe6d2798d8059a89d57c2faba5d8fa19ea6307e6b4c33353d478e8daaf31b6024",
+      "provider": 2,
+      "outpoint": {
+        "tx_hash": "0xf8cc930a2f095f82a329d3242b451e07d74705d0bd33c59ace7290ddfa3cf99b",
+        "index": "0x0"
+      },
+      "block": "0x6427a954bce5e56ec84a8084af4fbe3fb50c6e13979e2abffd382597c217080b",
+      "height": 59,
+      "capacity": 60000000000,
+      "payer": 39999992000,
+      "receiver": 8000
+    },
+    {
+      "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+      "channel": "0x2c315e65cbe53730ec572ca3990659b467744f7a59a2526a3842de5209b883ad",
+      "provider": 3,
+      "outpoint": {
+        "tx_hash": "0xe590a36019434341417beffd451843884e52739b4b62900b6b231a4c0874dd08",
+        "index": "0x0"
+      },
+      "block": "0xb09b387647ac16aa61245f905d56f05a2a75fd926544f417990bd2ca5bae4e17",
+      "height": 80,
+      "capacity": 60000000000,
+      "payer": 39999995000,
+      "receiver": 5000
+    }
+  ],
+  "after": [
+    {
+      "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+      "channel": "0xe6d2798d8059a89d57c2faba5d8fa19ea6307e6b4c33353d478e8daaf31b6024",
+      "provider": 2,
+      "outpoint": {
+        "tx_hash": "0xf8cc930a2f095f82a329d3242b451e07d74705d0bd33c59ace7290ddfa3cf99b",
+        "index": "0x0"
+      },
+      "block": "0x6427a954bce5e56ec84a8084af4fbe3fb50c6e13979e2abffd382597c217080b",
+      "height": 59,
+      "capacity": 60000000000,
+      "payer": 39999991000,
+      "receiver": 9000
+    },
+    {
+      "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+      "channel": "0x2c315e65cbe53730ec572ca3990659b467744f7a59a2526a3842de5209b883ad",
+      "provider": 3,
+      "outpoint": {
+        "tx_hash": "0xe590a36019434341417beffd451843884e52739b4b62900b6b231a4c0874dd08",
+        "index": "0x0"
+      },
+      "block": "0xb09b387647ac16aa61245f905d56f05a2a75fd926544f417990bd2ca5bae4e17",
+      "height": 80,
+      "capacity": 60000000000,
+      "payer": 39999994000,
+      "receiver": 6000
+    }
+  ],
+  "cancellation": {
+    "hash": "0x2beab4553d3dc460557963a93eb2bf66ec7fdd55a58c2e72c3657ac2d6d89924",
+    "invoice": "Cancelled",
+    "payer": "Failed",
+    "released": 1000
+  },
+  "model": "local Qwen",
+  "receipts": [
+    {
+      "provider": 2,
+      "hash": "0x4f7b6f25bc342fb7f57cbbfab735ee83dfe9d0e0228db654d127f92feca15c53",
+      "amount": 1000,
+      "invoice": "Paid",
+      "payer": "Success",
+      "fee": 0
+    },
+    {
+      "provider": 3,
+      "hash": "0xf17ea904a4c42d53b4807790c306e4d20f42309324fb08a6bb9fd7c87adbbb4f",
+      "amount": 1000,
+      "invoice": "Paid",
+      "payer": "Success",
+      "fee": 0
+    },
+    {
+      "provider": 2,
+      "hash": "0x227288c725502e2ae12e93fe5fe08dbec69726a2d6fd4a5072bd0997bbae6dff",
+      "amount": 1000,
+      "invoice": "Paid",
+      "payer": "Success",
+      "fee": 0
+    },
+    {
+      "provider": 2,
+      "hash": "0x8e4b5e53d775cb8eb3e4e9f020af8d8ad2a4ae39da693450013ca52d694ea02b",
+      "amount": 1000,
+      "invoice": "Paid",
+      "payer": "Success",
+      "fee": 0
+    },
+    {
+      "provider": 3,
+      "hash": "0xc182a160fc7fb671a1505c62d8cecf5bbc7bd5d860193476e5a21715a5a10de5",
+      "amount": 1000,
+      "invoice": "Paid",
+      "payer": "Success",
+      "fee": 0
+    }
+  ],
+  "attempts": [
+    {
+      "strategy": "initial",
+      "model": "0x4f7b6f25bc342fb7f57cbbfab735ee83dfe9d0e0228db654d127f92feca15c53",
+      "tests": "0xf17ea904a4c42d53b4807790c306e4d20f42309324fb08a6bb9fd7c87adbbb4f",
+      "raw": "100 * (100 - p) // 100",
+      "expression": "100 * (100 - p) // 100",
+      "total": 1111,
+      "failed": 1000,
+      "examples": [
+        [
+          101,
+          0,
+          101,
+          100
+        ],
+        [
+          101,
+          1,
+          100,
+          99
+        ],
+        [
+          101,
+          2,
+          99,
+          98
+        ]
+      ]
+    },
+    {
+      "strategy": "feedback",
+      "model": "0x227288c725502e2ae12e93fe5fe08dbec69726a2d6fd4a5072bd0997bbae6dff",
+      "tests": "0xf17ea904a4c42d53b4807790c306e4d20f42309324fb08a6bb9fd7c87adbbb4f",
+      "raw": "100 * (100 - p) // 100",
+      "expression": "100 * (100 - p) // 100",
+      "total": 1111,
+      "failed": 1000,
+      "examples": [
+        [
+          101,
+          0,
+          101,
+          100
+        ],
+        [
+          101,
+          1,
+          100,
+          99
+        ],
+        [
+          101,
+          2,
+          99,
+          98
+        ]
+      ]
+    },
+    {
+      "strategy": "guided offset",
+      "model": "0x8e4b5e53d775cb8eb3e4e9f020af8d8ad2a4ae39da693450013ca52d694ea02b",
+      "tests": "0xc182a160fc7fb671a1505c62d8cecf5bbc7bd5d860193476e5a21715a5a10de5",
+      "raw": "50",
+      "expression": "(n*(100-p)+50)//100",
+      "total": 1111,
+      "failed": 0,
+      "examples": []
+    }
+  ]
+}

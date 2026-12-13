@@ -34,7 +34,20 @@ class Coordinator(Ledger):
             raise Blocked("Cancelled, reservation released. Use a new attempt ID.")
         raise Blocked(f"{h} unresolved. No further spending allowed.")
 
-    def purchase_once(self, key, provider, work, amount=1000):
+    def verification(self, key, expression):
+        from coder import verify
+        from verifier import invoke
+
+        def delivered(h):
+            result = invoke(h, expression)
+            # Full local cross-check for this small pilot, before releasing the hold.
+            if result != verify(expression):
+                raise ValueError("Verifier disagreed with the checkout oracle")
+            return result
+
+        return self.purchase_once(key, 3, delivered, pass_hash=True)
+
+    def purchase_once(self, key, provider, work, amount=1000, *, pass_hash=False):
         # Atomically bind the reservation to a hash before payment dispatch.
         secret = secrets.token_bytes(32)
         h = "0x" + hashlib.sha256(secret).hexdigest()
@@ -81,7 +94,7 @@ class Coordinator(Ledger):
         rpc(1, "send_payment", invoice=invoice["invoice_address"], max_fee_amount="0x0")
         wait(provider, "get_invoice", h, "Received")
         try:
-            output = work()
+            output = work(h) if pass_hash else work()
             if output is None:
                 raise ValueError("Invalid delivery")
             self.db.execute(

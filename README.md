@@ -3,6 +3,16 @@
 
 A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.
 
+## Try the workspace
+
+Start with **Full run**. When two fixes fail, check the amount available and approve or leave the job paused. **Run history** reopens stored assignments. **Payments** opens the full earlier capture on the hosted page. **Compare costs** includes reviewer time and uses only the amounts you enter. See the [pilot protocol](PILOT.md) for what constitutes a fair comparison.
+
+## Separate verifier process
+
+The live checkout path launches [verifier.py](verifier.py) for a new test report. Its JSON request contains the expression, suite ID and payment hash. The worker checks the verifier node for a received 1,000-shannon invoice and computes the 1,111 cases with integer division and remainder. The buyer validates the returned hash, suite, quote and expression digest and cross-checks the report with the Decimal oracle before settlement. Duplicate expressions reuse the existing result.
+
+Run `python audit.py evidence/provider-run.json` for the newer [separate-process experiment](evidence/provider-run.json). The hosted replay retains the earlier capture and its hashes. Both experiments use the same local operator. The digest binds the response to a request, without authenticating an outside seller. The worker shares a host, parser and accessible lab RPCs with the coordinator. Rechecking every case duplicates computation, which limits the financial benefit. No third-party provider, remote deployment or production isolation is implied.
+
 ## Follow the money
 
 Open **Inspect Fiber payments and CKB funding** in the hosted replay. Compare the interrupted hold, approval and completed repair. Expand either provider to match its off-chain receipts with the balance changes on a channel funded on CKB. [Download the capture](evidence/settlement.json) or run `python audit.py` to check it offline.

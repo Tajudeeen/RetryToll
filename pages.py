@@ -35,3 +35,16 @@ def payments(hosted=False):
     payload = raw.replace("<", "\\u003c")
     script = (ROOT / "payments.js").read_text()
     return head + body + foot + f"<script>const evidence={payload};\n{script}</script></html>"
+
+
+def lab():
+    shell = (ROOT / "console.html").read_text()
+    head = shell[:shell.index("<main>")].replace(
+        "RetryToll · Agent spending controls", "Custom tasks · RetryToll"
+    ).replace('href="/workspace/" aria-current="page"', 'href="/workspace/"').replace(
+        'href="/tasks/"', 'href="/tasks/" aria-current="page"'
+    ).replace("Connecting…", "Local checks")
+    foot = shell[shell.index("<footer>"):shell.index('<template id="setup">')]
+    body = (ROOT / "lab.html").read_text()
+    script = (ROOT / "lab.js").read_text()
+    return head + body + foot + "<script>" + script + "</script></html>"

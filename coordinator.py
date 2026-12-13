@@ -3,6 +3,7 @@
 import hashlib
 import json
 import secrets
+import os
 from ledger import Ledger
 from payment import wait
 from rpc import rpc
@@ -38,8 +39,17 @@ class Coordinator(Ledger):
         from coder import verify
         from verifier import invoke
 
+        endpoint = os.getenv("RETRYTOLL_VERIFIER")
+        client = None
+        if endpoint and not self.db.execute(
+                "SELECT 1 FROM payments WHERE key=?", (key,)).fetchone():
+            from provider import Client, secret
+            client = Client(endpoint, secret())
+            quote = client.quote(expression)
+
         def delivered(h):
-            result = invoke(h, expression)
+            result = (client.verify(quote, h, expression) if client
+                      else invoke(h, expression))
             # Full local cross-check for this small pilot, before releasing the hold.
             if result != verify(expression):
                 raise ValueError("Verifier disagreed with the checkout oracle")

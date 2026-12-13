@@ -94,17 +94,25 @@ dialog li{margin-bottom:14px}dialog .row{margin-bottom:14px}
 .resume{margin-bottom:16px;color:#2339b0;background:#ecefff;border-color:#c8cffd}
 @media(max-width:870px){.tabs{justify-content:space-between}.tabs a,.tabs button{flex:auto;text-align:center;padding:8px 4px;font-size:13px}}
 @media(max-width:450px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs a,.tabs button{font-size:14px}.workspaceHead{padding:6px 0}.toolbar{margin-top:14px}}
+#create input,#search,textarea{display:block;width:100%;margin:5px 0 14px}
+textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:14px/1.5 monospace;border:1px solid #cdd5e5;border-radius:9px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#output button{margin:8px 6px 0 0}
+#run{width:100%}
+@media(max-width:990px){.tabs{order:3;width:100%;justify-content:space-between}}
+@media(max-width:570px){.tabs{display:flex;flex-wrap:wrap}.tabs a,.tabs button{flex:1 1 30%;font-size:13px;min-width:84px}.inputs{grid-template-columns:1fr}}
 </style>
 <div id="splash" aria-hidden="true"><span class="brand"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</span></div>
 <header><nav>
 <a class="brand" href="/"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</a>
-<div class="tabs"><a href="/">Overview</a><a href="/workspace/" aria-current="page">Workspace</a><a href="/payments/">Payments</a><button onclick="$('pilot').showModal()">Compare costs</button></div>
+<div class="tabs"><a href="/">Overview</a><a href="/workspace/" aria-current="page">Workspace</a><a href="/tasks/">Custom tasks</a><a href="/payments/">Payments</a><button onclick="$('pilot').showModal()">Compare costs</button></div>
 <span id="mode">Connecting…</span></nav></header>
 <main>
 <div class="workspaceHead" id="hero"><div class="eyebrow">Coding agent · Python</div><h1>Repair workspace</h1>
 <p>Choose a limit for this checkout fix. Review the tests before paying for another attempt.</p>
 <a class="jump" href="#cap" onclick="event.preventDefault();$('cap').scrollIntoView({block:'center'});$('cap').focus({preventScroll:true})">Set your budget ↓</a></div>
 <div class="row toolbar"><h2 id="heading">New assignment</h2><select aria-label="Assignment history" id="history"></select></div>
+<div id="storageNote" role="status"></div>
 <div id="notice" role="alert"></div>
 <div id="view"></div>
 <div class="row"><a href="/payments/">Inspect recorded Fiber payments →</a><a href="/#steps">How it works</a></div>

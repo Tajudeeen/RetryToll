@@ -171,6 +171,9 @@ class Console(BaseHTTPRequestHandler):
             return self.reply(page.encode())
         if self.path in ("/workspace/", "/workspace"):
             return self.reply((ROOT / "console.html").read_bytes())
+        if self.path in ("/tasks/", "/tasks"):
+            from pages import lab
+            return self.reply(lab().encode())
         if self.path in ("/payments/", "/payments"):
             from pages import payments
             return self.reply(payments().encode())

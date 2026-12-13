@@ -1,7 +1,26 @@
 // Standalone public build. No server, wallet or model access.
-const saved = JSON.parse(localStorage.getItem("rt2") || "[]");
+let saved = [], temporary = false;
+function temporaryHistory(){
+  temporary = true;
+  document.getElementById("storageNote").textContent =
+    "History is unavailable. This replay lasts until you leave the page. Download the report before leaving.";
+}
+function restore(){
+  if(temporary)return;
+  try{
+    const stored = JSON.parse(localStorage.getItem("rt2") || "[]");
+    if(!Array.isArray(stored))throw Error();
+    saved = stored.filter(j=>j && typeof j.id==="string" && /^[a-f0-9]{8}$/.test(j.id)
+      && j.mode==="replay" && Number.isSafeInteger(j.cap) && j.cap>=2000 && j.cap<=6000
+      && Number.isSafeInteger(j.started) && (j.approved===undefined ||
+      (Number.isSafeInteger(j.approved)&&j.approved>=j.started))).slice(0,30);
+  }catch{temporaryHistory()}
+}
+restore();
+window.addEventListener("storage",e=>{if(e.key==="rt2"||e.key===null)restore()});
 function publicJobs(path, init) {
   if (init) {
+    restore();
     const { id, cap, action } = JSON.parse(init.body);
     const job =
       action === "new"
@@ -12,10 +31,13 @@ function publicJobs(path, init) {
             started: Date.now(),
           }
         : saved.find((j) => j.id === id);
+    if (!job || !["new","approve"].includes(action) ||
+        !Number.isSafeInteger(job.cap) || job.cap<2000 || job.cap>6000)
+      return Response.json({error:"Invalid replay request"},{status:400});
     if (action === "new") saved.unshift(job);
-    if (action === "approve") job.approved = Date.now();
+    if (action === "approve" && !job.approved) job.approved = Date.now();
     saved.splice(30);
-    localStorage.setItem("rt2", JSON.stringify(saved));
+    if(!temporary)try{localStorage.setItem("rt2", JSON.stringify(saved))}catch{temporaryHistory()}
     return Response.json({ id: job.id });
   }
   return Response.json({

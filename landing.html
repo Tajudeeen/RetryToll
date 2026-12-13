@@ -81,7 +81,7 @@ footer .row{flex-wrap:wrap}footer .links{font-size:14px}
 <body>
 <header><nav class="wrap">
 <a class="brand" href="/"><img src="/retrytoll.svg" alt="">RetryToll</a>
-<div class="links"><a href="#steps">How it works</a><a href="#settlement">Fiber payments</a><a href="#questions">FAQ</a></div>
+<div class="links"><a href="/tasks/">Custom tasks</a><a href="#steps">How it works</a><a href="#settlement">Fiber payments</a><a href="#questions">FAQ</a></div>
 <a class="btn" href="/workspace/" id="enter">Open workspace <span>↗</span></a>
 </nav></header>
 <main>
@@ -90,7 +90,7 @@ footer .row{flex-wrap:wrap}footer .links{font-size:14px}
 <div class="eyebrow">Budget control for coding agents</div>
 <h1>Two fixes failed.<span>Pay for a third?</span></h1>
 <p class="intro">RetryToll lets you cap spending on a coding task, see what each attempt cost and decide whether your agent should try again.</p>
-<div class="actions"><a class="btn" href="/workspace/">Try a repair <span>→</span></a><a class="btn secondary" href="#steps">How it works</a></div>
+<div class="actions"><a class="btn" href="/workspace/">Try a repair <span>→</span></a><a class="btn secondary" href="/tasks/">Check your JSON</a></div>
 <p class="note" id="scope">Interactive replay · No wallet or real funds needed</p>
 </div>
 <div class="panel" aria-label="Interactive budget example">
@@ -120,14 +120,14 @@ footer .row{flex-wrap:wrap}footer .links{font-size:14px}
 <a href="/payments/" id="evidence">Inspect the recorded payments →</a></div>
 <div><p>Completed repair · Dev shannons</p><div class="row">Model · 3 proposals <b>3,000</b></div><div class="row">Verifier · 2 reports <b>2,000</b></div><div class="row">Unspent budget <b>1,000</b></div></div></div>
 <section class="wrap" id="questions"><div class="eyebrow">Common questions</div><h2>Before you start</h2>
-<details><summary>Can I connect my own repository?</summary><p>The current demo is limited to one Python checkout task. It cannot run your code or limit API charges outside RetryToll.</p></details>
+<details><summary>Can I connect my own repository?</summary><p>The hosted workspace replays one Python repair. Custom tasks check your JSON in the browser. Developers can also wrap fixed-price tool calls locally with the Python SDK. The hosted site has no access to your repository.</p></details>
 <details><summary>Does the example spend money?</summary><p>The example on this page is a simulation. The public workspace replays recorded model outputs and payment receipts. The private lab uses development assets. All nodes are operated by the builder.</p></details>
 <details><summary>Does approval save money?</summary><p>In this run, reusing a report avoided a 1,000-shannon charge. Both the automatic cached runner and the approved repair cost 5,000. Pausing lets you decline the next purchase, which also leaves this task unfinished.</p></details>
 <details><summary>What is a shannon?</summary><p>One CKB contains 100 million shannons. The amounts here are experimental prices for a private development network.</p></details>
 <div class="actions"><a href="/workspace/" class="btn">Open workspace <span>→</span></a></div>
 </section>
 </main>
-<footer><div class="wrap row"><a class="brand" href="/"><img src="/retrytoll.svg" alt="">RetryToll</a><div class="links"><a href="/retrytoll.svg" download>Download logo</a><a href="https://github.com/Tajudeeen/RetryToll">GitHub ↗</a><a href="https://github.com/Tajudeeen/RetryToll/blob/main/README.md">Documentation ↗</a></div></div></footer>
+<footer><div class="wrap row"><a class="brand" href="/"><img src="/retrytoll.svg" alt="">RetryToll</a><div class="links"><a href="https://github.com/Tajudeeen/RetryToll/blob/main/sdk/README.md">Python SDK</a><a href="/retrytoll.svg" download>Download logo</a><a href="https://github.com/Tajudeeen/RetryToll">GitHub ↗</a><a href="https://github.com/Tajudeeen/RetryToll/blob/main/README.md">Documentation ↗</a></div></div></footer>
 <script>
 const el=id=>document.getElementById(id);
 const hash=location.hash.slice(1);

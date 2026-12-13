@@ -60,7 +60,8 @@ def exercise(folder, live_model=False):
         receipts.append(dict(provider=i, hash=h, amount=amount, invoice=invoice["status"],
                              payer=payment["status"], fee=int(payment["fee"], 16)))
     job.db.close()
-    return dict(before=before, restored=restored, paused=middle, after=after, cancellation=reversal,
+    return dict(verifier="authenticated HTTP" if os.getenv("RETRYTOLL_VERIFIER") else "subprocess",
+                before=before, restored=restored, paused=middle, after=after, cancellation=reversal,
                 model="local Qwen" if live_model else "recorded",
                 receipts=receipts, attempts=result["attempts"])
 

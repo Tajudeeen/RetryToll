@@ -3,9 +3,24 @@
 
 A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.
 
+## Choose a workflow
+
+| Path | What runs | How costs work |
+| --- | --- | --- |
+| [Custom tasks](https://retrytoll.sharpcucumber512.chatgpt.site/tasks/) | Check your own JSON candidates locally in the browser | Simulated credits. Set the price, cap, review point and call count. |
+| [Repair workspace](https://retrytoll.sharpcucumber512.chatgpt.site/workspace/) | Replay a recorded Qwen checkout repair | Saved receipt hashes and simulated charges |
+| [Python SDK](sdk/README.md) | Wrap a fixed-price callback in a local SQLite policy gate | Accounts for the declared charge. The callback controls any real billing. |
+| [HTTP verifier](PROVIDER.md) | A second process quotes and checks a received Fiber invoice before running tests | Fresh private development payments using the checkout coordinator |
+
+The custom task sample has two incomplete tickets. Select **Check responses**, review the cost and approve the third check. Try a budget of 199 with a price of 100 to stop after one. Use a non-sensitive name. Only summaries are saved locally, including the task name. Report exports exclude the candidate text. Closing a tab ends pending custom checks.
+
 ## Try the workspace
 
 On the [homepage](https://retrytoll.sharpcucumber512.chatgpt.site/), try pausing or approving the example. Open the [workspace](https://retrytoll.sharpcucumber512.chatgpt.site/workspace/) and choose **Full run**. When two fixes fail, check the amount available and approve or leave the job paused. **Run history** reopens stored assignments. **Payments** opens the full earlier capture on the hosted page. **Compare costs** includes reviewer time and uses only the amounts you enter. See the [pilot protocol](PILOT.md) for what constitutes a fair comparison.
+
+## Latest provider run
+
+[Recorded model proposals](evidence/http-provider.json) were paired with fresh invoices and two authenticated HTTP quotes. See the [service log](evidence/http-provider.log) and [reproduction instructions](PROVIDER.md). Run `python audit.py evidence/http-provider.json`. This tests a separately running provider interface. The buyer and service still share a lab operator.
 
 ## Separate verifier process
 

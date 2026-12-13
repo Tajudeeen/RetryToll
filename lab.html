@@ -1,0 +1,35 @@
+<main>
+<div class="workspaceHead"><div class="eyebrow">Custom workflow · Browser only</div>
+<h1>Check an agent’s JSON output</h1>
+<p>Give each proposed response its own line. RetryToll checks the actual text on this device, stops at the first valid result and models what retries would cost. No API calls or Fiber transfers.</p></div>
+<div class="grid">
+<div><section>
+<h2>Define your task</h2>
+<form id="create">
+<label>Task name<input id="title" maxlength="70" required value="Check a support ticket"></label>
+<label>Required fields, separated by commas<input id="fields" required maxlength="250" value="ticket, priority"></label>
+<label for="rows">Candidate responses · One JSON object per line</label>
+<textarea id="rows" rows="6" maxlength="30000" spellcheck="false" required>{"ticket":"T-7"}
+{"ticket":"T-7","priority":null}
+{"ticket":"T-7","priority":"high"}</textarea>
+<p class="muted">Use redacted examples. Inputs stay in this tab. A field must exist and cannot be null or blank. Values are not checked for factual accuracy.</p>
+<div class="inputs">
+<label>Budget in credits<input type="number" id="limit" min="1" max="1000000" value="300" required></label>
+<label>Credits per check<input type="number" id="price" min="1" max="1000000" value="100" required></label>
+<label>Maximum checks<input type="number" id="maxCalls" min="1" max="100" value="3" required></label>
+<label>Ask after N checks<input type="number" id="review" min="1" max="100" value="2" required></label>
+</div>
+<p class="muted" id="estimate"></p>
+<button type="submit" class="primary" id="run">Check responses →</button>
+<button type="button" id="edit" hidden>Start another task</button>
+</form></section></div>
+<div>
+<section aria-live="polite" id="output"><h2>Run summary</h2><p>Try the sample. Two responses omit a usable priority. Decide whether to spend the last 100 credits on a third check.</p></section>
+<section><h2>Run history</h2>
+<label>Find a task<input type="search" id="search" placeholder="Search name or status"></label>
+<p class="muted" id="privacy">This browser saves the last 30 summaries, including task names. Raw responses and field names are excluded. Reloading ends an active run.</p>
+<div id="historyResults"></div></section>
+<section><h2>Use your own tool</h2><p>The Python SDK can wrap a fixed-price function, store its calls in SQLite and check the next quote before dispatch.</p>
+<a href="https://github.com/Tajudeeen/RetryToll/blob/main/sdk/README.md">Open the developer guide ↗</a></section>
+</div></div>
+</main>

@@ -9,6 +9,7 @@ trap 'kill "$pid" 2>/dev/null || true' EXIT
 for _ in {1..60}; do
     kill -0 "$pid"
     if curl -fs http://127.0.0.1:8089/health >/dev/null; then
+        if [[ "${1:-}" == "--web" ]]; then python workspace.py --live; exit 0; fi
         python agent.py "$@"
         python verify_agent.py
         exit 0

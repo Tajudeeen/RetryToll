@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>RetryToll · Repair workspace</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f4f2;
+      color: #192c29;
+      font:
+        15px/1.52 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #112c2a;
+      color: white;
+    }
+    nav,
+    main {
+      max-width: 1080px;
+      margin: auto;
+      padding: 20px 26px;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav strong {
+      font-size: 21px;
+      letter-spacing: -0.9px;
+    }
+    strong i {
+      color: #b3ed68;
+      font-style: normal;
+      margin-right: 9px;
+    }
+    #mode {
+      font: 13px monospace;
+      color: #c1ef8b;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -1.6px;
+      margin: 16px 0;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+      margin: 0 0 10px;
+    }
+    p {
+      color: #536862;
+      margin: 8px 0 18px;
+    }
+    section {
+      background: white;
+      border: 1px solid #dae2dc;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .tag,
+    small {
+      font: bold 11px/1.5 monospace;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: #506962;
+    }
+    .tag {
+      display: inline-block;
+      background: #e9f4d9;
+      color: #345712;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #becfc5;
+      border-radius: 9px;
+      padding: 11px 15px;
+      background: white;
+      color: inherit;
+      max-width: 100%;
+    }
+    button {
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #13705d;
+    }
+    button.primary {
+      background: #12624e;
+      color: white;
+      border-color: #12624e;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    pre {
+      background: #142f2d;
+      color: #d5efc4;
+      padding: 18px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 14px/1.7 monospace;
+    }
+    input {
+      font-size: 22px;
+      width: 100%;
+      margin: 8px 0 16px;
+    }
+    form button {
+      width: 100%;
+    }
+    article,
+    details {
+      border-top: 1px solid #e3eae4;
+      padding: 14px 0;
+    }
+    details {
+      font-size: 14px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    code {
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+    .num {
+      font-size: 32px;
+      letter-spacing: -1px;
+      font-weight: 650;
+    }
+    progress {
+      width: 100%;
+      height: 14px;
+      accent-color: #14755a;
+    }
+    #notice {
+      color: #942608;
+    }
+    .alert {
+      background: #fff8de;
+      border-color: #f0d28d;
+    }
+    .pass {
+      background: #eff9dc;
+    }
+    .muted {
+      font-size: 13px;
+      color: #556661;
+    }
+    .bar {
+      height: 7px;
+      background: #e2e9e5;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .bar div {
+      height: 100%;
+      background: #21886b;
+    }
+    footer {
+      padding: 8px 0 24px;
+      color: #596d66;
+      font-size: 13px;
+    }
+    select {
+      max-width: 100%;
+      font-size: 14px;
+    }
+    label {
+      font-weight: 600;
+    }
+    #title {
+      margin: 6px 0 0;
+    }
+    .pending {
+      color: #805300;
+    }
+    @media (max-width: 720px) {
+      .grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .grid > div {
+        min-width: 0;
+      }
+      nav,
+      main {
+        padding: 14px;
+      }
+      section {
+        padding: 17px;
+      }
+      .row {
+        gap: 8px;
+      }
+      #history {
+        width: 100%;
+      }
+      #mode {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <strong><i>↻</i>RetryToll</strong><span id="mode">Connecting…</span>
+    </nav>
+  </header>
+  <main>
+    <div class="row">
+      <h1>Repair workspace</h1>
+      <select aria-label="Assignment history" id="history"></select>
+    </div>
+    <div id="notice" role="alert"></div>
+    <div id="view"></div>
+    <footer>
+      Controlled checkout exercise · Local workspace · No real funds
+    </footer>
+  </main>
+  <template id="setup"
+    ><div class="grid">
+      <div>
+        <section>
+          <span class="tag">Python · checkout.py</span>
+          <h2>Fix checkout rounding</h2>
+          <p>
+            The current formula rounds every discount down to a whole cent.
+            Repair the final price so that half cents round up.
+          </p>
+          <pre>
+def checkout(n, p):
+    return n*(100-p)//100</pre>
+          <article>
+            <small>Example test</small>
+            <div class="row">
+              <b>101 cents · 50% off</b><span>50¢ → <b>51¢</b></span>
+            </div>
+          </article>
+          <article>
+            <small>Acceptance test</small>
+            <div>
+              Pass 1,111 checks across 11 prices and 101 discount rates.
+            </div>
+          </article>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Spending limit</h2>
+          <form>
+            <label for="cap">Budget in dev shannons</label
+            ><input
+              id="cap"
+              type="number"
+              min="2000"
+              max="6000"
+              required
+              value="6000"
+            />
+            <div class="row">Model attempt <b>1,000</b></div>
+            <div class="row">New verification <b>1,000</b></div>
+            <p class="muted">
+              Each valid formula costs money even if it fails tests. Duplicate
+              formulas reuse their report. After two failed repairs, you decide
+              whether to try once more.
+            </p>
+            <button class="primary" id="start">Start repair</button>
+          </form>
+        </section>
+      </div>
+    </div></template
+  >
+  <script>
+    const $ = (id) => document.getElementById(id),
+      fmt = (n) => n.toLocaleString("en-US"),
+      esc = (x) =>
+        String(x)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+    let data,
+      id = location.hash.slice(1),
+      current,
+      last = "",
+      busy = false,
+      timer;
+    const labels = {
+      passed: "Verified",
+      paused: "Awaiting approval",
+      running: "In progress",
+      blocked: "Payment needs review",
+      interrupted: "Interrupted",
+      failed: "Checks failed",
+      budget: "Budget reached",
+    };
+    function render() {
+      const j = (current = data.jobs.find((x) => x.id === id));
+      const menu =
+        '<option value="">＋ New assignment</option>' +
+        data.jobs
+          .map(
+            (x) =>
+              '<option value="' +
+              x.id +
+              '">#' +
+              x.id.slice(0, 6) +
+              " · " +
+              labels[x.status] +
+              "</option>",
+          )
+          .join("");
+      if ($("history").innerHTML !== menu) $("history").innerHTML = menu;
+      $("history").value = j ? id : "";
+      let key = JSON.stringify(j || "new");
+      if (key === last) return;
+      last = key;
+      if (!j) {
+        $("view").innerHTML = $("setup").innerHTML;
+        if (data.mode === "replay")
+          $("start").textContent = "Start recorded replay";
+        return;
+      }
+      const s = j.status,
+        a = j.attempts.at(-1),
+        left = j.cap - j.paid - j.held;
+      let action =
+        {
+          paused:
+            "<section class=alert><h2>Approve another attempt?</h2><p>Two formulas failed. The guided repair asks the model for the rounding offset only. It can spend up to 2,000 more.</p><div class=row><button class=primary data-act=approve>Approve guided retry</button><button data-act=leave>Keep paused</button></div></section>",
+          passed:
+            "<section class=pass><h2>All checks passed</h2><pre>" +
+            esc(j.patch || "") +
+            "</pre><button data-act=patch>Download patch</button></section>",
+          budget:
+            "<section>The next attempt requires 2,000 available shannons. Existing results are saved.</section>",
+          failed:
+            "<section>All attempts used. Review the failed cases below.</section>",
+          running:
+            "<section role=status>Checking the repair and reconciling payments…</section>",
+        }[s] ||
+        "<section class=alert><p>Execution stopped. An unresolved payment stays reserved. Resume checks its original hash before continuing the approved job.</p><button data-act=recover>Reconcile and resume</button></section>";
+      $("view").innerHTML =
+        "<div class=grid><div><section><span class=tag>" +
+        labels[s] +
+        "</span><h2>Fix checkout rounding</h2><small>Assignment #" +
+        id +
+        "</small></section>" +
+        action +
+        "<section><h2>Repair attempts</h2>" +
+        (!a ? "Waiting for the first report…" : "") +
+        j.attempts
+          .map(
+            (t, i) =>
+              `<article><div class=row><b>${i + 1} · ${esc(t.strategy)}</b><span>${fmt(t.total - t.failed)} / ${fmt(t.total)} passed</span></div><div class=bar><div style="width:${100 * (1 - t.failed / t.total)}%"></div></div><pre>return ${esc(t.expression)}</pre>${j.attempts.slice(0, i).some((x) => x.tests === t.tests) ? "<span class=tag>Report reused</span>" : ""}${t.failed ? "<div class=muted>" + t.examples.map(([n, p, e, v]) => n + "¢ at " + p + "% off · expected " + e + "¢, got " + v + "¢").join("<br>") + "</div>" : ""}</article>`,
+          )
+          .join("") +
+        "</section></div><div><section><small>Settled · dev shannons</small><div class=num>" +
+        fmt(j.paid) +
+        '</div><progress value="' +
+        (j.paid + j.held) +
+        '" max="' +
+        j.cap +
+        '"></progress><div class=row>Limit <b>' +
+        fmt(j.cap) +
+        "</b></div><div class=row>Reserved <b>" +
+        fmt(j.held) +
+        "</b></div><div class=row>Available <b>" +
+        fmt(left) +
+        "</b></div></section><section><h2>" +
+        (j.mode === "replay" ? "Recorded receipts" : "Fiber receipts") +
+        "</h2>" +
+        j.receipts
+          .map(
+            (r) =>
+              `<details><summary>${r.provider === 2 ? "Model" : "Test report"} · ${fmt(r.amount)} · ${r.state === "unknown" ? "Reserved" : r.state}</summary><code>${esc(r.hash)}</code></details>`,
+          )
+          .join("") +
+        "<button data-act=report>Download report ↓</button></section></div></div>";
+    }
+    async function load() {
+      clearTimeout(timer);
+      try {
+        const r = await fetch("/jobs");
+        data = await r.json();
+        $("mode").textContent =
+          data.mode === "devnet"
+            ? "● Fiber devnet · Local Qwen"
+            : "◷ Recorded replay · Simulated spend";
+        render();
+        $("notice").textContent = "";
+      } catch (e) {
+        $("notice").textContent = "Connection lost. Retrying…";
+      }
+      timer = setTimeout(
+        load,
+        data?.jobs.some((x) => x.status === "running") ? 450 : 3000,
+      );
+    }
+    function select(x) {
+      id = x;
+      history.replaceState(null, "", location.pathname + (x ? "#" + x : ""));
+      last = "";
+      render();
+    }
+    $("history").onchange = (e) => select(e.target.value);
+    async function send(action) {
+      if (busy) return;
+      busy = true;
+      document.querySelectorAll("button").forEach((x) => (x.disabled = true));
+      try {
+        const r = await fetch("/jobs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action, id, cap: Number($("cap")?.value) }),
+          }),
+          x = await r.json();
+        if (!r.ok) throw Error(x.error);
+        id = x.id;
+        history.replaceState(null, "", "#" + id);
+        await load();
+      } catch (e) {
+        $("notice").textContent = e.message;
+      } finally {
+        busy = false;
+        document
+          .querySelectorAll("button")
+          .forEach((x) => (x.disabled = false));
+      }
+    }
+    document.onsubmit = (e) => {
+      e.preventDefault();
+      send("new");
+    };
+    document.onclick = (e) => {
+      let act = e.target.dataset.act;
+      if (!act) return;
+      if (act === "leave") return select("");
+      if (["approve", "recover"].includes(act)) return send(act);
+      const link = document.createElement("a");
+      link.download =
+        "retrytoll-" + id + (act === "patch" ? ".patch" : ".json");
+      link.href = URL.createObjectURL(
+        new Blob([
+          act === "patch" ? current.patch : JSON.stringify(current, null, 2),
+        ]),
+      );
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+    };
+    load();
+  </script>
+</html>

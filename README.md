@@ -1,5 +1,19 @@
 # RetryToll | Budgeted checkout repair
 A local experiment for an agency deciding whether to pay for the next coding attempt. Read SPEC.md for the frozen product and evaluation rules.
+
+## Browser workspace
+
+Run `python workspace.py` from this directory and open http://127.0.0.1:8765 on the same machine. This starts **recorded replay** with no external dependencies beyond Python 3.11+. It reuses saved model responses and historical payment hashes, runs the arithmetic checks locally and simulates charges.
+
+For **live private devnet** mode, stop replay, complete the lab and model downloads below and in [MODEL.md](MODEL.md), then run `bash dev.sh bash local_agent.sh --web` in that environment. Open the same address once the server announces readiness. Keep it on loopback. This single-user tool has no remote authentication or public deployment configuration.
+
+1. Start the bundled checkout exercise with 6,000 dev shannons. Watch the attempts and the reserved and settled amounts.
+2. Choose Keep paused after two failures. Reopen the assignment from history to approve a guided repair. With 2,000 the runner stops at the cap instead.
+3. Inspect the individual payment hashes and download the JSON report. Successful repairs also include a patch.
+4. Keep the ignored .jobs directory with the matching lab. A restart allows recovery of interrupted work. Ambiguous transfers can remain blocked. Use a new workspace for a different chain.
+
+Optional browser check with Playwright and Chromium installed: run `python smoke.py` while the server is up. Set CHROMIUM to a custom browser binary if needed. The test starts two jobs, approves a retry and verifies both downloads, persistence and the cap. In live mode it uses disposable devnet funds. Model variation can change the observed flow.
+
 ## Run the local coding model
 See [the Qwen experiment](MODEL.md) for the operator approval flow, measured results and verified Fiber receipts. The benchmark below remains a separate scripted control.
 

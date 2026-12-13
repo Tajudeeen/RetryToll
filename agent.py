@@ -15,7 +15,7 @@ def digest(s):
     return hashlib.sha256(s.encode()).hexdigest()
 
 
-def repair(job, ask=input, generate=propose):
+def repair(job, ask=input, generate=propose, progress=None):
     db = job.db
     db.execute("CREATE TABLE IF NOT EXISTS approvals (id TEXT PRIMARY KEY)")
     history = []
@@ -83,6 +83,8 @@ def repair(job, ask=input, generate=propose):
                 **report,
             )
         )
+        if progress:
+            progress(history)
         if not report["failed"]:
             return finish("passed")
     return finish("failed")

@@ -228,6 +228,79 @@
         font-size: 11px;
       }
     }
+
+    body {
+      background: linear-gradient(150deg, #e7f0eb, transparent 65%), #f5f6f2;
+      min-height: 100vh;
+    }
+    section {
+      box-shadow: 0 5px 16px #193d3007;
+    }
+    .intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 19px 23px;
+      background: #173b34;
+      color: white;
+      border-radius: 14px;
+    }
+    .intro div {
+      max-width: 620px;
+    }
+    .intro strong {
+      font-size: 19px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .intro span {
+      color: #cee5df;
+      font-size: 14px;
+    }
+    .intro b {
+      color: #c7ef83;
+      font: 600 13px monospace;
+      white-space: nowrap;
+    }
+    .primary {
+      width: auto;
+    }
+    form .primary {
+      width: 100%;
+    }
+    .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .choices button {
+      font-size: 13px;
+      padding: 6px 11px;
+    }
+    .choices button:hover {
+      background: #e9f4d9;
+    }
+    summary {
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: #17614a;
+      font-weight: 600;
+    }
+    @media (max-width: 720px) {
+      .intro {
+        display: block;
+      }
+      .intro b {
+        display: block;
+        margin-top: 10px;
+      }
+      .num {
+        font-size: 26px;
+      }
+    }
   </style>
   <header>
     <nav>
@@ -242,11 +315,22 @@
     <div id="notice" role="alert"></div>
     <div id="view"></div>
     <footer>
-      Controlled checkout exercise · Local workspace · No real funds
+      Controlled checkout exercise · No real funds ·
+      <a href="https://github.com/Tajudeeen/RetryToll">Source and evidence</a>
     </footer>
   </main>
   <template id="setup"
-    ><div class="grid">
+    ><div class="intro">
+      <div>
+        <strong>Decide when the next retry is worth paying for.</strong
+        ><span
+          >Watch a coding model attempt one fix. Check what it spent and decide
+          whether to fund a guided retry.</span
+        >
+      </div>
+      <b>01 Run → 02 Review → 03 Export</b>
+    </div>
+    <div class="grid">
       <div>
         <section>
           <span class="tag">Python · checkout.py</span>
@@ -285,6 +369,13 @@ def checkout(n, p):
               required
               value="6000"
             />
+            <div class="choices">
+              <button type="button" onclick="$('cap').value = 2000">
+                2,000 · One round</button
+              ><button type="button" onclick="$('cap').value = 6000">
+                6,000 · Full run
+              </button>
+            </div>
             <div class="row">Model attempt <b>1,000</b></div>
             <div class="row">New verification <b>1,000</b></div>
             <p class="muted">
@@ -354,7 +445,7 @@ def checkout(n, p):
       let action =
         {
           paused:
-            "<section class=alert><h2>Approve another attempt?</h2><p>Two formulas failed. The guided repair asks the model for the rounding offset only. It can spend up to 2,000 more.</p><div class=row><button class=primary data-act=approve>Approve guided retry</button><button data-act=leave>Keep paused</button></div></section>",
+            "<section class=alert><h2>Approve another attempt?</h2><p>Two attempts failed. The guided repair asks the model for the rounding offset only. It can spend up to 2,000 more.</p><div class=row><button class=primary data-act=approve>Approve guided retry</button><button data-act=leave>Keep paused</button></div></section>",
           passed:
             "<section class=pass><h2>All checks passed</h2><pre>" +
             esc(j.patch || "") +

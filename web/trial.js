@@ -109,12 +109,26 @@ el('loadRun').onchange=async e=>{
   try {
     if(!file || file.size>65536)throw Error()
     const {report:r}=JSON.parse(await file.text())
-    if(r.unit!=='simulated credits'||!Number.isSafeInteger(r.cap)||r.cap<1||r.cap>1e6||
+    if(r.max_calls!==3||r.review_after!==2||r.unit!=='simulated credits'||!Number.isSafeInteger(r.cap)||r.cap<1||r.cap>1e6||
        !Array.isArray(r.calls)||r.calls.length>3||r.spent!==100*r.calls.length||
        r.held!==0||r.available!==r.cap-r.spent||r.available<0||
        !r.calls.every((c,i)=>c.operation===modes[i] && c.tool==='checkout-v1' && c.cost===100 &&
          c.state==='completed' && c.decision===(i===2?'approved':'automatic')))throw Error()
-    out.textContent='Imported record · '+r.spent+' of '+r.cap+' credits spent. '+r.calls.map(c=>c.operation+' ('+c.decision+')').join(', ')+'. Totals agree. Origin unverified.'
+    for(const [i,c] of r.calls.entries()){
+      const raw=new TextEncoder().encode(JSON.stringify(modes[i]))
+      const bytes=await crypto.subtle.digest('SHA-256',raw)
+      const digest=[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('')
+      if(digest!==c.digest||!Number.isSafeInteger(c.started)||c.started<0||
+        (i>0&&c.started<r.calls[i-1].started))throw Error()
+    }
+    if(!Array.isArray(r.reviews)||r.reviews.length>1)throw Error()
+    const pending=r.reviews[0]
+    if(r.calls.length===3&&(!pending||pending.status!=='approved'||pending.digest!==r.calls[2].digest))throw Error()
+    if(pending&&(pending.operation!=='nearest'||pending.tool!=='checkout-v1'||pending.cost!==100||
+       r.calls.length<2||!Number.isSafeInteger(pending.requested)||pending.requested<r.calls[1].started||
+       (r.calls.length===2&&!['pending','rejected'].includes(pending.status))||
+       (r.calls.length===3&&pending.requested>r.calls[2].started)))throw Error()
+    out.textContent='Imported record · '+r.spent+' of '+r.cap+' credits spent. '+r.calls.map(c=>c.operation+' ('+c.decision+')').join(', ')+'. Totals agree. Origin unverified.'+(r.reviews?.length?' Review status · '+String(r.reviews.at(-1).status):'')
   }catch{out.textContent='Invalid or inconsistent pilot report. Choose a run.json from the local agent.'}
 }
 example()

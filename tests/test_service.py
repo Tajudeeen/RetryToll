@@ -96,3 +96,41 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(run(REVIEW,300,"stop"), (200,"paused"))
         self.assertEqual(run(REVIEW,300,"automatic"), (300,"passed"))
         self.assertEqual(run([[101,50,49]],300,"automatic"), (300,"no match"))
+
+    def test_pending_request_cannot_be_substituted(self):
+        proposal = dict(operation="third",candidate='{"ticket":"example"}')
+        self.call(409,self.task+"approve",proposal,self.admin)
+        for i in ("a","b"):
+            self.call(200,self.task+"check",dict(operation=i,candidate="{}"),self.agent)
+        self.call(409,self.task+"approve",proposal,self.admin)
+        info=self.call(409,self.task+"check",proposal,self.agent)["report"]
+        self.assertEqual(info["reviews"][0]["status"],"pending")
+        self.app=Service(self.path,self.admin)
+        for change in (dict(operation="another"),dict(candidate="other")):
+            self.call(409,self.task+"approve",dict(proposal,**change),self.admin)
+        digest=info["reviews"][0]["digest"]
+        self.call(403,self.task+"reject",dict(operation="third",digest=digest),self.agent)
+        self.call(409,self.task+"reject",dict(operation="third",digest="x"),self.admin)
+        report=self.call(200,self.task+"reject",dict(operation="third",digest=digest),self.admin)
+        self.assertEqual(report["reviews"][0]["status"],"rejected")
+        self.call(409,self.task+"approve",proposal,self.admin)
+        self.assertEqual(self.call(409,self.task+"check",proposal,self.agent)["report"]["spent"],200)
+
+    def test_operator_console_confirms_request(self):
+        from unittest.mock import patch
+        from api.reviewer import decide
+        proposal=dict(operation="next",candidate='{"ticket":"ok"}')
+        for n in ("one","two"):
+            self.call(200,self.task+"check",dict(operation=n,candidate="{}"),self.agent)
+        self.call(409,self.task+"check",proposal,self.agent)
+        def local(url,token,path,body=None):
+            return 200,self.call(200,path,body,token)
+        candidate=self.path.parent/"input.txt"
+        candidate.write_text("changed")
+        task=self.task.strip("/").split("/")[-1]
+        with patch("api.reviewer.request",local),patch("builtins.print"),patch("builtins.input",return_value="approve"):
+            with self.assertRaises(ValueError):
+                decide("loopback",self.admin,task,candidate)
+            candidate.write_text(proposal["candidate"])
+            self.assertTrue(decide("loopback",self.admin,task,candidate))
+        self.assertEqual(self.call(200,self.task+"report",token=self.agent)["spent"],300)

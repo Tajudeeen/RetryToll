@@ -153,3 +153,15 @@ document.getElementById('downloadAgent').onclick=()=>{
   a.download='agent-fiber.json';a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
+document.getElementById('cancelHash').textContent=recoveryCapture.payments[0][1]
+document.getElementById('paidHash').textContent=recoveryCapture.payments[1][1]
+const recovered=recoveryCapture.report
+document.getElementById('recoveredTotals').textContent=
+  recovered.spent.toLocaleString('en-US')+' spent · '+recovered.held+' reserved · '+
+  recovered.available.toLocaleString('en-US')+' available in dev shannons'
+document.getElementById('saveRecovery').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(recoveryCapture,null,2)],{type:'application/json'}))
+  a.download='agent-recovery.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}

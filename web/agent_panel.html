@@ -1,0 +1,22 @@
+<section id="agent-proof">
+<div class="row"><span class="tag">LangGraph + MCP · Recorded devnet run</span></div>
+<h2 style="margin-top:16px">One approval, three verifier payments</h2>
+<p>A separate deterministic agent tried three rounding rules against 1,111 checks. The verifier received a hold before each run. A valid report earned 1,000 dev shannons even when the rule failed.</p>
+<div class="row" id="checkpoints"></div>
+<div id="agentDeltas" aria-live="polite"></div>
+<details><summary>Inspect the CKB funding cell</summary><p id="cellInfo"></p><code id="cellHash"></code></details>
+<div class="row" style="margin-top:16px"><button id="downloadAgent">Save agent receipts ↓</button><a href="https://github.com/Tajudeeen/RetryToll/blob/main/AGENT.md">Reproduce this run ↗</a></div>
+</section>
+<section id="recovery">
+<div class="row"><span class="tag">Recovery test · Separate private run</span></div>
+<h2 style="margin-top:16px">What happens when a check breaks?</h2>
+<p>We interrupted two purchases on purpose. The first report was invalid. The second was saved before settlement stopped.</p>
+<div class="grid">
+<div><h3>01 · Cancelled</h3><p>Both ledgers released the first 1,000 dev shannons. No money moved.</p>
+<details><summary>Cancelled payment hash</summary><code id="cancelHash"></code></details></div>
+<div><h3>02 · Recovered</h3><p>The worker reopened the original payment and settled the saved result once. A second recovery changed nothing.</p>
+<details><summary>Recovered payment hash</summary><code id="paidHash"></code></details></div>
+</div>
+<p id="recoveredTotals" style="margin:22px 0;font-weight:650"></p>
+<div class="row"><button id="saveRecovery">Save recovery record ↓</button><a href="https://github.com/Tajudeeen/RetryToll/blob/main/OPERATIONS.md">Recovery guide ↗</a></div>
+</section>

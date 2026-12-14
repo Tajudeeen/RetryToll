@@ -1,50 +1,50 @@
 {
   "before": {
     "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
-    "channel": "0x1e10a906df40e72caa2a19a8c292c334be65302037071c4eb5779433f4215a8c",
+    "channel": "0x9c3a135915cf674eb66a78bd372bc1a1b8f5acfc1a6f71ca96eac152bee310e5",
     "provider": 3,
     "outpoint": {
-      "tx_hash": "0x2f2d22307c1ce90bbe55258f1619a822dae180ac0f3ff3d323fcc63264bf0637",
+      "tx_hash": "0x9672a928afb2bc2f1b2a93df2e9623cf28cf948ba65810b0580edf5705d7579c",
       "index": "0x0"
     },
-    "block": "0x39ca690bed5fab7b23cae345a32d33e4a346ceef73cb0256158cbe49463e9cd7",
-    "height": 77,
+    "block": "0x4e938868cb17a566e0366c83eeb37de0e0da9da48def8428fabb26dba77bc2a5",
+    "height": 80,
     "capacity": 60000000000,
-    "payer": 40000000000,
-    "receiver": 0
+    "payer": 39999999000,
+    "receiver": 1000
   },
   "paused": {
     "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
-    "channel": "0x1e10a906df40e72caa2a19a8c292c334be65302037071c4eb5779433f4215a8c",
+    "channel": "0x9c3a135915cf674eb66a78bd372bc1a1b8f5acfc1a6f71ca96eac152bee310e5",
     "provider": 3,
     "outpoint": {
-      "tx_hash": "0x2f2d22307c1ce90bbe55258f1619a822dae180ac0f3ff3d323fcc63264bf0637",
+      "tx_hash": "0x9672a928afb2bc2f1b2a93df2e9623cf28cf948ba65810b0580edf5705d7579c",
       "index": "0x0"
     },
-    "block": "0x39ca690bed5fab7b23cae345a32d33e4a346ceef73cb0256158cbe49463e9cd7",
-    "height": 77,
-    "capacity": 60000000000,
-    "payer": 39999998000,
-    "receiver": 2000
-  },
-  "after": {
-    "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
-    "channel": "0x1e10a906df40e72caa2a19a8c292c334be65302037071c4eb5779433f4215a8c",
-    "provider": 3,
-    "outpoint": {
-      "tx_hash": "0x2f2d22307c1ce90bbe55258f1619a822dae180ac0f3ff3d323fcc63264bf0637",
-      "index": "0x0"
-    },
-    "block": "0x39ca690bed5fab7b23cae345a32d33e4a346ceef73cb0256158cbe49463e9cd7",
-    "height": 77,
+    "block": "0x4e938868cb17a566e0366c83eeb37de0e0da9da48def8428fabb26dba77bc2a5",
+    "height": 80,
     "capacity": 60000000000,
     "payer": 39999997000,
     "receiver": 3000
   },
+  "after": {
+    "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+    "channel": "0x9c3a135915cf674eb66a78bd372bc1a1b8f5acfc1a6f71ca96eac152bee310e5",
+    "provider": 3,
+    "outpoint": {
+      "tx_hash": "0x9672a928afb2bc2f1b2a93df2e9623cf28cf948ba65810b0580edf5705d7579c",
+      "index": "0x0"
+    },
+    "block": "0x4e938868cb17a566e0366c83eeb37de0e0da9da48def8428fabb26dba77bc2a5",
+    "height": 80,
+    "capacity": 60000000000,
+    "payer": 39999996000,
+    "receiver": 4000
+  },
   "receipts": [
     {
       "mode": "down",
-      "hash": "0xf9235e7480bdb7d5c073d05b674223f0df4bd6c2508d740a7c59d552a0248da1",
+      "hash": "0x5ef79e322767e6c6ec4b9bd459f471cc6ee058c803b716db7cbec7cf8ed4552d",
       "invoice": "Paid",
       "payer": "Success",
       "amount": 1000,
@@ -53,7 +53,7 @@
     },
     {
       "mode": "up",
-      "hash": "0xb96a8447ecd1efdd7fc08b9a1ed5f222eac8f227e99ded694669e1fcc8c7c491",
+      "hash": "0x7668d058183c6a4236fb1cdae939b1f94c1de33d2c881e60cf6847f98a7cea37",
       "invoice": "Paid",
       "payer": "Success",
       "amount": 1000,
@@ -62,7 +62,7 @@
     },
     {
       "mode": "nearest",
-      "hash": "0x0114c33aabe619f6bb93c31364d3cb1cddbfcb7426700c50ab06988908a64224",
+      "hash": "0xc66e7eea2006a2264f80453f9ace06dc456262bb4c1b5eac07bc5b32266a1cb1",
       "invoice": "Paid",
       "payer": "Success",
       "amount": 1000,
@@ -73,7 +73,7 @@
   "review": {
     "error": "Operator approval required",
     "report": {
-      "task": "7fe5360e3a7521eb62668ac1b88708ea",
+      "task": "013495dc9f6d9fd8c44b7684159432d0",
       "unit": "dev shannons",
       "cap": 3000,
       "max_calls": 3,
@@ -89,8 +89,11 @@
           "cost": 1000,
           "decision": "automatic",
           "state": "completed",
-          "started": 1797192723,
-          "elapsed_ms": 602
+          "started": 1797214970,
+          "elapsed_ms": 426,
+          "payment": "0x5ef79e322767e6c6ec4b9bd459f471cc6ee058c803b716db7cbec7cf8ed4552d",
+          "failed": 500,
+          "total": 1111
         },
         {
           "operation": "up",
@@ -99,8 +102,21 @@
           "cost": 1000,
           "decision": "automatic",
           "state": "completed",
-          "started": 1797192724,
-          "elapsed_ms": 588
+          "started": 1797214970,
+          "elapsed_ms": 464,
+          "payment": "0x7668d058183c6a4236fb1cdae939b1f94c1de33d2c881e60cf6847f98a7cea37",
+          "failed": 383,
+          "total": 1111
+        }
+      ],
+      "reviews": [
+        {
+          "operation": "nearest",
+          "tool": "checkout-v1",
+          "digest": "65dd68ea150d30fa14b1a41ebe376c8f5bf155619ab528db2e58ee5e0eb7c6e7",
+          "cost": 1000,
+          "requested": 1797214971,
+          "status": "pending"
         }
       ]
     },
@@ -109,12 +125,12 @@
   "completion": {
     "result": {
       "failed": 0,
-      "payment": "0x0114c33aabe619f6bb93c31364d3cb1cddbfcb7426700c50ab06988908a64224",
+      "payment": "0xc66e7eea2006a2264f80453f9ace06dc456262bb4c1b5eac07bc5b32266a1cb1",
       "total": 1111,
       "valid": true
     },
     "report": {
-      "task": "7fe5360e3a7521eb62668ac1b88708ea",
+      "task": "013495dc9f6d9fd8c44b7684159432d0",
       "unit": "dev shannons",
       "cap": 3000,
       "max_calls": 3,
@@ -130,8 +146,11 @@
           "cost": 1000,
           "decision": "automatic",
           "state": "completed",
-          "started": 1797192723,
-          "elapsed_ms": 602
+          "started": 1797214970,
+          "elapsed_ms": 426,
+          "payment": "0x5ef79e322767e6c6ec4b9bd459f471cc6ee058c803b716db7cbec7cf8ed4552d",
+          "failed": 500,
+          "total": 1111
         },
         {
           "operation": "up",
@@ -140,8 +159,11 @@
           "cost": 1000,
           "decision": "automatic",
           "state": "completed",
-          "started": 1797192724,
-          "elapsed_ms": 588
+          "started": 1797214970,
+          "elapsed_ms": 464,
+          "payment": "0x7668d058183c6a4236fb1cdae939b1f94c1de33d2c881e60cf6847f98a7cea37",
+          "failed": 383,
+          "total": 1111
         },
         {
           "operation": "nearest",
@@ -150,8 +172,21 @@
           "cost": 1000,
           "decision": "approved",
           "state": "completed",
-          "started": 1797192725,
-          "elapsed_ms": 655
+          "started": 1797214971,
+          "elapsed_ms": 398,
+          "payment": "0xc66e7eea2006a2264f80453f9ace06dc456262bb4c1b5eac07bc5b32266a1cb1",
+          "failed": 0,
+          "total": 1111
+        }
+      ],
+      "reviews": [
+        {
+          "operation": "nearest",
+          "tool": "checkout-v1",
+          "digest": "65dd68ea150d30fa14b1a41ebe376c8f5bf155619ab528db2e58ee5e0eb7c6e7",
+          "cost": 1000,
+          "requested": 1797214971,
+          "status": "approved"
         }
       ]
     },

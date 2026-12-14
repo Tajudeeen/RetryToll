@@ -36,7 +36,7 @@ The announcement lists no numerical weights. These are internal assessments.
 | Functional completeness | Strong within scope | Start, pause, resume and download one checkout repair. Other tasks are unsupported. |
 | User flow and experience | Strong | At 6,000 inspect three receipts before approving. The fifth closes the job with 1,000 left. |
 | Relevance to Fiber and CKB | Partial | The video shows two separately paid services. The cap and reuse work locally even without Fiber. Independent settlement demand is untested. |
-| Technical soundness | Promising | [Boundary tests](test_limits.py) and [restart evidence](recovery.log) cover tight caps and recovery after settlement. An ambiguous earlier hold can still block work. |
+| Technical soundness | Promising | [Boundary tests](tests/test_limits.py) and [restart evidence](recovery.log) cover tight caps and recovery after settlement. An ambiguous earlier hold can still block work. |
 | User friendliness | Mixed | No wallet needed to try it. Ask a new operator to explain why a failed check was paid and how much approval authorizes. |
 | Market viability | Weak | No paying buyer or independent supplier. Market estimates and pricing are hypotheses. |
 | Documentation quality | Strong | [Setup](README.md) and [model notes](MODEL.md) separate scripted, replay and live runs. Fresh setup by another developer remains unverified. |

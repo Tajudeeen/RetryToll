@@ -126,7 +126,7 @@ class Service:
                 db.execute("INSERT INTO policies VALUES(?,?,?)",
                            (task, json.dumps(policy), hashlib.sha256(access.encode()).hexdigest()))
             return 201, dict(task=task, agent_token=access, policy=policy)
-        match = re.fullmatch(r"/v1/tasks/([0-9a-f]{32})/(check|approve|report)", path)
+        match = re.fullmatch(r"/v1/tasks/([0-9a-f]{32})/(check|approve|reject|report)", path)
         if not match:
             return 404, {"error": "Unknown route"}
         task, action = match.groups()
@@ -137,7 +137,7 @@ class Service:
         if row is None or not (operator or hmac.compare_digest(
                 hashlib.sha256(key.encode()).hexdigest(), row["agent_digest"])):
             return 403, {"error": "Access denied"}
-        if action == "approve" and not operator:
+        if action in ("approve","reject") and not operator:
             return 403, {"error": "Operator required"}
         policy = json.loads(row["policy"])
         with Task(self.path, task, cap=policy["cap"], max_calls=policy["max_calls"],
@@ -145,6 +145,15 @@ class Service:
             if action == "report":
                 return 200, job.report()
             request = read_json(env)
+            if action == "reject":
+                if set(request) != {"operation","digest"} or not all(
+                        isinstance(value,str) for value in request.values()):
+                    raise ValueError()
+                try:
+                    job.reject(request["operation"],request["digest"])
+                except Stopped as exc:
+                    return 409, dict(error=str(exc), report=job.report())
+                return 200, job.report()
             if (set(request) != {"operation", "candidate"}
                     or not isinstance(request["candidate"], str)
                     or not isinstance(request["operation"], str)
@@ -164,7 +173,7 @@ class Service:
                     return validate(raw, policy["fields"])
             try:
                 outcome = job.call(operation, tool, candidate, policy["price"], run,
-                                   approved=action == "approve")
+                                   approved=action == "approve", require_request=True)
             except Stopped as exc:
                 return 409, dict(error=str(exc), report=job.report())
             return 200, dict(result=outcome, report=job.report())

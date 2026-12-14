@@ -1,0 +1,78 @@
+{
+  "before": {
+    "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+    "channel": "0x9c3a135915cf674eb66a78bd372bc1a1b8f5acfc1a6f71ca96eac152bee310e5",
+    "provider": 3,
+    "outpoint": {
+      "tx_hash": "0x9672a928afb2bc2f1b2a93df2e9623cf28cf948ba65810b0580edf5705d7579c",
+      "index": "0x0"
+    },
+    "block": "0x4e938868cb17a566e0366c83eeb37de0e0da9da48def8428fabb26dba77bc2a5",
+    "height": 80,
+    "capacity": 60000000000,
+    "payer": 40000000000,
+    "receiver": 0
+  },
+  "after": {
+    "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+    "channel": "0x9c3a135915cf674eb66a78bd372bc1a1b8f5acfc1a6f71ca96eac152bee310e5",
+    "provider": 3,
+    "outpoint": {
+      "tx_hash": "0x9672a928afb2bc2f1b2a93df2e9623cf28cf948ba65810b0580edf5705d7579c",
+      "index": "0x0"
+    },
+    "block": "0x4e938868cb17a566e0366c83eeb37de0e0da9da48def8428fabb26dba77bc2a5",
+    "height": 80,
+    "capacity": 60000000000,
+    "payer": 39999999000,
+    "receiver": 1000
+  },
+  "report": {
+    "task": "b322e68af8de2ecbc2a68c1c097c631a",
+    "unit": "dev shannons",
+    "cap": 3000,
+    "max_calls": 3,
+    "review_after": 2,
+    "spent": 1000,
+    "held": 0,
+    "available": 2000,
+    "calls": [
+      {
+        "operation": "down",
+        "tool": "checkout-v1",
+        "digest": "de3ab95e50ad3796e3f0bf7b1ac9c2f97956f21c26db026dda5277ffe7294e34",
+        "cost": 1000,
+        "decision": "automatic",
+        "state": "void",
+        "started": 1797214967,
+        "elapsed_ms": null
+      },
+      {
+        "operation": "up",
+        "tool": "checkout-v1",
+        "digest": "5cc8d1cb43ae1748bf72fa3376dee404ffb2b5276db89b45976f5435183ee710",
+        "cost": 1000,
+        "decision": "automatic",
+        "state": "completed",
+        "started": 1797214967,
+        "elapsed_ms": null,
+        "payment": "0x6158b473b2a453f65bce021637e58beff65a9957d16f0a4e6738839a2f2d8d25",
+        "failed": 383,
+        "total": 1111
+      }
+    ],
+    "reviews": []
+  },
+  "payments": [
+    [
+      "down",
+      "0x44e9a4ceb2dda71a6e7b4a3658d7c69d432d3b855b6924dd3bd10a083926c823",
+      "cancelled"
+    ],
+    [
+      "up",
+      "0x6158b473b2a453f65bce021637e58beff65a9957d16f0a4e6738839a2f2d8d25",
+      "paid"
+    ]
+  ]
+}

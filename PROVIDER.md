@@ -25,3 +25,9 @@ In the isolated lab, set RETRYTOLL_SECRET to the same random 32-byte hex secret 
 4. The buyer checks the delivery and independently reruns the oracle before settlement. Invalid delivery triggers cancellation. If settlement is unclear, further spending stays blocked until reconciled.
 
 A production pilot would require separate operator identities, independent invoicing and node administration, explicit network trust, rate limiting, key rotation and an agreement on who arbitrates invalid work. Both nodes and the service are currently controlled by one builder. The SDK and hosted custom checker are separate experiments with no automatic billing.
+
+## Test the LangGraph integration
+
+Run `bash dev.sh bash provider_run.sh --agent --scripted --folder .jobs/http-agent` with the [agent dependencies](AGENT.md) installed in a fresh disposable lab. Remove `--scripted` for a reviewer prompt. The [capture](evidence/http-agent-fiber.json) and [request log](evidence/http-agent.log) show three quotes, three deliveries and the two approval decisions. The supplied adapter checks a fixed suite against a buyer-side oracle. A separate process demonstrates interoperability. It does not establish independent node ownership or commercial demand.
+
+For a third-party evaluation, agree on the test suite, quote and dispute process first. Keep each operator's credentials private. Record provider-side receipts separately, compare the payment hashes and amounts on both sides, and time the reconciliation. The current lab still needs trusted access to the verifier node. Do not expose its administrative RPC. Report any trial as supervised until the operators actually control separate infrastructure.

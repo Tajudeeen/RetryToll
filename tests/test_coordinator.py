@@ -49,3 +49,29 @@ class PaymentTests(unittest.TestCase):
         with self.assertRaises(Blocked):
             self.job.purchase_once("one", 3, self.fail)
         self.assertEqual(rpc.call_count, 5)
+
+    @patch("coordinator.wait")
+    @patch("coordinator.rpc")
+    def test_resume_saved_delivery(self,rpc,wait):
+        rpc.side_effect=[dict(invoice_address="test"),{},TimeoutError()]
+        with self.assertRaises(TimeoutError):
+            self.job.purchase_once("verify",3,lambda:{"ok":True})
+        original=self.job.db.execute("select hash from payments").fetchone()[0]
+        rpc.side_effect=[dict(status="Received",invoice={"amount":"0x3e8"}),
+                         dict(status="Inflight"),{},dict(status="Paid"),
+                         dict(status="Success",fee="0x0")]
+        self.assertEqual(self.job.purchase_once("verify",3,self.fail),(original,{"ok":True}))
+        self.assertEqual(self.job.db.execute("select count(*) from settlement_keys").fetchone()[0],0)
+        self.assertEqual(sum(c.args[1]=="send_payment" for c in rpc.call_args_list),1)
+
+    @patch("coordinator.wait")
+    @patch("coordinator.rpc")
+    def test_changed_delivery_stays_blocked(self,rpc,wait):
+        rpc.side_effect=[dict(invoice_address="test"),{},TimeoutError()]
+        with self.assertRaises(TimeoutError):
+            self.job.purchase_once("verify",3,lambda:{"ok":True})
+        self.job.db.execute("update payments set output='{}'")
+        rpc.side_effect=[dict(status="Received",invoice={"amount":"0x3e8"}),dict(status="Inflight")]
+        with self.assertRaises(Blocked):
+            self.job.reconcile("verify")
+        self.assertFalse(self.job.reserve("next",1000))

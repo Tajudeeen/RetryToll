@@ -23,4 +23,18 @@ fi
 FIBER_SECRET_KEY_PASSWORD=password$i fnn --fiber-listening-addr "/ip4/127.0.0.1/tcp/834$((i+3))" -d nodes/$i >$i.log 2>&1 &
 sleep 2
 done
-cd "$project"; if [ "$#" -gt 0 ]; then "$@"; else wait; fi
+cd "$project"
+python - <<'CHECK'
+import time
+from rpc import rpc
+for i in (1,2,3):
+    for attempt in range(60):
+        try:
+            rpc(i,"node_info")
+            break
+        except (OSError,RuntimeError):
+            time.sleep(.5)
+    else:
+        raise SystemExit(f"Fiber node {i} did not become ready. Inspect {i}.log")
+CHECK
+if [ "$#" -gt 0 ]; then "$@"; else wait; fi

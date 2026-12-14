@@ -21,6 +21,7 @@ with sync_playwright() as p:
     page.locator("#cap").fill("6000")
     page.locator("#start").click()
     page.locator("[data-act=leave]").click()
+    page.get_by_text("1 awaiting approval · 0 interrupted", exact=True).wait_for()
     page.locator("#history").select_option(index=1)
     page.locator("[data-act=approve]").click()
     page.locator("[data-act=patch]").wait_for()

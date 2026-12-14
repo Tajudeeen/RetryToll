@@ -105,7 +105,7 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
 <div id="splash" aria-hidden="true"><span class="brand"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</span></div>
 <header><nav>
 <a class="brand" href="/"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</a>
-<div class="tabs"><a href="/">Overview</a><a href="/workspace/" aria-current="page">Workspace</a><a href="/trial/">New run</a><a href="/tasks/">JSON</a><a href="/payments/">Payments</a><button onclick="document.getElementById('pilot').showModal()">Compare costs</button></div>
+<div class="tabs"><a href="/">Overview</a><a href="/workspace/" aria-current="page">Workspace</a><a href="/trial/">New run</a><a href="/tasks/">Check JSON</a><a href="/payments/">Payments</a><button onclick="document.getElementById('pilot').showModal()">Compare costs</button></div>
 <span id="mode">Connecting…</span></nav></header>
 <main>
 <div class="workspaceHead" id="hero"><div class="eyebrow">Coding agent · Python</div><h1>Repair workspace</h1>
@@ -115,6 +115,13 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
 <div id="storageNote" role="status"></div>
 <div id="notice" role="alert"></div>
 <div id="view"></div>
+<section id="activity">
+<div class="row"><h2>Repair history</h2><span id="queueCount" class="tag"></span></div>
+<p id="historyScope"></p><div id="recent"></div>
+<details><summary>Connect an agent or review a request</summary>
+<p>Use the private reviewer terminal for API jobs. It shows the exact proposal, previous failures and remaining budget before you decide. Keep reviewer credentials off this page.</p>
+<div class="row"><a href="/trial/#integrate">Run the local agent →</a><a href="https://github.com/Tajudeeen/RetryToll/blob/main/OPERATIONS.md">Open reviewer guide ↗</a></div></details>
+</section>
 <div class="row"><a href="/payments/">Inspect recorded Fiber payments →</a><a href="/#steps">How it works</a></div>
 </main>
 <footer><div class="foot"><a class="brand" href="/"><img class="logo" src="/retrytoll.svg" alt="">RetryToll</a><span>Fiber Network · CKB devnet · No real funds</span>
@@ -227,6 +234,7 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
       running: "In progress",
       blocked: "Payment needs review",
       interrupted: "Interrupted",
+      cancelled: "Reservation released",
       failed: "Checks failed",
       budget: "Budget reached",
     };
@@ -246,7 +254,35 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
       $("scope").textContent = data.mode==="replay" ? "Recorded run · Simulated charges · No wallet needed" : "Live local Qwen · Private development funds";
     }
 
+    let previousHistory="";
+    function activity(jobs){
+      const fingerprint=JSON.stringify(jobs.map(x=>[x.id,x.status,x.paid,x.held]));
+      if(fingerprint===previousHistory)return;
+      previousHistory=fingerprint;
+      const waiting=jobs.filter(x=>x.status==="paused");
+      const needsHelp=jobs.filter(x=>["blocked","interrupted"].includes(x.status));
+      $("queueCount").textContent=waiting.length+" awaiting approval · "+needsHelp.length+" interrupted";
+      $("historyScope").textContent=!jobs.length?"No repairs yet. Start one above to track its budget.":
+        data.mode==="replay"?"Simulated charges from recorded repairs in this browser. Each run has its own budget.":"Private devnet assignments on this machine.";
+      $("recent").replaceChildren();
+      for(const x of [...waiting,...needsHelp,...jobs.filter(x=>!waiting.includes(x)&&!needsHelp.includes(x))]){
+        const row=document.createElement("article");
+        row.className="row";
+        const detail=document.createElement("div");
+        const title=document.createElement("b");
+        title.textContent="#"+x.id.slice(0,6)+" · "+labels[x.status];
+        const amount=document.createElement("p");
+        amount.style.margin="3px 0";
+        amount.textContent=fmt(x.paid)+" of "+fmt(x.cap)+" spent · "+fmt(x.held)+" reserved";
+        detail.append(title,amount);
+        const open=document.createElement("button");
+        open.textContent=x.status==="paused"?"Review →":"Open →";
+        open.onclick=()=>{select(x.id);$("heading").scrollIntoView({block:"start"})};
+        row.append(detail,open);$("recent").append(row);
+      }
+    }
     function render() {
+      activity(data.jobs);
       const j = (current = data.jobs.find((x) => x.id === id));
       const menu =
         '<option value="">' + (j ? "＋ New repair" : "Run history ("+data.jobs.length+")") + "</option>" +
@@ -268,7 +304,7 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
       if (key === last) return;
       last = key;
       $("hero").hidden=!!j;
-      document.querySelectorAll('a[href^="/payments/"]').forEach(a=>a.href="/payments/"+(j?"#"+j.id:""));
+      document.querySelectorAll('a[href="/payments/"],a[data-payment-link]').forEach(a=>{a.dataset.paymentLink="true";a.href="/payments/"+(j?"#"+j.id:"")});
       $("heading").setAttribute("aria-live","polite");
       $("heading").textContent=j ? "Repair activity" : "New assignment";
       if (!j) {
@@ -297,6 +333,8 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
             "<section class=pass><h2>All checks passed</h2><pre>" +
             esc(j.patch || "") +
             "</pre><button data-act=patch>Download patch</button></section>",
+          cancelled:
+            "<section class=alert><h2>Payment cancelled</h2><p>The cancelled hold was released. Earlier paid work still counts. This assignment is closed. Review its receipts before starting another.</p><button data-act=leave>Back to repairs</button></section>",
           budget:
             "<section>The next attempt requires 2,000 available shannons. Existing results are saved.</section>",
           failed:
@@ -304,7 +342,7 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
           running:
             "<section role=status>Checking the repair and reconciling payments…</section>",
         }[s] ||
-        "<section class=alert><p>Execution stopped. An unresolved payment stays reserved. Resume checks its original hash before continuing the approved job.</p><button data-act=recover>Reconcile and resume</button></section>";
+        "<section class=alert><p>Payment status needs review. The amount stays reserved while the outcome is unknown. Recheck the original payment before attempting any new work. <a href='/payments/#recovery'>See recovery examples</a></p><button data-act=recover>Reconcile and resume</button></section>";
       $("view").innerHTML =
         "<div class=grid><div><section><span class=tag>" +
         labels[s] +
@@ -320,7 +358,7 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
               `<article><div class=row><b>${i + 1} · ${esc(t.strategy)}</b><span>${fmt(t.total - t.failed)} / ${fmt(t.total)} passed</span></div><div class=bar><div style="width:${100 * (1 - t.failed / t.total)}%"></div></div><pre>return ${esc(t.expression)}</pre>${j.attempts.slice(0, i).some((x) => x.tests === t.tests) ? "<span class=tag>Report reused</span>" : ""}${t.failed ? "<div class=muted>" + t.examples.map(([n, p, e, v]) => n + "¢ at " + p + "% off · expected " + e + "¢, got " + v + "¢").join("<br>") + "</div>" : ""}</article>`,
           )
           .join("") +
-        "</section></div><div><section><small>Settled · dev shannons</small><div class=num>" +
+        "</section></div><div><section><small>"+(data.mode==="replay"?"Simulated · dev shannons":"Settled · dev shannons")+"</small><div class=num>" +
         fmt(j.paid) +
         '</div><progress value="' +
         (j.paid + j.held) +

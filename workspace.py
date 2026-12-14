@@ -82,6 +82,9 @@ def state(path):
     )
     if d["status"] == "running" and d["id"] not in ACTIVE:
         d["status"] = "interrupted"
+    if d["status"] in ("interrupted","blocked") and any(
+            r["state"]=="cancelled" for r in d["receipts"]):
+        d["status"]="cancelled"
     if d["status"] == "passed":
         d["patch"] = patch(d["attempts"][-1]["expression"])
     return d
@@ -164,13 +167,13 @@ class Console(BaseHTTPRequestHandler):
         if self.headers.get("Host") != host:
             return self.send_error(403)
         if self.path == "/":
-            page = (ROOT / "landing.html").read_text()
+            page = (ROOT / "web/landing.html").read_text()
             if mode == "devnet":
                 page = page.replace("Interactive replay · No wallet or real funds needed",
                                     "Example only · Workspace runs local devnet payments")
             return self.reply(page.encode())
         if self.path in ("/workspace/", "/workspace"):
-            return self.reply((ROOT / "console.html").read_bytes())
+            return self.reply((ROOT / "web/console.html").read_bytes())
         if self.path in ("/trial/", "/trial"):
             from pages import trial
             return self.reply(trial().encode())
@@ -181,7 +184,7 @@ class Console(BaseHTTPRequestHandler):
             from pages import payments
             return self.reply(payments().encode())
         if self.path == "/retrytoll.svg":
-            return self.reply((ROOT / "retrytoll.svg").read_bytes(), mime="image/svg+xml")
+            return self.reply((ROOT / "web/retrytoll.svg").read_bytes(), mime="image/svg+xml")
         if self.path == "/settlement.json":
             return self.reply((ROOT / "evidence/settlement.json").read_bytes(), mime="application/json")
         if self.path != "/jobs":

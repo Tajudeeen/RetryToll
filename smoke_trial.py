@@ -47,6 +47,10 @@ with sync_playwright() as p:
     assert "2,000 spent" in page.inner_text("#agentDeltas")
     page.get_by_text("After restart",exact=True).click()
     assert "3,000 received" in page.inner_text("#agentDeltas")
+    assert "1,000 spent · 0 reserved · 2,000 available" in page.inner_text("#recoveredTotals")
+    with page.expect_download() as downloaded:
+        page.click("#saveRecovery")
+    assert json.loads(downloaded.value.path().read_text())["payments"][0][2]=="cancelled"
     page.click("#verifyCapture")
     assert "Matched 5,000" in page.inner_text("#auditResult")
     page.click("#mismatch")

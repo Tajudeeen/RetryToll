@@ -12,7 +12,7 @@ The [existing public site](https://retrytoll.sharpcucumber512.chatgpt.site/) sta
 - `/tasks/` validates JSON locally. Names and summary information stay in that browser's history.
 - `/payments/` displays the private lab capture. The video link redirects to the original hosted MP4. Keep that source online.
 
-The static build does not include database files, lab code or server secrets. No catch-all redirect is needed. Do not point the public build at the private lab. To verify a local export run `python -m unittest test_deployment`. For browser testing see [release checks](RELEASE.md).
+The static build does not include database files, lab code or server secrets. No catch-all redirect is needed. Do not point the public build at the private lab. To verify a local export run `python -m unittest tests.test_deployment`. For browser testing see [release checks](RELEASE.md).
 
 ## Railway
 
@@ -30,7 +30,7 @@ python api/smoke.py
 mkdir -p /tmp/retrytoll-data
 export RETRYTOLL_DATA_DIR=/tmp/retrytoll-data
 export RETRYTOLL_OPERATOR_TOKEN="$(python -c 'import secrets;print(secrets.token_urlsafe(32))')"
-python -m gunicorn --bind 127.0.0.1:8080 --workers 1 --threads 4 'api.service:create_app()'
+python -m gunicorn --no-control-socket --bind 127.0.0.1:8080 --workers 1 --threads 4 'api.service:create_app()'
 ```
 
 ### Client walkthrough
@@ -57,7 +57,7 @@ echo '{"ticket":"T7","priority":"high"}' | python api/client.py approve --task "
 python api/client.py report --task "$task"
 ```
 
-The API accepts POST /v1/tasks and POST /v1/tasks/{id}/check or /approve, and GET /v1/tasks/{id}/report. Checks take an operation label and a candidate string. Approval dispatches the exact candidate submitted by the reviewer. A denied request stores no pending payload. The operator can approve a fresh operation, subject to the original cap. A completed operation returns its cached result only for the same input, including whitespace. Use a new ID for a new attempt. Do not retry blindly after a connection failure.
+The API accepts POST /v1/tasks and POST /v1/tasks/{id}/check or /approve or /reject, and GET /v1/tasks/{id}/report. Checks take an operation label and a candidate string. Approval dispatches the exact candidate submitted by the reviewer. A request that reaches the review gate stores its operation, input digest, price and tool. The operator can only approve that exact request. To reject, send the operation and digest to /reject or use the [reviewer terminal](OPERATIONS.md). A completed operation returns its cached result only for the same input, including whitespace. Use a new ID for a new attempt. Do not retry blindly after a connection failure.
 
 This pilot stores the policy, hashed task credentials, input digests, per-call metadata and validation outcomes. It does not store the candidate string. Treat field names, labels and digests as sensitive. The service validates one candidate per request. Caller code decides when to stop after success. It has no public signup, billing, user management, per-agent token revocation UI or automatic recovery of uncertain charges. Keep access restricted and arrange backups before relying on the ledger.
 

@@ -1,5 +1,5 @@
 # RetryToll | Budgeted checkout repair
-[Deployment guide](DEPLOY.md) · [Private API client](api/client.py)
+[Review and recovery](OPERATIONS.md) · [Deployment guide](DEPLOY.md) · [Private API client](api/client.py)
 
 [Try the replay](https://retrytoll.sharpcucumber512.chatgpt.site) · [Watch the live devnet recording](https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4) · [Judge walkthrough](SUBMISSION.md)
 
@@ -8,6 +8,12 @@ RetryToll gives an engineering lead a decision before a coding agent buys anothe
 **Start here.** [Run your own price tests](https://retrytoll.sharpcucumber512.chatgpt.site/trial/) and try stopping after two failures. Compare the result with an automatic runner. Then [inspect the agent payments](https://retrytoll.sharpcucumber512.chatgpt.site/payments/#agent-proof). The browser uses simulated credits. In a separate [reproducible LangGraph and MCP experiment](AGENT.md), the same search settled three verifier invoices through a private Fiber channel funded on CKB. Run `python -m api.fiber_audit` to check the capture offline.
 
 A human review can skip a useless check or miss a working fix. The [comparison](AGENT.md#measure-the-tradeoff) shows both outcomes. The buyer and provider in the lab share one operator. The [pilot plan](PILOT.md) describes what remains to be tested with customers.
+
+## Verify the build
+
+Run `python -m unittest`, `python -m api.fiber_audit` and `python audit.py` from the repository root. The [recovery test](evidence/agent-recovery.json) cancelled one invalid delivery, restored a second interrupted purchase and ended with zero held. A [separate HTTP verifier run](evidence/http-agent-fiber.json) matched three agent calls with three paid invoices. One developer operated both services.
+
+The browser source is in [web](web), the policy implementation in [sdk](sdk), the agent gateway in [api](api), checks in [tests](tests) and network captures in [evidence](evidence). The root Python programs run the private experiments and build the static site.
 
 ## Choose a workflow
 
@@ -123,6 +129,6 @@ The scripted agent repeats a bad rounding fix. The second evaluation reuses the 
 ## Recovery and limits
 The live checkout path stores a hash and reservation before the first payment request, then saves the provider output before settlement. After a crash, replay queries the original invoice and payer. Only a matching paid invoice and successful zero-fee transfer release the saved work. The recovery_demo.py test exits the child process after settlement but before the local receipt update, resumes, then replays the job. See recovery.log. The separate payment.py smoke test is intentionally outside the assignment budget.
 
-Serial execution only. An interrupted request before settlement may leave an unresolved hold or an unsent reservation. The coordinator blocks new spending until reconciliation. It cannot restore a lost preimage or automatically repair a missing invoice. Never delete a job database to bypass this safeguard. The demo uses fixed operation IDs for the bundled fixture only. Separate projects require separate databases. No public funds, production wallets or external repositories.
+Serial execution only. An interrupted request before settlement may leave an unresolved hold or an unsent reservation. The coordinator blocks new spending until reconciliation. New jobs can settle a saved delivery after a restart. Missing settlement material or a missing invoice still requires investigation. See the [recovery guide](OPERATIONS.md). Never delete a job database to bypass this safeguard. The demo uses fixed operation IDs for the bundled fixture only. Separate projects require separate databases. No public funds, production wallets or external repositories.
 
 The original replay counts repeated purchases for comparison. Live mode caches identical work, so the replay's modeled savings do not measure additional live savings from pausing. Historical paid.log and live.json describe the first devnet run.

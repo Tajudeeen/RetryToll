@@ -13,7 +13,7 @@ python -m pip install -r api/agent_requirements.txt
 python -m api.pilot --out run.json
 ```
 
-Type `approve` when prompted, or press Enter to stop. This starts a temporary loopback API, creates a scoped task, launches LangGraph and calls an MCP server over standard input and output. A new agent process replays the task after approval. Each mode is its own operation ID. A completed operation returns its previous result. The temporary database is removed on exit. Use a new output filename each time.
+Type `approve` or `reject` when prompted, or press Enter to stop. Use the [reviewer terminal](OPERATIONS.md) for a persistent job. This starts a temporary loopback API, creates a scoped task, launches LangGraph and calls an MCP server over standard input and output. A new agent process replays the task after approval. Each mode is its own operation ID. A completed operation returns its previous result. The temporary database is removed on exit. Use a new output filename each time.
 
 [New run](https://retrytoll.sharpcucumber512.chatgpt.site/trial/) lets you edit prices, run the same decision locally and download cases.json. Pass that file with `--cases cases.json` and set `--cap 300`. Expand **Run with LangGraph and MCP** to inspect run.json. Browser checks run in JavaScript. The Python runner uses a deterministic graph with no LLM or API subscription. Both use simulated credits.
 
@@ -58,11 +58,11 @@ Two jobs can reach review with the same spending history and differ on the next 
 Follow the [isolated devnet setup](README.md#reproduce-in-an-isolated-disposable-linux-x86-64-environment) through extraction of the CKB binary. Install the agent dependencies as above. Use a fresh project checkout and a new disposable LAB directory. Run these commands in place of the final run.sh command.
 
 ```bash
-bash dev.sh bash -ec 'python channels.py && python -m api.fiber_trial'
+bash dev.sh bash -ec 'python channels.py && python -m api.fiber_trial --scripted'
 python -c 'import json; from api.fiber_audit import audit; print(audit(json.load(open(".jobs/fiber-trial/capture.json"))))'
 ```
 
-The harness uses a fresh .jobs/fiber-trial directory and refuses to overwrite it. Keep it for investigation if a payment times out. Never rerun blindly. `python -m api.fiber_audit` checks the committed capture offline.
+Omit `--scripted` for an interactive reviewer decision. The harness uses a fresh .jobs/fiber-trial directory and refuses to overwrite it. Keep it for investigation if a payment times out. Never rerun blindly. `python -m api.fiber_audit` checks the committed capture offline.
 
 1. The payer checks the funding cell and the channel balance before creating a hold. The verifier process checks its received invoice. The trusted coordinator cross-checks its report before settlement.
 2. Down fails 500 cases. Up fails 383. Their reports cost 2,000 dev shannons together. The API pauses on the third proposal. The harness deliberately attempts approval with the agent credential and gets HTTP 403.

@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def payments(hosted=False):
-    shell = (ROOT / "console.html").read_text()
+    shell = (ROOT / "web/console.html").read_text()
     head = shell[:shell.index("<main>")].replace(
         "RetryToll · Agent spending controls", "Payments · RetryToll"
     ).replace('href="/workspace/" aria-current="page"', 'href="/workspace/"').replace(
@@ -23,7 +23,7 @@ def payments(hosted=False):
 <div class="eyebrow">Fiber Network · CKB devnet</div>
 <h1>Payment history</h1>
 <p>Explore the full recorded repair, independent of your workspace budget. Each provider used a separate CKB-funded channel. One developer operated all three nodes.</p></div>
-<p><a href="#agent-proof">See the separate LangGraph agent run ↓</a></p>
+<p><a href="#agent-proof">Agent payments ↓</a> · <a href="#recovery">Interrupted payments ↓</a></p>
 <section id="proof">
 <h2>Channel balances</h2>
 <p>Choose a checkpoint, then expand a provider to see the funding output and individual Fiber receipts. Amounts show changes since the start of the run.</p>
@@ -39,36 +39,39 @@ def payments(hosted=False):
 <div class="row"><a id="back" href="/workspace/">← Back to workspace</a>""" + video + """</div>
 </main>"""
     payload = raw.replace("<", "\\u003c")
-    from api.fiber_audit import audit as audit_agent
+    from api.fiber_audit import audit as audit_agent, audit_recovery
+    recovery=(ROOT / "evidence/agent-recovery.json").read_text()
+    audit_recovery(json.loads(recovery))
     agent = (ROOT / "evidence/agent-fiber.json").read_text()
     audit_agent(json.loads(agent))
-    body = body.replace("</main>", (ROOT / "agent_panel.html").read_text() + "</main>")
+    body = body.replace("</main>", (ROOT / "web/agent_panel.html").read_text() + "</main>")
     script = ("const agentCapture=" + agent.replace("<", "\\u003c") + ";\n"
-              + (ROOT / "payments.js").read_text())
+              + "const recoveryCapture=" + recovery.replace("<", "\u003c") + ";\n"
+              + (ROOT / "web/payments.js").read_text())
     return head + body + foot + f"<script>const evidence={payload};\n{script}</script></html>"
 
 
 def lab():
-    shell = (ROOT / "console.html").read_text()
+    shell = (ROOT / "web/console.html").read_text()
     head = shell[:shell.index("<main>")].replace(
         "RetryToll · Agent spending controls", "Custom tasks · RetryToll"
     ).replace('href="/workspace/" aria-current="page"', 'href="/workspace/"').replace(
         'href="/tasks/"', 'href="/tasks/" aria-current="page"'
     ).replace("Connecting…", "Local checks")
     foot = shell[shell.index("<footer>"):shell.index('<template id="setup">')]
-    body = (ROOT / "lab.html").read_text()
-    script = (ROOT / "lab.js").read_text()
+    body = (ROOT / "web/lab.html").read_text()
+    script = (ROOT / "web/lab.js").read_text()
     return head + body + foot + "<script>" + script + "</script></html>"
 
 
 def trial():
-    shell = (ROOT / "console.html").read_text()
+    shell = (ROOT / "web/console.html").read_text()
     head = shell[:shell.index("<main>")].replace(
         "RetryToll · Agent spending controls", "Checkout tests · RetryToll"
     ).replace('href="/workspace/" aria-current="page"', 'href="/workspace/"').replace(
         'href="/trial/"', 'href="/trial/" aria-current="page"'
     ).replace("Connecting…", "Simulated credits")
     foot = shell[shell.index("<footer>"):shell.index('<template id="setup">')]
-    body = (ROOT / "trial.html").read_text()
-    script = (ROOT / "trial.js").read_text()
+    body = (ROOT / "web/trial.html").read_text()
+    script = (ROOT / "web/trial.js").read_text()
     return head + body + foot + "<script>" + script + "</script></html>"

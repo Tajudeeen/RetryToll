@@ -11,10 +11,10 @@ raw = Path("evidence/settlement.json").read_text()
 d = json.loads(raw)
 audit(d)
 (out / "settlement.json").write_text(raw)
-html = Path("console.html").read_text().replace('fetch("/jobs"', 'publicJobs("/jobs"')
+html = Path("web/console.html").read_text().replace('fetch("/jobs"', 'publicJobs("/jobs"')
 script = ("const evidence=" + raw.replace("<", "\\u003c") + ";\nconst finalPatch="
           + json.dumps(patch(d["attempts"][-1]["expression"])) + ";\n"
-          + Path("replay.js").read_text())
+          + Path("web/replay.js").read_text())
 html = html.replace('<script id="workspace-script">', '<script id="workspace-script">' + script, 1)
 assert script in html and "fetch(" not in html and 'publicJobs("/jobs"' in html
 from pages import lab, payments, trial
@@ -22,5 +22,5 @@ from pages import lab, payments, trial
 for folder, page in [("trial", trial()), ("tasks", lab()), ("workspace", html), ("payments", payments(hosted=True))]:
     (out / folder).mkdir(exist_ok=True)
     (out / folder / "index.html").write_text(page)
-(out / "index.html").write_text(Path("landing.html").read_text())
-(out / "retrytoll.svg").write_bytes(Path("retrytoll.svg").read_bytes())
+(out / "index.html").write_text(Path("web/landing.html").read_text())
+(out / "retrytoll.svg").write_bytes(Path("web/retrytoll.svg").read_bytes())

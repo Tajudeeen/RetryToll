@@ -32,13 +32,21 @@ def pilot(cases, cap, review):
                                                       env=env, timeout=60))
         data = launch()
         if data.get("error") == "Operator approval required":
-            print("Two rules failed. Spent 200 credits. Nearest costs 100 more.", file=sys.stderr)
-            if review == "allow" or (review == "ask" and
-                    input("Type approve to test nearest once > ").strip() == "approve"):
-                if data["mode"] != "nearest":
-                    raise RuntimeError("Unexpected proposal")
+            from api.reviewer import decide
+            if data["mode"] != "nearest":
+                raise RuntimeError("Unexpected proposal")
+            if review == "ask":
+                allowed = decide(smoke.base,smoke.admin,task["task"])
+            elif review == "allow":
                 smoke.call("/v1/tasks/"+task["task"]+"/approve", smoke.admin,
                            dict(operation="nearest", candidate="nearest"))
+                allowed = True
+            else:
+                allowed = None
+            if allowed is False:
+                data["report"] = smoke.call("/v1/tasks/"+task["task"]+"/report",smoke.admin)
+                data["error"] = "Reviewer rejected this proposal"
+            if allowed:
                 data = launch()
                 if data["report"]["spent"] != 300 or len(data["report"]["calls"]) != 3:
                     raise RuntimeError("Unexpected charge")

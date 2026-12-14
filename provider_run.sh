@@ -10,7 +10,12 @@ trap 'kill "$pid" 2>/dev/null || true' EXIT
 for _ in {1..20};do
   kill -0 "$pid"
   if python -c 'import socket;socket.create_connection(("127.0.0.1",8793),1).close()' 2>/dev/null; then
-    python settlement.py
+    if [[ "${1:-}" == "--agent" ]]; then
+      shift
+      python -m api.fiber_trial "$@"
+    else
+      python settlement.py
+    fi
     exit 0
   fi
   sleep .25

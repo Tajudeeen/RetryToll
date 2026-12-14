@@ -13,26 +13,64 @@ class Blocked(RuntimeError):
     pass
 
 
+class Cancelled(Blocked):
+    """Terminal cancellation with confirmed payer failure."""
+
+
 class Coordinator(Ledger):
     def __init__(self, path, cap):
         super().__init__(path, cap)
+        if str(path) != ":memory:":
+            os.chmod(path, 0o600)
+        self.db.execute("PRAGMA secure_delete=ON")
+        self.db.execute("""CREATE TABLE IF NOT EXISTS settlement_keys(
+            hash TEXT PRIMARY KEY, preimage BLOB NOT NULL, output_digest TEXT NOT NULL)""")
         self.db.execute("""CREATE TABLE IF NOT EXISTS payments(
             key TEXT PRIMARY KEY, provider INTEGER, hash TEXT UNIQUE, output TEXT)""")
 
+    def _finish(self, key, h, state):
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            if not self.resolve(key, state):
+                raise Blocked("Payment has already changed state")
+            self.db.execute("DELETE FROM settlement_keys WHERE hash=?", (h,))
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            raise
+
     def reconcile(self, key):
-        i, h, output = self.db.execute(
-            "SELECT provider,hash,output FROM payments WHERE key=?", (key,)
-        ).fetchone()
-        invoice = rpc(i, "get_invoice", payment_hash=h)["status"]
+        i, h, output, amount, state = self.db.execute(
+            "SELECT provider,hash,output,amount,state FROM payments JOIN ops USING(key) WHERE key=?",
+            (key,)).fetchone()
+        if state == "paid":
+            return h, json.loads(output)
+        if state == "cancelled":
+            raise Cancelled("Payment already cancelled")
+        invoice = rpc(i, "get_invoice", payment_hash=h)
         payer = rpc(1, "get_payment", payment_hash=h)
-        if invoice == "Paid" and payer["status"] == "Success" and output is not None:
+        if "invoice" in invoice and int(invoice["invoice"]["amount"],16) != amount:
+            raise Blocked("Invoice amount mismatch")
+        if invoice["status"] == "Received" and output is not None:
+            saved = self.db.execute("SELECT preimage,output_digest FROM settlement_keys WHERE hash=?",
+                                    (h,)).fetchone()
+            if (not saved or "invoice" not in invoice or payer["status"] != "Inflight"
+                    or "0x"+hashlib.sha256(saved[0]).hexdigest()!=h
+                    or hashlib.sha256(output.encode()).hexdigest()!=saved[1]):
+                raise Blocked("Cannot confirm original settlement. Check the original invoice.")
+            rpc(i,"settle_invoice",payment_hash=h,payment_preimage="0x"+saved[0].hex())
+            wait(1,"get_payment",h,"Success")
+            invoice = rpc(i,"get_invoice",payment_hash=h)
+            payer = rpc(1,"get_payment",payment_hash=h)
+        if invoice["status"] == "Paid" and payer["status"] == "Success" and output is not None:
             if int(payer["fee"], 16) != 0:
                 raise Blocked("Unexpected fee, review required")
-            self.resolve(key, "paid")
-            return h, json.loads(output)
-        if invoice in ("Cancelled", "Expired") and payer["status"] == "Failed":
-            self.resolve(key, "cancelled")
-            raise Blocked("Cancelled, reservation released. Use a new attempt ID.")
+            result = json.loads(output)
+            self._finish(key, h, "paid")
+            return h, result
+        if invoice["status"] in ("Cancelled", "Expired") and payer["status"] == "Failed":
+            self._finish(key, h, "cancelled")
+            raise Cancelled("Cancelled, reservation released. Use a new attempt ID.")
         raise Blocked(f"{h} unresolved. No further spending allowed.")
 
     def verification(self, key, expression):
@@ -107,10 +145,14 @@ class Coordinator(Ledger):
             output = work(h) if pass_hash else work()
             if output is None:
                 raise ValueError("Invalid delivery")
-            self.db.execute(
-                "UPDATE payments SET output=? WHERE key=?", (json.dumps(output), key)
-            )
+            raw = json.dumps(output, allow_nan=False)
+            self.db.execute("BEGIN IMMEDIATE")
+            self.db.execute("UPDATE payments SET output=? WHERE key=?", (raw, key))
+            self.db.execute("INSERT INTO settlement_keys VALUES(?,?,?)",
+                            (h, secret, hashlib.sha256(raw.encode()).hexdigest()))
+            self.db.commit()
         except Exception:
+            self.db.rollback()
             rpc(provider, "cancel_invoice", payment_hash=h)
             wait(1, "get_payment", h, "Failed")
             return self.reconcile(key)

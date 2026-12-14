@@ -21,3 +21,10 @@ sdk/build/
 task-secret.json
 run.json
 cases.json
+
+# Local operator files
+/allowance*.json
+/request.json
+/receipt*.json
+/response.json
+/retrytoll-project*.json

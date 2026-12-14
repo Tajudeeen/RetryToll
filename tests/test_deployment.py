@@ -18,7 +18,7 @@ class DeploymentTests(unittest.TestCase):
             subprocess.run([sys.executable, "export_demo.py", root], check=True)
             dest = Path(root)
             self.assertEqual({str(p.relative_to(dest)) for p in dest.rglob("*") if p.is_file()},
-                             {"index.html", "workspace/index.html", "payments/index.html",
+                             {"index.html", "projects/index.html", "workspace/index.html", "payments/index.html",
                               "trial/index.html", "tasks/index.html", "retrytoll.svg", "settlement.json"})
             for file in dest.rglob("*.html"):
                 self.assertNotIn("RETRYTOLL_OPERATOR_TOKEN", file.read_text())

@@ -75,3 +75,9 @@ def trial():
     body = (ROOT / "web/trial.html").read_text()
     script = (ROOT / "web/trial.js").read_text()
     return head + body + foot + "<script>" + script + "</script></html>"
+
+
+def projects():
+    page = (ROOT / "web/projects.html").read_text()
+    script = (ROOT / "web/projects.js").read_text()
+    return page.replace("/*PROJECTS*/", script)

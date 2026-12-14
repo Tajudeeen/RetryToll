@@ -1,0 +1,82 @@
+"""Exercise the project decision and receipt import without contacting a provider."""
+import json
+import os
+from playwright.sync_api import sync_playwright
+
+
+def submit(**fields):
+    for name, value in fields.items():
+        page.fill(f'#form [name="{name}"]', value)
+    page.click('#submit')
+    page.wait_for_selector('#modal', state='hidden')
+
+
+def action(name):
+    return page.get_by_role('button', name=name, exact=True)
+
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM"), args=["--no-sandbox"])
+    for width in [1360, 360]:
+        page = browser.new_page(viewport=dict(width=width, height=920))
+        page.set_default_timeout(4500)
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(os.getenv("RETRYTOLL_URL", "http://127.0.0.1:8765"))
+        page.get_by_text("Review a $500 job").click()
+        page.wait_for_selector('#taskName')
+        assert '$268.00' in page.inner_text('#totals')
+        assert '$263.50' in page.inner_text('#detail')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        if os.getenv('CAPTURE'):
+            page.screenshot(path=f'/tmp/project{width}.png')
+        action('Stop here').click()
+        action('Reopen task').wait_for()
+        assert '$32.00' in page.inner_text('#totals')
+        action('Reset sample').click()
+        action('Simulate approval').click()
+        page.get_by_text('$36.50', exact=True).wait_for()
+        page.click('#new')
+        submit(name='Pilot', value='100', other='25', budget='5')
+        page.click('#add')
+        submit(name='Checkout', limit='1')
+        action('Log charge').click()
+        submit(cost='0.75', outcome='Timeout')
+        action('Plan next call').click()
+        submit(model='demo/test', amount='0.26')
+        assert action('Approve & download').is_disabled()
+        action('Change estimate').click()
+        submit(model='demo/test', amount='0.2')
+        with page.expect_download() as dl:
+            action('Approve & download').click()
+        allowance = json.loads(dl.value.path().read_text())
+        assert allowance['estimate'] == 200000
+        page.reload()
+        assert page.inner_text('#heading') == 'Pilot'
+        assert '$4.05' in page.inner_text('#totals')
+
+        def upload(data):
+            page.set_input_files('#file', dict(name='receipt.json', mimeType='application/json',
+                                               buffer=json.dumps(data).encode()))
+
+        receipt = dict(allowance, format='retrytoll-receipt-1', generation='gen-test', cost=100000)
+        upload(dict(receipt, model='wrong/model'))
+        page.get_by_text('Receipt invalid', exact=False).wait_for()
+        assert '$4.05' in page.inner_text('#totals')
+        upload(receipt)
+        action('Plan next call').wait_for()
+        assert '$4.15' in page.inner_text('#totals')
+        action('Plan next call').click()
+        submit(model='demo/test', amount='0.15')
+        with page.expect_download() as dl:
+            action('Approve & download').click()
+        second = json.loads(dl.value.path().read_text())
+        upload(dict(receipt, operation=second['operation'], estimate=150000))
+        page.get_by_text('Receipt invalid', exact=False).wait_for()
+        upload(dict(receipt, operation=second['operation'], estimate=150000, generation='gen-2', cost=160000))
+        page.get_by_text('Task over budget', exact=False).wait_for()
+        assert action('Plan next call').is_disabled()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert not errors, errors
+        page.close()
+    browser.close()

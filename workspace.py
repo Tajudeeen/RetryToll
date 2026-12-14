@@ -169,11 +169,14 @@ class Console(BaseHTTPRequestHandler):
         if self.path == "/":
             page = (ROOT / "web/landing.html").read_text()
             if mode == "devnet":
-                page = page.replace("Interactive replay · No wallet or real funds needed",
+                page = page.replace("The workspace replays a recorded repair.",
                                     "Example only · Workspace runs local devnet payments")
             return self.reply(page.encode())
         if self.path in ("/workspace/", "/workspace"):
             return self.reply((ROOT / "web/console.html").read_bytes())
+        if self.path in ("/projects/", "/projects"):
+            from pages import projects
+            return self.reply(projects().encode())
         if self.path in ("/trial/", "/trial"):
             from pages import trial
             return self.reply(trial().encode())

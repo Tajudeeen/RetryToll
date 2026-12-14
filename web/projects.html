@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client projects · RetryToll</title><link rel="icon" href="/retrytoll.svg">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#121c39;--ink:#172340;--sub:#536381;--line:#dce3f0;--blue:#3c43d9;--mint:#74ebcd}
+body{margin:0;background:#f4f6fb;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1140px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.row,nav,footer,.links,.brand{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.row,nav,footer{justify-content:space-between}
+nav{padding:15px 0}.brand{font-size:22px;letter-spacing:-1px;color:var(--ink);gap:8px}.brand img{width:36px}
+.links{gap:22px}.links a{color:var(--sub)}a[aria-current]{color:var(--blue)}
+a{font-weight:650;color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+main{padding:34px 0 12px}footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--sub);font-size:13px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.05em}h2{font-size:19px;letter-spacing:-.035em}h3{font-size:16px}
+p,small{color:var(--sub)}small{font-size:13px}.kicker{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--blue)}
+button,input,select{font:inherit;color:inherit;max-width:100%;padding:10px 13px;background:white;border:1px solid #cbd3e5;border-radius:9px;min-height:43px}
+button,summary{cursor:pointer;font-weight:650;font-size:14px}button:hover{background:#ebefff}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#252ca6}
+button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8997ff;outline-offset:3px}
+label{display:block;margin:12px 0;font-weight:600;font-size:14px}input{display:block;margin-top:4px;width:100%}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}.grid>*{min-width:0}
+section,dialog{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;margin-bottom:18px;box-shadow:0 5px 15px #182d5805}
+dialog{margin:auto;width:min(450px,94%);color:inherit}dialog::backdrop{background:#0d193995}
+#totals{background:linear-gradient(110deg,#121b34,#1d2c58);color:white;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:26px;margin-top:22px}
+#totals small{color:#c6d2ec}#totals strong{display:block;font-size:clamp(22px,2.6vw,33px);letter-spacing:-.04em;overflow-wrap:anywhere}
+#totals .meter{grid-column:1/-1}.meter .row{gap:4px}.bar{display:flex;background:#475576;height:9px;border-radius:9px;overflow:hidden;margin:0 0 8px}
+.bar i:first-child{background:var(--mint)}.bar i+i{background:#ffbf73}
+.task{display:grid;grid-template-columns:1fr auto;gap:4px 12px;text-align:left;width:100%;border:none;background:none;border-top:1px solid var(--line);border-radius:0;padding:16px 8px}
+.task[aria-pressed=true]{background:#eef1ff;border-radius:9px;color:#343ac2}
+.task span:first-child{overflow-wrap:anywhere}.task small{font-weight:450;overflow-wrap:anywhere}
+.task :nth-child(even){text-align:right}
+.box{margin:15px 0;background:#f2f5fb;padding:15px;border-radius:12px}.box p+p{margin-top:9px}.warn{background:#fff3df;color:#873b0d}.warn p{color:inherit}
+section p,details p{margin:9px 0}.tiny{font-size:13px}.pill{color:#343ec0;background:#e9edff;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
+#note:not(:empty),#error:not(:empty){padding:10px 12px;margin:12px 0;border-radius:9px;background:#fff3df;color:#733504}
+#ledger article{border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}
+pre{overflow:auto;font-size:13px;background:var(--navy);color:white;padding:14px;border-radius:10px}
+summary{padding:6px 0}#choice{max-width:min(300px,100%)}#tasks{margin-top:16px}#actions{display:flex;flex-wrap:wrap;gap:9px}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.grid>div{display:contents}.grid section{min-width:0}.grid.has-task #decision{order:-1}#totals{grid-template-columns:1fr 1fr;padding:18px}.links{order:3;width:100%;gap:14px;font-size:13px}section{padding:16px}main{padding-top:20px}.task{padding:13px 6px}.task small{font-size:12px}.row{gap:8px}#decision{scroll-margin-top:15px}#note:not(:empty){position:sticky;top:5px;z-index:2}}
+</style>
+<header><nav><a class="brand" href="/"><img src="/retrytoll.svg" alt="">RetryToll</a>
+<div class="links"><a href="/projects/" aria-current="page">Projects</a><a href="/workspace/">Repair demo</a><a href="/trial/">Price tests</a><a href="/payments/">Fiber receipts</a></div>
+<button id="new" class="primary">+ New project</button></nav></header>
+<main>
+<div class="row"><div><div class="kicker">Client projects · USD</div><h1 id="heading"></h1></div><div class="row"><select id="choice" aria-label="Select project"></select><button id="export">Export report ↓</button></div></div>
+<div class="row"><p id="summary"></p><button id="edit">Edit estimates</button></div>
+<div id="note" role="status"></div>
+<section id="totals" aria-label="Project financial summary"></section>
+<div class="grid">
+<div><section><div class="row"><h2>Task budgets</h2><button id="add">+ Add task</button></div><p id="allocation"></p><div id="tasks"></div></section>
+<section><h2>Where does Fiber fit?</h2><p>The project ledger tracks dollar costs. A separate lab run used CKB-funded Fiber channels to pay for proposals and verified reports. See how a cancelled payment left both balances unchanged.</p><div class="row"><a href="/workspace/">Replay a repair →</a><a href="/payments/">Inspect Fiber receipts →</a></div></section>
+</div>
+<div id="review"><section id="decision" tabindex="-1"><div class="kicker" id="stage"></div><h2 id="taskName"></h2><div id="detail"></div><div id="actions"></div><div id="ledger"></div></section>
+<section><details id="connect"><summary>Use OpenRouter from your computer</summary>
+<p>In your own project, add a task and plan a call. Download a one-call allowance and run the Python adapter locally with your own API key. Import the resulting cost receipt here.</p>
+<p>The dashboard checks your estimate before approval. The adapter uses the approved model once per local database. The provider sets the actual price, which can exceed your estimate. No dollar limits apply to calls outside the adapter.</p>
+<a href="https://github.com/Tajudeeen/RetryToll/blob/main/PROJECTS.md">Setup and billing limits ↗</a></details></section></div>
+</div>
+<p class="tiny">Project data stays in this browser. Export before clearing site data. Estimates exclude unentered costs, taxes and future work. Use aliases on shared devices.</p>
+</main>
+<footer><b>RetryToll</b><a href="/tasks/">Check JSON</a><a href="https://github.com/Tajudeeen/RetryToll">Source code ↗</a><span>Local project ledger · No wallet needed</span></footer>
+<dialog id="modal"><form id="form"><h2 id="formTitle"></h2><div id="fields"></div><div id="error" role="alert"></div><div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit">Save</button></div></form></dialog>
+<input id="file" type="file" accept=".json" hidden>
+<script>/*PROJECTS*/</script></html>

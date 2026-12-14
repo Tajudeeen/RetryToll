@@ -17,9 +17,9 @@ script = ("const evidence=" + raw.replace("<", "\\u003c") + ";\nconst finalPatch
           + Path("web/replay.js").read_text())
 html = html.replace('<script id="workspace-script">', '<script id="workspace-script">' + script, 1)
 assert script in html and "fetch(" not in html and 'publicJobs("/jobs"' in html
-from pages import lab, payments, trial
+from pages import lab, payments, projects, trial
 
-for folder, page in [("trial", trial()), ("tasks", lab()), ("workspace", html), ("payments", payments(hosted=True))]:
+for folder, page in [("projects", projects()), ("trial", trial()), ("tasks", lab()), ("workspace", html), ("payments", payments(hosted=True))]:
     (out / folder).mkdir(exist_ok=True)
     (out / folder / "index.html").write_text(page)
 (out / "index.html").write_text(Path("web/landing.html").read_text())

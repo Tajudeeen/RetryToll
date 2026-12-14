@@ -1,11 +1,13 @@
 # RetryToll | Budgeted checkout repair
 [Review and recovery](OPERATIONS.md) · [Deployment guide](DEPLOY.md) · [Private API client](api/client.py)
 
-[Try the replay](https://retrytoll.vercel.app) · [Watch the live devnet recording](https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4) · [Judge walkthrough](SUBMISSION.md)
+[Try the replay](https://retrytoll.vercel.app) · [Watch the live devnet recording](https://www.youtube.com/watch?v=EIKrsci6Uzg) · [Judge walkthrough](SUBMISSION.md)
+**[Review a $500 client job](https://retrytoll.vercel.app/projects/#sample)**. Two deployment attempts timed out. See how a third attempt would affect the remaining budget, or stop and inspect the logs. The sample is fictional. The [local project ledger and optional OpenRouter adapter](PROJECTS.md) came after the video. They track USD separately from the private Fiber demo.
 
-RetryToll gives an engineering lead a decision before a coding agent buys another test run. The agency can set a cap, examine failures and authorise one more purchase.
 
-**Start here.** [Run your own price tests](https://retrytoll.vercel.app/trial/) and try stopping after two failures. Compare the result with an automatic runner. Then [inspect the agent payments](https://retrytoll.vercel.app/payments/#agent-proof). The browser uses simulated credits. In a separate [reproducible LangGraph and MCP experiment](AGENT.md), the same search settled three verifier invoices through a private Fiber channel funded on CKB. Run `python -m api.fiber_audit` to check the capture offline.
+RetryToll helps freelancers and small agencies decide when to stop paying for coding agent retries on fixed-price jobs.
+
+**Test a repair.** [Run your own price tests](https://retrytoll.vercel.app/trial/) and try stopping after two failures. Compare the result with an automatic runner. Then [inspect the agent payments](https://retrytoll.vercel.app/payments/#agent-proof). The browser uses simulated credits. In a separate [reproducible LangGraph and MCP experiment](AGENT.md), the same search settled three verifier invoices through a private Fiber channel funded on CKB. Run `python -m api.fiber_audit` to check the capture offline.
 
 A human review can skip a useless check or miss a working fix. The [comparison](AGENT.md#measure-the-tradeoff) shows both outcomes. The buyer and provider in the lab share one operator. The [pilot plan](PILOT.md) describes what remains to be tested with customers.
 

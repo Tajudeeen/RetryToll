@@ -69,3 +69,17 @@ class PolicyTests(unittest.TestCase):
             for price in (0, -1, True, 0.2, 2**60):
                 with self.assertRaises(ValueError):
                     task.call("a","check",1,price,self.fail)
+
+    def test_pending_quote_cannot_change_after_restart(self):
+        with self.task() as job:
+            for operation in ("a", "b"):
+                job.call(operation, "check", 1, 50, str)
+            with self.assertRaises(Stopped):
+                job.call("c", "check", 2, 100, self.fail, require_request=True)
+        with self.task() as job:
+            for provider, price in [("check", 101), ("other", 100)]:
+                with self.assertRaisesRegex(Stopped, "match"):
+                    job.call("c", provider, 2, price, self.fail, approved=True, require_request=True)
+            self.assertEqual(job.report()["spent"], 100)
+            self.assertEqual(job.call("c", "check", 2, 100, str, approved=True, require_request=True), "2")
+            self.assertEqual(job.report()["spent"], 200)

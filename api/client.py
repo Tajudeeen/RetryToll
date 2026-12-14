@@ -31,13 +31,15 @@ def request(origin, token, path, body=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["create", "check", "approve", "report"])
+    parser.add_argument("action", choices=["create", "check", "approve", "report", "feedback"])
     parser.add_argument("--task")
     parser.add_argument("--operation")
     args = parser.parse_args()
     path = "/v1/tasks"
     body = None
-    if args.action == "create":
+    if args.action == "feedback":
+        path = "/v1/operator/feedback"
+    elif args.action == "create":
         if sys.stdout.isatty():
             parser.error("Redirect creation output to a private file. It contains a task credential.")
         body = json.load(sys.stdin)
@@ -49,7 +51,7 @@ def main():
             if not args.operation:
                 parser.error("Supply --operation with a stable identifier")
             body = dict(operation=args.operation, candidate=sys.stdin.read(32769))
-    role = "OPERATOR" if args.action in ("create", "approve") else "AGENT"
+    role = "OPERATOR" if args.action in ("create", "approve", "feedback") else "AGENT"
     status, output = request(os.environ["RETRYTOLL_URL"],
                              os.environ["RETRYTOLL_" + role + "_TOKEN"], path, body)
     print(json.dumps(output, indent=2))

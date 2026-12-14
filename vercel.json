@@ -40,6 +40,10 @@
     {
       "source": "/backend/v1/preview",
       "destination": "https://retrytoll-api-production.up.railway.app/v1/preview"
+    },
+    {
+      "source": "/backend/v1/feedback",
+      "destination": "https://retrytoll-api-production.up.railway.app/v1/feedback"
     }
   ]
 }

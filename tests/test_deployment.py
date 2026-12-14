@@ -49,6 +49,6 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(headers,expected)
         self.assertEqual(config["rewrites"], [
             {"source":"/backend/"+path,"destination":"https://retrytoll-api-production.up.railway.app/"+path}
-            for path in ("health","v1/preview")])
+            for path in ("health","v1/preview","v1/feedback")])
         from pages import payments
         self.assertIn('href="'+redirect["destination"]+'"',payments(hosted=True))

@@ -27,3 +27,22 @@ Ask an outside verifier operator how it currently quotes, handles failed deliver
 Open **Compare costs** on [New run](https://retrytoll.vercel.app/trial/). For each job choose which runs passed the same acceptance tests, enter the amounts in one currency and select **Add to pilot**. Record every pair. Use **Undo latest entry** for corrections. Save the report before refreshing. Entries are self-reported and stay in memory until reload. The export contains financial amounts. Obtain consent before sharing even if the customer is unnamed.
 
 The report excludes incomplete pairs from net savings and shows missed and recovered fixes separately. Report costs of delayed or unfinished work alongside that figure. Subtract the workspace subscription and any additional channel or support costs before claiming a return on investment. Never extrapolate these examples to a monthly estimate without actual job volume.
+
+## Optional feedback after a trial
+
+Someone who finishes or stops a checkout trial on the production Vercel site can choose to send three categorical responses. The server increments one of 36 counters. No task rows, budget, code, names or free text belong in the request. A count measures a submission. Duplicate responses, selection bias and automated traffic are possible. Do not treat these counts as distinct people, observed adoption, paid demand or proof of product-market fit.
+
+With the trusted Railway origin and operator credential configured in a private terminal as described in [deployment](DEPLOY.md), run `python -m api.client feedback`. Keep this credential out of the browser. For each reporting period record the before and after counts, include negative answers and disclose any test submissions. Never mix these counts with observed interview results.
+
+### Invitation draft
+
+I’m testing a tool for developers who pay for automated checks on fixed-price jobs. Have you had a coding agent retry something you already paid for? Could I watch you [try a short example](https://retrytoll.vercel.app/trial/#review) and hear how you would handle it in your usual workflow? No wallet or client files needed. I’d like to understand where the tool gets in your way, too.
+
+### Interview record
+
+Use one anonymous row per consenting participant. Ask permission separately before quoting anyone. Record the decision before showing the comparison.
+
+| Session | Role | Last incident and usual alternative | Correctly identified cost and next action? | Stopped or approved? | Friction | Second job actually tried? |
+| --- | --- | --- | --- | --- | --- | --- |
+
+No interview data has been entered. Leave unknown values blank.

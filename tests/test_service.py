@@ -151,3 +151,16 @@ class ServiceTest(unittest.TestCase):
             candidate.write_text(proposal["candidate"])
             self.assertTrue(decide("loopback",self.admin,task,candidate))
         self.assertEqual(self.call(200,self.task+"report",token=self.agent)["spent"],300)
+
+    def test_feedback_has_bounded_counts_and_private_results(self):
+        path = "/v1/feedback"
+        admin = "/v1/operator/feedback"
+        votes = dict(role="agency", overrun="no", intent="current")
+        self.call(401, admin)
+        self.call(403, admin, token=self.agent)
+        for change in [dict(rows=[]), dict(role="private"), dict(intent=None), dict(overrun=["yes"])]:
+            self.call(400, path, dict(votes, **change))
+        for _ in range(2):
+            self.assertEqual(self.call(201, path, votes), {"recorded": True})
+        self.app = Service(self.path, self.admin)
+        self.assertEqual(self.call(200, admin, token=self.admin), {"counts": [dict(votes, responses=2)]})

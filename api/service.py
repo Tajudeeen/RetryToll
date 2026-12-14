@@ -137,6 +137,21 @@ class Service:
             db.execute("""CREATE TABLE IF NOT EXISTS policies(
                 task TEXT PRIMARY KEY, policy TEXT, agent_digest TEXT)""")
 
+            db.execute("""CREATE TABLE IF NOT EXISTS pilot_counts(
+                role TEXT, overrun TEXT, intent TEXT, responses INTEGER,
+                PRIMARY KEY(role,overrun,intent))""")
+
+    def feedback(self, data):
+        # At most 36 counters. Never store request bodies or free text.
+        choices = {"role": ("agency","developer","other"), "overrun": ("yes","no","unknown"),
+                   "intent": ("current","trial","paid","unsure")}
+        if data.keys() != choices.keys() or any(data[k] not in v for k,v in choices.items()):
+            raise ValueError()
+        with self.connection() as db:
+            db.execute("""INSERT INTO pilot_counts VALUES(:role,:overrun,:intent,1)
+                          ON CONFLICT(role,overrun,intent) DO UPDATE SET responses=responses+1""", data)
+        return 201, {"recorded": True}
+
     def connection(self):
         from contextlib import closing
         return closing(connect(self.path))
@@ -149,11 +164,19 @@ class Service:
             return 200, {"status": "ok", "mode": self.unit.replace(" ", "_")}
         if (method, path) == ("POST", "/v1/preview"):
             return 200, preview(read_json(env))
+        if (method, path) == ("POST", "/v1/feedback"):
+            return self.feedback(read_json(env))
         auth = env.get("HTTP_AUTHORIZATION", "")
         if not auth.startswith("Bearer ") or not auth[7:].isascii() or not auth[7:]:
             return 401, {"error": "Unauthorized"}
         key = auth[7:]
         operator = hmac.compare_digest(key, self.token)
+        if (method, path) == ("GET", "/v1/operator/feedback"):
+            if not operator:
+                return 403, {"error": "Operator required"}
+            with self.connection() as db:
+                return 200, {"counts": [dict(row) for row in db.execute(
+                    "SELECT * FROM pilot_counts ORDER BY role,overrun,intent")]}
         if (method, path) == ("POST", "/v1/tasks"):
             if not operator:
                 return 403, {"error": "Operator required"}

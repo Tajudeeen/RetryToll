@@ -14,6 +14,12 @@ with sync_playwright() as p:
     page.click("#execute")
     assert page.inner_text("#status") == "Review"
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert "different" in page.inner_text("#signalTitle")
+    page.click("#remember")
+    page.reload()
+    page.click("#resumeTrial")
+    assert page.inner_text("#status") == "Review"
+    page.click("#forget")
     page.click("#stopTrial")
     assert "missed" in page.inner_text("#compare")
     page.click("#execute")
@@ -23,8 +29,10 @@ with sync_playwright() as p:
         page.click("#trialExport")
     report = json.loads(event.value.path().read_text())
     assert report["phase"]=="Passed" and report["automatic"]["spent"]==300
-    page.select_option("#scenario",index=2)
+    page.click("#contrast")
+    page.wait_for_function("document.querySelector('#scenario').selectedIndex===2")
     page.click("#execute")
+    assert "cannot fix" in page.inner_text("#signalText")
     page.click("#stopTrial")
     assert "avoided 100" in page.inner_text("#compare")
     page.select_option("#scenario",index=3)

@@ -89,9 +89,9 @@ footer .row{flex-wrap:wrap}footer .links{font-size:14px}
 <div>
 <div class="eyebrow">Budget control for coding agents</div>
 <h1>Two fixes failed.<span>Pay for a third?</span></h1>
-<p class="intro">RetryToll lets you cap spending on a coding task, see what each attempt cost and decide whether your agent should try again.</p>
+<p class="intro">On a fixed-price job, your team pays for every retry. Set a cap for one coding agent, see which tests failed and decide whether the next attempt is worth buying.</p>
 <div class="actions"><a class="btn" href="/workspace/">Try a repair <span>→</span></a><a class="btn secondary" href="/trial/">Run your own tests</a></div>
-<p class="note" id="scope">Recorded repair or fresh local tests · No real funds</p>
+<p class="note" id="scope">The workspace replays a recorded repair. Try your own tests locally. No wallet or funds needed.</p>
 </div>
 <div class="panel" aria-label="Interactive budget example">
 <div class="row"><span>checkout.py</span><span id="state" class="state">Awaiting approval</span></div>
@@ -116,11 +116,19 @@ footer .row{flex-wrap:wrap}footer .links{font-size:14px}
 <div class="wrap proof" id="settlement"><div>
 <div class="eyebrow">Fiber Network on CKB</div>
 <h2>Where did the money go?</h2>
-<p>In our private lab, two channels funded on CKB carried five off-chain payments. The model earned a fee for each valid formula. The verifier earned a fee for each new report, even when tests failed.</p>
-<a href="/payments/" id="evidence">Inspect the recorded payments →</a></div>
+<p>In our private lab, two channels funded on CKB carried five off-chain payments. RetryToll checked the budget before dispatch. Fiber held each payment until the coordinator saved a valid delivery. One developer ran all three nodes. The model earned a fee for each valid formula. The verifier earned a fee for each new report, even when tests failed.</p>
+<a href="/payments/" id="evidence">Inspect the recorded payments →</a><br>
+<a href="https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4">Watch the earlier local Fiber run ↗</a></div>
 <div><p>Completed repair · Dev shannons</p><div class="row">Model · 3 proposals <b>3,000</b></div><div class="row">Verifier · 2 reports <b>2,000</b></div><div class="row">Unspent budget <b>1,000</b></div></div></div>
-<section class="wrap" id="questions"><div class="eyebrow">Common questions</div><h2>Before you start</h2>
-<details><summary>Can I connect my own repository?</summary><p>The hosted workspace replays one Python repair. Custom tasks check your JSON in the browser. Developers can also wrap fixed-price tool calls locally with the Python SDK. The hosted site has no access to your repository.</p></details>
+<section class="wrap" id="decisions">
+<div class="eyebrow">Try the decision</div>
+<h2>When should you stop?</h2>
+<div class="cards">
+<article><h3>A fix is still possible</h3><p>Two rounding rules fail on different prices. See what happens if you stop before the third check.</p><a class="btn secondary" href="/trial/#review">Try a close call →</a></article>
+<article><h3>The brief conflicts with the math</h3><p>No rounding rule can reach the requested price. See how much a third check would cost.</p><a class="btn secondary" href="/trial/#no-match">Try an impossible price →</a></article>
+<article><h3>The budget runs out</h3><p>Set a cap below the cost of two checks. See which purchase gets blocked before it starts.</p><a class="btn secondary" href="/trial/#cap">Test the limit →</a></article>
+</div></section><section class="wrap" id="questions"><div class="eyebrow">Common questions</div><h2>Before you start</h2>
+<details><summary>Can I connect my own repository?</summary><p>The hosted workspace replays one Python repair. Check JSON runs locally by default. You can opt into a Railway preview using sample data. Developers can also wrap fixed-price tool calls locally with the Python SDK. The hosted site has no access to your repository.</p></details>
 <details><summary>Does the example spend money?</summary><p>The example on this page is a simulation. The public workspace replays recorded model outputs and payment receipts. The private lab uses development assets. All nodes are operated by the builder.</p></details>
 <details><summary>Does approval save money?</summary><p>In this run, reusing a report avoided a 1,000-shannon charge. Both the automatic cached runner and the approved repair cost 5,000. Pausing lets you decline the next purchase, which also leaves this task unfinished.</p></details>
 <details><summary>What is a shannon?</summary><p>One CKB contains 100 million shannons. The amounts here are experimental prices for a private development network.</p></details>

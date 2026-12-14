@@ -328,11 +328,11 @@ textarea{resize:vertical;padding:12px;background:#f6f8ff;color:var(--ink);font:1
       let action =
         {
           paused:
-            "<section class=alert><h2>Approve another attempt?</h2><p>"+fmt(j.paid)+" spent · "+fmt(left)+" available</p><p>Two fixes failed. A guided retry supplies the formula and asks the model for the rounding offset. It can spend up to 2,000 more.</p><div class=row><button class=primary data-act=approve>Approve guided retry</button><button data-act=leave>Keep paused</button></div></section>",
+            "<section class=alert><h2>Approve another attempt?</h2><p>"+fmt(j.paid)+" spent · "+fmt(left)+" available</p><p>The second proposal repeated the first formula. Only one test report was purchased. A guided retry supplies the formula and asks the model for the rounding offset. It can spend up to 2,000 more.</p><div class=row><button class=primary data-act=approve>Approve guided retry</button><button data-act=leave>Keep paused</button></div></section>",
           passed:
             "<section class=pass><h2>All checks passed</h2><pre>" +
             esc(j.patch || "") +
-            "</pre><button data-act=patch>Download patch</button></section>",
+            "</pre><div class=row><button data-act=patch>Download patch</button><a href='/payments/'>Check recorded Fiber receipts →</a><a href='/trial/#no-match'>Try a case where stopping helps →</a></div></section>",
           cancelled:
             "<section class=alert><h2>Payment cancelled</h2><p>The cancelled hold was released. Earlier paid work still counts. This assignment is closed. Review its receipts before starting another.</p><button data-act=leave>Back to repairs</button></section>",
           budget:

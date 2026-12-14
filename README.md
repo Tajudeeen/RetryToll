@@ -9,6 +9,12 @@ RetryToll gives an engineering lead a decision before a coding agent buys anothe
 
 A human review can skip a useless check or miss a working fix. The [comparison](AGENT.md#measure-the-tradeoff) shows both outcomes. The buyer and provider in the lab share one operator. The [pilot plan](PILOT.md) describes what remains to be tested with customers.
 
+## Two minutes to test the decision
+
+1. Open [a repair that can succeed](https://retrytoll.vercel.app/trial/#review). Run the checks, save the review, refresh and resume. Stop to see the missed fix. Run again and approve to download the Python patch.
+2. Try [an impossible price](https://retrytoll.vercel.app/trial/#no-match). Inspect the conflicting row. Stopping here avoids the final 100 simulated credits. A simple automated precheck could also catch this contradiction.
+3. [Check the separate Fiber recording](https://retrytoll.vercel.app/payments/). Compare both channel balances before and after settlement and use the mismatch test. The receipts belong to the recorded lab job. Your local run creates no invoice.
+
 ## Verify the build
 
 Run `python -m unittest`, `python -m api.fiber_audit` and `python audit.py` from the repository root. The [recovery test](evidence/agent-recovery.json) cancelled one invalid delivery, restored a second interrupted purchase and ended with zero held. A [separate HTTP verifier run](evidence/http-agent-fiber.json) matched three agent calls with three paid invoices. One developer operated both services.

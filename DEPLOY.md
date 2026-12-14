@@ -11,7 +11,7 @@ The [public frontend](https://retrytoll.vercel.app/) builds from the repository 
 [Import the GitHub repository into Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/Tajudeeen/RetryToll). Use the repository root on main. The committed [netlify.toml](netlify.toml) sets the build to `python export_demo.py dist` and publishes only `dist`. No environment credentials are needed. Choose a site name that Netlify confirms is available. Verify all five routes directly after publishing.
 
 - `/` shows the decision example.
-- `/trial/` runs new checkout tests, compares the decision and reads local pilot reports.
+- `/trial/` runs new checkout tests, compares the decision and reads local pilot reports. Saving a review explicitly stores a single test snapshot in local storage. Clear it on shared devices. The optional post-run form sends role, recent overrun and pilot interest to POST /backend/v1/feedback. GET /v1/operator/feedback is available only at the Railway API with the operator credential. It is excluded from Vercel rewrites. Public responses are unverified. The counter table has a fixed set of keys, but public traffic still consumes compute.
 - `/workspace/` supports a pause at 3,000 and a completed repair at 5,000 development shannons.
 - `/tasks/` offers local and Railway checks. Verify the proxy with GET /backend/health and POST /backend/v1/preview. No private routes are proxied. Names and summary information stay in that browser's history.
 - `/payments/` displays the private lab capture. The video link redirects to the original hosted MP4. Keep that source online.

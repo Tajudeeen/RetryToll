@@ -62,6 +62,22 @@ function baseline() {
   }
   return {spent,passed:false}
 }
+// A rounding rule can never escape the floor/ceiling interval.
+function explain(){
+  const conflict=rows.find(([n,p,y])=>{
+    const exact=n*(100-p)
+    return y<Math.floor(exact/100)||y>Math.ceil(exact/100)
+  })
+  el('signal').dataset.blocked=String(!!conflict)
+  el('signalTitle').textContent=conflict?'Check the brief before paying again':'The failures are different'
+  if(conflict){
+    const [n,p,y]=conflict, exact=n*(100-p)/100
+    el('signalText').textContent='Row '+(rows.indexOf(conflict)+1)+' expects '+y+' cents. The discounted price is '+exact+' cents. Rounding can only give '+Math.floor(exact)+' to '+Math.ceil(exact)+' cents. Another rounding rule cannot fix this row.'
+  }else{
+    const first=offset=>1+rows.findIndex(([n,p,y])=>Math.floor((n*(100-p)+offset)/100)!==y)
+    el('signalText').textContent='Rounding down misses row '+first(0)+'. Rounding up misses row '+first(99)+'. Each expected price is within rounding range. Nearest-cent rounding might still fail.'
+  }
+}
 function render() {
   const spent=calls.length*100, pending=phase==='Review', passed=phase==='Passed'
   el('status').textContent=phase
@@ -84,6 +100,13 @@ function render() {
   }
   ;[el('action').textContent,el('detail').textContent]=descriptions[phase]
   el('choices').hidden=!pending
+  el('signal').hidden=el('hold').hidden=!pending
+  if(pending)explain()
+  el('research').hidden=location.hostname!=='retrytoll.vercel.app'||pending||phase==='Ready'
+  el('saveState').textContent=''
+  const impossible=rows.some(([n,p,y])=>y<Math.floor(n*(100-p)/100)||y>Math.ceil(n*(100-p)/100))
+  el('contrast').href=impossible?'#review':'#no-match'
+  el('contrast').textContent=impossible?'Try a repair that needs the last check →':'Try a repair no rule can fix →'
   el('outcomes').hidden=pending || phase==='Ready'
   el('patchTrial').hidden=!passed
   if(!el('outcomes').hidden){
@@ -131,6 +154,74 @@ el('loadRun').onchange=async e=>{
     out.textContent='Imported record · '+r.spent+' of '+r.cap+' credits spent. '+r.calls.map(c=>c.operation+' ('+c.decision+')').join(', ')+'. Totals agree. Origin unverified.'+(r.reviews?.length?' Review status · '+String(r.reviews.at(-1).status):'')
   }catch{out.textContent='Invalid or inconsistent pilot report. Choose a run.json from the local agent.'}
 }
+const key='retrytoll-review-v1'
+function savedReview(){
+  const raw=localStorage.getItem(key)
+  if(!raw)return null
+  const d=JSON.parse(raw)
+  if(!Number.isSafeInteger(d.cap)||d.cap<300||d.cap>1000000||
+     !Array.isArray(d.rows)||!d.rows.length||d.rows.length>200||
+     !d.rows.every(r=>Array.isArray(r)&&r.length===3&&r.every(Number.isSafeInteger)))throw Error()
+  return d
+}
+function showSaved(){
+  try{
+    const d=savedReview()
+    el('savedBox').hidden=!d
+    if(d)el('savedInfo').textContent='Saved snapshot · '+d.rows.length+' tests · 200 of '+d.cap+' credits used'
+  }catch{el('saveState').textContent='Saved review unavailable. You can still run tests here.'}
+}
+el('remember').onclick=()=>{
+  if(phase!=='Review')return
+  try{
+    if(localStorage.getItem(key)&&!confirm('Replace the saved review on this device?'))return
+    localStorage.setItem(key,JSON.stringify({cap,rows}))
+    showSaved()
+    el('saveState').textContent='Saved. Resume here after a reload to repeat the local checks.'
+  }catch{el('saveState').textContent='Browser storage unavailable. Use Save tests instead.'}
+}
+el('forget').onclick=()=>{
+  try{localStorage.removeItem(key);showSaved();el('saveState').textContent='Saved review cleared.'}
+  catch{el('saveState').textContent='Could not clear browser storage.'}
+}
+el('resumeTrial').onclick=()=>{
+  try{
+    const d=savedReview()
+    if(!d)throw Error()
+    el('cases').value=d.rows.map(r=>r.join(',')).join('\n')
+    el('scenario').selectedIndex=4
+    el('budget').value=d.cap
+    if(prepare())advance()
+  }catch{el('saveState').textContent='Cannot resume this snapshot. Try a new run.'}
+}
+el('feedback').onsubmit=async event=>{
+  event.preventDefault()
+  const button=el('sendFeedback')
+  if(button.disabled)return
+  button.disabled=true
+  el('thanks').textContent='Sending…'
+  try{
+    const answers=Object.fromEntries(['role','overrun','intent'].map(id=>[id,el(id).value]))
+    const response=await fetch('/backend/v1/feedback',{method:'POST',credentials:'omit',redirect:'error',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(answers),signal:AbortSignal.timeout(30000)})
+    if(response.status!==201||!(await response.json()).recorded)throw Error()
+    el('feedback').hidden=true
+    el('thanks').textContent='Thanks. Your answers have been counted.'
+  }catch{el('thanks').textContent='No confirmation received. Your run is unaffected.';button.disabled=false}
+}
+function choose(){
+  const index=['#review','#first','#no-match','#cap'].indexOf(location.hash)
+  if(index<0)return
+  el('scenario').selectedIndex=index
+  example()
+  el('scenario').scrollIntoView({block:'center'})
+}
+window.addEventListener('hashchange',choose)
+el('contrast').onclick=event=>{
+  if(location.hash===el('contrast').hash){event.preventDefault();choose()}
+}
 example()
+choose()
+showSaved()
 if(location.hash==="#integrate")el("integrate").open=true
 })()

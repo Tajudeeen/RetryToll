@@ -12,6 +12,13 @@
 #trial .panel p{color:inherit;margin:6px 0}
 #trial .row{justify-content:space-between}
 #trial summary{cursor:pointer}
+#trial .grid>div{min-width:0}
+#trial .grid{align-items:start}
+#trial #signal{border-left:3px solid #4659db;padding:4px 12px;margin:14px 0}
+#trial #signal[data-blocked=true]{border-color:#bc5e18}
+#trial #signal p{margin:4px 0}
+#trial .row{flex-wrap:wrap}
+@media(max-width:760px){#trial .grid{grid-template-columns:minmax(0,1fr)}}
 #trial details[open] summary{margin-bottom:12px}
 #trial [hidden]{display:none}
 </style>
@@ -22,7 +29,7 @@
 <div class="grid">
 <div><section>
 <h2>Set the acceptance tests</h2>
-<p>Each completed test run costs 100 simulated credits, even if the proposed rule fails. Your inputs stay in this tab.</p>
+<p>Each completed test run costs 100 simulated credits, even if the proposed rule fails. Price tests stay on this device.</p>
 <label>Starting example<select id="scenario"><option>Needs a review</option><option>First rule works</option><option>No matching rule</option><option>Budget runs out</option><option>Custom cases</option></select></label>
 <label>Price in cents, discount %, expected cents
 <textarea id="cases" rows="5" spellcheck="false" aria-describedby="hint"></textarea></label>
@@ -45,10 +52,22 @@
 <div class="meter"><div id="fill"></div></div><p id="available"></p>
 <div id="trail"></div>
 <div class="panel"><h3 id="action"></h3><p id="detail"></p></div>
+<div id="signal" hidden><b id="signalTitle"></b><p id="signalText"></p></div>
 <div class="row" id="choices" hidden><button id="approveTrial" class="primary">Approve 100 credits</button><button id="stopTrial">Stop here</button></div>
+<div id="hold" hidden><button id="remember">Save review on this device</button><p class="muted">Saves the test rows and budget in this browser until you clear them.</p></div>
+<div id="savedBox" hidden><p id="savedInfo"></p><div class="row"><button id="resumeTrial">Resume saved review</button><button id="forget">Clear saved review</button></div></div>
+<p id="saveState" role="status"></p>
 <div id="outcomes" hidden><h3>Automatic runner with caching</h3><p id="compare"></p>
-<div class="row"><button id="trialExport">Export report ↓</button><button id="patchTrial">Save Python fix ↓</button></div></div>
+<div class="row"><button id="trialExport">Export report ↓</button><button id="patchTrial">Save Python fix ↓</button></div>
+<p><a id="contrast" href="#no-match">Try the other outcome →</a></p></div>
 </section>
+<section id="research" hidden><details><summary>Would you use this on a paid job?</summary>
+<p>Optional pilot survey. Send only the three answers below. We store counts by answer combination on Railway. Hosting providers may log requests. No price rows or client details are included.</p>
+<form id="feedback">
+<label>Your role<select id="role" required><option value="">Choose one</option><option value="agency">Agency lead</option><option value="developer">Developer</option><option value="other">Other</option></select></label>
+<label>In the last 30 days, did an agent retry cost more than you expected?<select id="overrun" required><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">I don't know</option></select></label>
+<label>What would you do next?<select id="intent" required><option value="">Choose one</option><option value="current">Keep my current approach</option><option value="trial">Test a second job</option><option value="paid">Consider a $49 monthly team pilot</option><option value="unsure">Unsure</option></select></label>
+<button id="sendFeedback" type="submit">Send three answers</button></form><p id="thanks" role="status"></p></details></section>
 <section><h2>Where does Fiber come in?</h2>
 <p>This tab computes new results with a fixed search strategy. In the private lab, the LangGraph runner paid a verifier through a CKB-funded channel. Its third purchase needed a reviewer.</p>
 <a href="/payments/#agent-proof">Inspect the agent’s three Fiber payments →</a></section>

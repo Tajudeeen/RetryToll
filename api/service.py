@@ -87,6 +87,42 @@ def checkout(mode, cases):
     return dict(valid=failed == 0, failed=failed, total=len(cases))
 
 
+def preview(data):
+    """Replay a bounded JSON example without touching private tasks or the disk ledger."""
+    if set(data) != {"policy", "responses", "approved_through"}:
+        raise ValueError()
+    policy, rows, through = data["policy"], data["responses"], data["approved_through"]
+    if (not isinstance(policy, dict) or "fields" not in policy
+            or not isinstance(rows, list) or not 1 <= len(rows) <= 100
+            or not all(isinstance(row, str) for row in rows)
+            or type(through) is not int or not 0 <= through <= len(rows)):
+        raise ValueError()
+    validate_policy(policy)
+    calls = []
+    status = "No more responses"
+    with Task(":memory:", "preview", cap=policy["cap"], max_calls=policy["max_calls"],
+              review_after=policy["review_after"], unit="simulated credits") as job:
+        for i, raw in enumerate(rows):
+            approved = policy["review_after"] <= i < through
+            try:
+                result = job.call(str(i), "json-fields-v1", raw, policy["price"],
+                                  lambda value: validate(value, policy["fields"]), approved=approved)
+            except Stopped as exc:
+                status = {"Budget exceeded": "Budget reached", "Call limit reached": "Check limit reached",
+                          "Operator approval required": "Awaiting approval"}[str(exc)]
+                break
+            missing = len(result.get("missing", []))
+            label = "Valid" if result["valid"] else (
+                f"{missing} missing or empty field(s)" if missing else
+                "Invalid JSON" if result["reason"] == "invalid_json" else "Expected a JSON object")
+            calls.append(dict(result=label, cost=policy["price"], approved=approved))
+            if result["valid"]:
+                status = "Passed"
+                break
+        report = job.report()
+        return dict(status=status, spent=report["spent"], calls=calls, unit=report["unit"])
+
+
 class Service:
     unit = "simulated credits"
 
@@ -111,6 +147,8 @@ class Service:
             with self.connection() as db:
                 db.execute("SELECT task FROM policies LIMIT 1")
             return 200, {"status": "ok", "mode": self.unit.replace(" ", "_")}
+        if (method, path) == ("POST", "/v1/preview"):
+            return 200, preview(read_json(env))
         auth = env.get("HTTP_AUTHORIZATION", "")
         if not auth.startswith("Bearer ") or not auth[7:].isascii() or not auth[7:]:
             return 401, {"error": "Unauthorized"}

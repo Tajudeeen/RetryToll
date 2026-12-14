@@ -1,6 +1,6 @@
 # Deploy RetryToll
 
-The [existing public site](https://retrytoll.sharpcucumber512.chatgpt.site/) stays available during migration. The frontend and API can run separately. The public replay uses recorded development receipts and the custom checker runs in the browser. Neither sends user inputs to Railway. The API is for trusted programmatic integrations and uses simulated credits. No wallet is needed for these deployments.
+The [existing public site](https://retrytoll.sharpcucumber512.chatgpt.site/) stays available during migration. The frontend and API can run separately. The public replay uses recorded development receipts. Custom checks run locally by default. On retrytoll.vercel.app the optional Railway server mode sends the policy and all candidate responses through Vercel to an isolated in-memory simulation. Each approval recomputes the preview. Private task approvals remain operator-only. The API is for trusted programmatic integrations and uses simulated credits. No wallet is needed for these deployments.
 
 ## Vercel
 
@@ -13,7 +13,7 @@ The [public frontend](https://retrytoll.vercel.app/) builds from the repository 
 - `/` shows the decision example.
 - `/trial/` runs new checkout tests, compares the decision and reads local pilot reports.
 - `/workspace/` supports a pause at 3,000 and a completed repair at 5,000 development shannons.
-- `/tasks/` validates JSON locally. Names and summary information stay in that browser's history.
+- `/tasks/` offers local and Railway checks. Verify the proxy with GET /backend/health and POST /backend/v1/preview. No private routes are proxied. Names and summary information stay in that browser's history.
 - `/payments/` displays the private lab capture. The video link redirects to the original hosted MP4. Keep that source online.
 
 The static build does not include database files, lab code or server secrets. No catch-all redirect is needed. Do not point the public build at the private lab. To verify a local export run `python -m unittest tests.test_deployment`. For browser testing see [release checks](RELEASE.md).

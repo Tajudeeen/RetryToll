@@ -27,9 +27,19 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/backend/health",
+      "destination": "https://retrytoll-api-production.up.railway.app/health"
+    },
+    {
+      "source": "/backend/v1/preview",
+      "destination": "https://retrytoll-api-production.up.railway.app/v1/preview"
     }
   ]
 }

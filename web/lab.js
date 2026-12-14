@@ -53,6 +53,7 @@ function draw(){
   const box=get("output"),a=active;
   box.replaceChildren();
   line(box,"h2",a.status);
+  if(a.remote)line(box,"p","Railway · Simulated credits");
   line(box,"p",fmt(a.spent)+" of "+fmt(a.cap)+" credits used · "+fmt(a.cap-a.spent)+" left");
   const bar=line(box,"progress","");
   bar.max=a.cap;bar.value=a.spent;bar.setAttribute("aria-label","Credits used");
@@ -68,7 +69,39 @@ function draw(){
   action(box,"Export report ↓",()=>download(a));
   save();
 }
+get("serverChoice").hidden=location.hostname!=="retrytoll.vercel.app";
+get("engine").onchange=()=>{
+  const remote=get("engine").value==="railway";
+  get("mode").textContent=remote?"Railway preview":"Local checks";
+  get("scope").textContent=remote?
+    "Vercel forwards all responses, required fields and limits to Railway. Each approval replays the example in memory. Use sample data only. Your task name stays here.":
+    "Inputs stay in this tab.";
+};
+get("engine").onchange();
+async function preview(a,approved){
+  const box=get("output");
+  const payload=JSON.stringify({policy:{fields,cap:a.cap,price:a.price,max_calls:a.max,review_after:a.reviewAfter},
+    responses:candidates,approved_through:approved?a.calls.length+1:0});
+  box.textContent="Checking responses on Railway…";
+  get("edit").disabled=true;
+  try{
+    if(new Blob([payload]).size>32768)throw Error("size");
+    const r=await fetch("/backend/v1/preview",{method:"POST",body:payload,credentials:"omit",
+      redirect:"error",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(30000)});
+    if(!r.ok)throw Error(String(r.status));
+    const data=await r.json();
+    if(data.unit!=="simulated credits"||!Array.isArray(data.calls)||!Number.isSafeInteger(data.spent))throw Error();
+    a.calls=data.calls;a.spent=data.spent;a.status=data.status;
+    draw();
+  }catch(err){
+    box.textContent=err.message==="size"?"Reduce the example to under 32 KiB.":
+      err.message==="400"?"Use up to 40 required fields of 100 characters each and check the limits.":
+      "Railway did not return a result. Retry or start another task on this device.";
+    action(box,"Retry on Railway",()=>preview(a,approved));
+  }finally{get("edit").disabled=false}
+}
 function advance(approved){
+  if(active.remote)return preview(active,approved);
   const a=active;
   while(true){
     const n=a.calls.length;
@@ -85,7 +118,7 @@ function advance(approved){
   draw();
 }
 function lock(on){
-  document.querySelectorAll("#create input,textarea").forEach(el=>el.disabled=on);
+  document.querySelectorAll("#create input,#create select,textarea").forEach(el=>el.disabled=on);
   get("edit").hidden=!on;get("run").hidden=on;
 }
 get("create").onsubmit=e=>{
@@ -99,6 +132,7 @@ get("create").onsubmit=e=>{
   active={id:crypto.randomUUID(),name:get("title").value.trim(),time:Date.now(),unit:"simulated credits",
     cap:get("limit").valueAsNumber,price:get("price").valueAsNumber,max:get("maxCalls").valueAsNumber,
     reviewAfter:get("review").valueAsNumber,spent:0,calls:[]};
+  active.remote=!get("serverChoice").hidden && get("engine").value==="railway";
   lock(true);advance(false);
   if(innerWidth<701)get("output").scrollIntoView();
 };

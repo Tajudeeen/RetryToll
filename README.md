@@ -19,7 +19,7 @@ The browser source is in [web](web), the policy implementation in [sdk](sdk), th
 
 | Path | What runs | How costs work |
 | --- | --- | --- |
-| [Custom tasks](https://retrytoll.vercel.app/tasks/) | Check your own JSON candidates locally in the browser | Simulated credits. Set the price, cap, review point and call count. |
+| [Custom tasks](https://retrytoll.vercel.app/tasks/) | Check JSON locally or choose Railway server for an in-memory preview on Vercel | Simulated credits. Set the price, cap, review point and call count. |
 | [Repair workspace](https://retrytoll.vercel.app/workspace/) | Replay a recorded Qwen checkout repair | Saved receipt hashes and simulated charges |
 | [Python SDK](sdk/README.md) | Wrap a fixed-price callback in a local SQLite policy gate | Accounts for the declared charge. The callback controls any real billing. |
 | [HTTP verifier](PROVIDER.md) | A second process quotes and checks a received Fiber invoice before running tests | Fresh private development payments using the checkout coordinator |

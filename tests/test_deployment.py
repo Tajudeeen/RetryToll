@@ -44,6 +44,11 @@ class DeploymentTests(unittest.TestCase):
         self.assertFalse(redirect["permanent"])
         self.assertTrue(redirect["destination"].startswith("https://retrytoll.sharpcucumber512.chatgpt.site/"))
         headers={h["key"]:h["value"] for h in config["headers"][0]["headers"]}
-        self.assertEqual(headers,tomllib.loads(Path("netlify.toml").read_text())["headers"][0]["values"])
+        expected=tomllib.loads(Path("netlify.toml").read_text())["headers"][0]["values"]
+        expected["Content-Security-Policy"]=expected["Content-Security-Policy"].replace("connect-src 'none'", "connect-src 'self'")
+        self.assertEqual(headers,expected)
+        self.assertEqual(config["rewrites"], [
+            {"source":"/backend/"+path,"destination":"https://retrytoll-api-production.up.railway.app/"+path}
+            for path in ("health","v1/preview")])
         from pages import payments
         self.assertIn('href="'+redirect["destination"]+'"',payments(hosted=True))

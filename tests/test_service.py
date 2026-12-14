@@ -29,6 +29,23 @@ class ServiceTest(unittest.TestCase):
             self.assertEqual(dict(headers)["Cache-Control"], "no-store")
         return json.loads(self.app(env, check)[0])
 
+    def test_public_preview(self):
+        path = "/v1/preview"
+        body = dict(policy=self.policy, responses=["{}", "null", '{"ticket":"ok"}'], approved_through=0)
+        result = self.call(200, path, body)
+        self.assertEqual((result["status"], result["spent"]), ("Awaiting approval", 200))
+        result = self.call(200, path, dict(body, approved_through=3))
+        self.assertEqual((result["status"], result["spent"]), ("Passed", 300))
+        self.assertTrue(result["calls"][-1]["approved"])
+        self.assertNotIn("ticket", json.dumps(result))
+        for key, value, status in [("cap", 199, "Budget reached"), ("max_calls", 1, "Check limit reached")]:
+            result = self.call(200, path, dict(body, policy=dict(self.policy, **{key:value})))
+            self.assertEqual((result["status"], result["spent"]), (status, 100))
+        self.assertEqual(self.call(200, self.task+"report", token=self.agent)["spent"], 0)
+        for change in [dict(approved_through=True),dict(task=self.task),dict(responses=["{}"]*101),
+                       dict(responses=["x"*33000]),dict(policy={}),dict(responses=[{}])]:
+            self.call(400, path, dict(body, **change))
+
     def test_isolation(self):
         self.call(200, "/health")
         self.call(401, self.task+"report")

@@ -15,7 +15,7 @@ python -m api.pilot --out run.json
 
 Type `approve` or `reject` when prompted, or press Enter to stop. Use the [reviewer terminal](OPERATIONS.md) for a persistent job. This starts a temporary loopback API, creates a scoped task, launches LangGraph and calls an MCP server over standard input and output. A new agent process replays the task after approval. Each mode is its own operation ID. A completed operation returns its previous result. The temporary database is removed on exit. Use a new output filename each time.
 
-[New run](https://retrytoll.sharpcucumber512.chatgpt.site/trial/) lets you edit prices, run the same decision locally and download cases.json. Pass that file with `--cases cases.json` and set `--cap 300`. Expand **Run with LangGraph and MCP** to inspect run.json. Browser checks run in JavaScript. The Python runner uses a deterministic graph with no LLM or API subscription. Both use simulated credits.
+[New run](https://retrytoll.vercel.app/trial/) lets you edit prices, run the same decision locally and download cases.json. Pass that file with `--cases cases.json` and set `--cap 300`. Expand **Run with LangGraph and MCP** to inspect run.json. Browser checks run in JavaScript. The Python runner uses a deterministic graph with no LLM or API subscription. Both use simulated credits.
 
 Each row is [price in cents, integer discount percent, expected cents]. Use 1–200 unique pairs. Rows stay in the reviewer service in the API path. The task token can retrieve aggregate failures and ledger entries. Use separate machines or operating system identities for untrusted agents. Same-user local processes do not provide security isolation.
 
@@ -53,7 +53,7 @@ Two jobs can reach review with the same spending history and differ on the next 
 
 ## Reproduce the Fiber experiment
 
-[Inspect the checkpoint viewer](https://retrytoll.sharpcucumber512.chatgpt.site/payments/#agent-proof) or [read the capture](evidence/agent-fiber.json). The same LangGraph search and MCP interface run against a private service subclass with a fixed 1,111-case half-up suite. The service ignores custom test selection and permits one assignment. This is a separate exercise from the browser, the simulated pilot and the five-payment Qwen recording.
+[Inspect the checkpoint viewer](https://retrytoll.vercel.app/payments/#agent-proof) or [read the capture](evidence/agent-fiber.json). The same LangGraph search and MCP interface run against a private service subclass with a fixed 1,111-case half-up suite. The service ignores custom test selection and permits one assignment. This is a separate exercise from the browser, the simulated pilot and the five-payment Qwen recording.
 
 Follow the [isolated devnet setup](README.md#reproduce-in-an-isolated-disposable-linux-x86-64-environment) through extraction of the CKB binary. Install the agent dependencies as above. Use a fresh project checkout and a new disposable LAB directory. Run these commands in place of the final run.sh command.
 

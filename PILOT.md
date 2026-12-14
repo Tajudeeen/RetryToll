@@ -24,6 +24,6 @@ Ask an outside verifier operator how it currently quotes, handles failed deliver
 
 ## Collect paired results without uploading client work
 
-Open **Compare costs** on [New run](https://retrytoll.sharpcucumber512.chatgpt.site/trial/). For each job choose which runs passed the same acceptance tests, enter the amounts in one currency and select **Add to pilot**. Record every pair. Use **Undo latest entry** for corrections. Save the report before refreshing. Entries are self-reported and stay in memory until reload. The export contains financial amounts. Obtain consent before sharing even if the customer is unnamed.
+Open **Compare costs** on [New run](https://retrytoll.vercel.app/trial/). For each job choose which runs passed the same acceptance tests, enter the amounts in one currency and select **Add to pilot**. Record every pair. Use **Undo latest entry** for corrections. Save the report before refreshing. Entries are self-reported and stay in memory until reload. The export contains financial amounts. Obtain consent before sharing even if the customer is unnamed.
 
 The report excludes incomplete pairs from net savings and shows missed and recovered fixes separately. Report costs of delayed or unfinished work alongside that figure. Subtract the workspace subscription and any additional channel or support costs before claiming a return on investment. Never extrapolate these examples to a monthly estimate without actual job volume.

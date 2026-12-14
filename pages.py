@@ -16,7 +16,7 @@ def payments(hosted=False):
     foot = shell[shell.index("<footer>"):shell.index('<template id="setup">')]
     raw = (ROOT / "evidence/settlement.json").read_text()
     audit(json.loads(raw))
-    video = '<a href="/demo.mp4">Watch the earlier devnet recording ↗</a>' if hosted else ''
+    video = '<a href="https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4">Watch the earlier devnet recording ↗</a>' if hosted else ''
     body = """
 <main>
 <div class="workspaceHead">

@@ -1,11 +1,11 @@
 # RetryToll | Budgeted checkout repair
 [Review and recovery](OPERATIONS.md) · [Deployment guide](DEPLOY.md) · [Private API client](api/client.py)
 
-[Try the replay](https://retrytoll.sharpcucumber512.chatgpt.site) · [Watch the live devnet recording](https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4) · [Judge walkthrough](SUBMISSION.md)
+[Try the replay](https://retrytoll.vercel.app) · [Watch the live devnet recording](https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4) · [Judge walkthrough](SUBMISSION.md)
 
 RetryToll gives an engineering lead a decision before a coding agent buys another test run. The agency can set a cap, examine failures and authorise one more purchase.
 
-**Start here.** [Run your own price tests](https://retrytoll.sharpcucumber512.chatgpt.site/trial/) and try stopping after two failures. Compare the result with an automatic runner. Then [inspect the agent payments](https://retrytoll.sharpcucumber512.chatgpt.site/payments/#agent-proof). The browser uses simulated credits. In a separate [reproducible LangGraph and MCP experiment](AGENT.md), the same search settled three verifier invoices through a private Fiber channel funded on CKB. Run `python -m api.fiber_audit` to check the capture offline.
+**Start here.** [Run your own price tests](https://retrytoll.vercel.app/trial/) and try stopping after two failures. Compare the result with an automatic runner. Then [inspect the agent payments](https://retrytoll.vercel.app/payments/#agent-proof). The browser uses simulated credits. In a separate [reproducible LangGraph and MCP experiment](AGENT.md), the same search settled three verifier invoices through a private Fiber channel funded on CKB. Run `python -m api.fiber_audit` to check the capture offline.
 
 A human review can skip a useless check or miss a working fix. The [comparison](AGENT.md#measure-the-tradeoff) shows both outcomes. The buyer and provider in the lab share one operator. The [pilot plan](PILOT.md) describes what remains to be tested with customers.
 
@@ -19,8 +19,8 @@ The browser source is in [web](web), the policy implementation in [sdk](sdk), th
 
 | Path | What runs | How costs work |
 | --- | --- | --- |
-| [Custom tasks](https://retrytoll.sharpcucumber512.chatgpt.site/tasks/) | Check your own JSON candidates locally in the browser | Simulated credits. Set the price, cap, review point and call count. |
-| [Repair workspace](https://retrytoll.sharpcucumber512.chatgpt.site/workspace/) | Replay a recorded Qwen checkout repair | Saved receipt hashes and simulated charges |
+| [Custom tasks](https://retrytoll.vercel.app/tasks/) | Check your own JSON candidates locally in the browser | Simulated credits. Set the price, cap, review point and call count. |
+| [Repair workspace](https://retrytoll.vercel.app/workspace/) | Replay a recorded Qwen checkout repair | Saved receipt hashes and simulated charges |
 | [Python SDK](sdk/README.md) | Wrap a fixed-price callback in a local SQLite policy gate | Accounts for the declared charge. The callback controls any real billing. |
 | [HTTP verifier](PROVIDER.md) | A second process quotes and checks a received Fiber invoice before running tests | Fresh private development payments using the checkout coordinator |
 
@@ -28,7 +28,7 @@ The custom task sample has two incomplete tickets. Select **Check responses**, r
 
 ## Try the workspace
 
-On the [homepage](https://retrytoll.sharpcucumber512.chatgpt.site/), try pausing or approving the example. Open the [workspace](https://retrytoll.sharpcucumber512.chatgpt.site/workspace/) and choose **Full run**. When two fixes fail, check the amount available and approve or leave the job paused. **Run history** reopens stored assignments. **Payments** opens the full earlier capture on the hosted page. **Compare costs** includes reviewer time and uses only the amounts you enter. See the [pilot protocol](PILOT.md) for what constitutes a fair comparison.
+On the [homepage](https://retrytoll.vercel.app/), try pausing or approving the example. Open the [workspace](https://retrytoll.vercel.app/workspace/) and choose **Full run**. When two fixes fail, check the amount available and approve or leave the job paused. **Run history** reopens stored assignments. **Payments** opens the full earlier capture on the hosted page. **Compare costs** includes reviewer time and uses only the amounts you enter. See the [pilot protocol](PILOT.md) for what constitutes a fair comparison.
 
 ## Latest provider run
 
@@ -42,7 +42,7 @@ Run `python audit.py evidence/provider-run.json` for the newer [separate-process
 
 ## Follow the money
 
-Open [Payments](https://retrytoll.sharpcucumber512.chatgpt.site/payments/) from the workspace. Compare the interrupted hold, approval and completed repair. Expand either provider to match its off-chain receipts with the balance changes on a channel funded on CKB. [Download the capture](evidence/settlement.json) or run `python audit.py` to check it offline.
+Open [Payments](https://retrytoll.vercel.app/payments/) from the workspace. Compare the interrupted hold, approval and completed repair. Expand either provider to match its off-chain receipts with the balance changes on a channel funded on CKB. [Download the capture](evidence/settlement.json) or run `python audit.py` to check it offline.
 
 | Recorded checkpoint | Model received | Verifier received | Payer spent |
 | --- | ---: | ---: | ---: |

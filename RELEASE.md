@@ -2,10 +2,10 @@
 
 ## Judge path
 
-1. [Home](https://retrytoll.sharpcucumber512.chatgpt.site/) shows the spending decision. The example uses no wallet.
-2. [Workspace](https://retrytoll.sharpcucumber512.chatgpt.site/workspace/) replays a recorded repair. Use 6,000, keep the job paused, reopen it and approve. Download the patch and report. Compare with the 2,000 stop.
-3. [Payments](https://retrytoll.sharpcucumber512.chatgpt.site/payments/) shows the complete recorded run, regardless of the selected replay cap. Compare the interrupted hold, approval and final balances.
-4. [Custom tasks](https://retrytoll.sharpcucumber512.chatgpt.site/tasks/) checks candidate responses supplied by the visitor. The pricing is simulated. Export a report and search for the task name.
+1. [Home](https://retrytoll.vercel.app/) shows the spending decision. The example uses no wallet.
+2. [Workspace](https://retrytoll.vercel.app/workspace/) replays a recorded repair. Use 6,000, keep the job paused, reopen it and approve. Download the patch and report. Compare with the 2,000 stop.
+3. [Payments](https://retrytoll.vercel.app/payments/) shows the complete recorded run, regardless of the selected replay cap. Compare the interrupted hold, approval and final balances.
+4. [Custom tasks](https://retrytoll.vercel.app/tasks/) checks candidate responses supplied by the visitor. The pricing is simulated. Export a report and search for the task name.
 5. The [original recording](https://retrytoll.sharpcucumber512.chatgpt.site/demo.mp4) shows the earlier local checkout and Fiber exercise. The newer HTTP verifier, SDK and custom task form are documented separately.
 
 ## Release checks

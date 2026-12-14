@@ -4,12 +4,12 @@
 
 | Where | What changes | Who controls the decision |
 | --- | --- | --- |
-| [Workspace](https://retrytoll.sharpcucumber512.chatgpt.site/workspace/) | Recorded repairs and browser history | Visitor |
-| [New run](https://retrytoll.sharpcucumber512.chatgpt.site/trial/) | New tests with simulated credits | Visitor |
+| [Workspace](https://retrytoll.vercel.app/workspace/) | Recorded repairs and browser history | Visitor |
+| [New run](https://retrytoll.vercel.app/trial/) | New tests with simulated credits | Visitor |
 | [Private API](DEPLOY.md) | SQLite policy and simulated charges | Reviewer with an operator token |
 | [Fiber lab](AGENT.md) | Private CKB-funded channels, a Fiber ledger and an agent ledger | Local reviewer or explicit scripted test |
 
-The public pages never receive operator credentials. The [payment viewer](https://retrytoll.sharpcucumber512.chatgpt.site/payments/#recovery) shows previous network runs.
+The public pages never receive operator credentials. The [payment viewer](https://retrytoll.vercel.app/payments/#recovery) shows previous network runs.
 
 ## Review a pending request
 

@@ -2,6 +2,10 @@
 
 The [existing public site](https://retrytoll.sharpcucumber512.chatgpt.site/) stays available during migration. The frontend and API can run separately. The public replay uses recorded development receipts and the custom checker runs in the browser. Neither sends user inputs to Railway. The API is for trusted programmatic integrations and uses simulated credits. No wallet is needed for these deployments.
 
+## Vercel
+
+The [public frontend](https://retrytoll.vercel.app/) builds from the repository root on main. Use the Other preset. The [Vercel configuration](vercel.json) runs `python3 export_demo.py dist`, publishes dist, sets browser headers and redirects /demo.mp4 to the original recording. Keep the original video host online. The static frontend needs no credentials. Keep the private API and all reviewer credentials separate.
+
 ## Netlify
 
 [Import the GitHub repository into Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/Tajudeeen/RetryToll). Use the repository root on main. The committed [netlify.toml](netlify.toml) sets the build to `python export_demo.py dist` and publishes only `dist`. No environment credentials are needed. Choose a site name that Netlify confirms is available. Verify all five routes directly after publishing.

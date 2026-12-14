@@ -34,3 +34,16 @@ class DeploymentTests(unittest.TestCase):
         sources = {s.split()[1] for s in contents if s.startswith("COPY ")}
         self.assertEqual(sources, {"api/requirements.txt", "api/service.py", "sdk/retrytoll.py"})
         self.assertIn("api.service:create_app()", json.loads(contents[-1][4:])[-1])
+
+    def test_vercel_static_release(self):
+        config=json.loads(Path("vercel.json").read_text())
+        self.assertEqual(config["buildCommand"],"python3 export_demo.py dist")
+        self.assertEqual(config["outputDirectory"],"dist")
+        redirect=config["redirects"][0]
+        self.assertEqual(redirect["source"],"/demo.mp4")
+        self.assertFalse(redirect["permanent"])
+        self.assertTrue(redirect["destination"].startswith("https://retrytoll.sharpcucumber512.chatgpt.site/"))
+        headers={h["key"]:h["value"] for h in config["headers"][0]["headers"]}
+        self.assertEqual(headers,tomllib.loads(Path("netlify.toml").read_text())["headers"][0]["values"])
+        from pages import payments
+        self.assertIn('href="'+redirect["destination"]+'"',payments(hosted=True))

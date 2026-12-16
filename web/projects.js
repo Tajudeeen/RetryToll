@@ -21,7 +21,8 @@ function example(){
 let raw=null,projects,p,t,temporary=false
 try{raw=localStorage.getItem(key);projects=raw?JSON.parse(raw):[example()];if(!projects?.[0]?.tasks)throw Error()}
 catch{projects=[example()];temporary=true}
-p=location.hash==='#sample'?projects[0]:projects.find(x=>x.id===location.hash.slice(1))||projects.at(-1);t=p.tasks.find(x=>x.pending)||p.tasks[0]
+const showVerification=location.hash==='#verify'
+p=showVerification||location.hash==='#sample'?projects[0]:projects.find(x=>x.id===location.hash.slice(1))||projects.at(-1);t=showVerification&&p.tasks[1]||p.tasks.find(x=>x.pending)||p.tasks[0]
 function stats(){
   const paid=sum(p.tasks,spent),reserved=sum(p.tasks,held)
   return {paid,reserved,left:p.budget-paid-reserved,profit:p.value-p.other-paid}
@@ -222,3 +223,4 @@ function render(){
   }
 }
 notice('');render()
+if(showVerification)$('fiber').scrollIntoView()

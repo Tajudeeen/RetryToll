@@ -1,0 +1,134 @@
+{
+  "job": "test-3dd8be4bcf6c4daaa845b682e9dd0eba",
+  "client": "scripted MCP",
+  "approval": "scripted operator CLI",
+  "provider": "local HTTP verifier",
+  "steps": [
+    {
+      "status": "checked",
+      "examples": [
+        [
+          101,
+          1,
+          100,
+          99
+        ],
+        [
+          101,
+          2,
+          99,
+          98
+        ],
+        [
+          101,
+          3,
+          98,
+          97
+        ]
+      ],
+      "failed": 500,
+      "payment": "0x3ef23f9dae88440654eef0eba06f7af7858a8fda48f28dd6b067a0e98ca2fa86",
+      "total": 1111,
+      "expression": "n * (100 - p) // 100",
+      "unit": "dev shannons",
+      "spent": 1000,
+      "available": 2000,
+      "held": 0
+    },
+    {
+      "status": "cached",
+      "examples": [
+        [
+          101,
+          1,
+          100,
+          99
+        ],
+        [
+          101,
+          2,
+          99,
+          98
+        ],
+        [
+          101,
+          3,
+          98,
+          97
+        ]
+      ],
+      "failed": 500,
+      "payment": "0x3ef23f9dae88440654eef0eba06f7af7858a8fda48f28dd6b067a0e98ca2fa86",
+      "total": 1111,
+      "expression": "n * (100 - p) // 100",
+      "unit": "dev shannons",
+      "spent": 1000,
+      "available": 2000,
+      "held": 0
+    },
+    {
+      "status": "checked",
+      "examples": [
+        [
+          101,
+          51,
+          49,
+          50
+        ],
+        [
+          101,
+          52,
+          48,
+          49
+        ],
+        [
+          101,
+          53,
+          47,
+          48
+        ]
+      ],
+      "failed": 383,
+      "payment": "0xa001e0b3be26d1710b044b927107c21fd2c23a3a31e35434e6d1f661d29049f7",
+      "total": 1111,
+      "expression": "n - n * p // 100",
+      "unit": "dev shannons",
+      "spent": 2000,
+      "available": 1000,
+      "held": 0
+    },
+    {
+      "status": "stopped",
+      "reason": "Operator approval required",
+      "expression": "(n * (100 - p) + 50) // 100",
+      "unit": "dev shannons",
+      "spent": 2000,
+      "available": 1000,
+      "held": 0
+    },
+    {
+      "status": "checked",
+      "examples": [],
+      "failed": 0,
+      "payment": "0x0dc8391f8e47067145a94eb70e4107b076dd064fd540d8f7b8bd4172057feb35",
+      "total": 1111,
+      "expression": "(n * (100 - p) + 50) // 100",
+      "unit": "dev shannons",
+      "spent": 3000,
+      "available": 0,
+      "held": 0
+    },
+    {
+      "status": "cached",
+      "examples": [],
+      "failed": 0,
+      "payment": "0x0dc8391f8e47067145a94eb70e4107b076dd064fd540d8f7b8bd4172057feb35",
+      "total": 1111,
+      "expression": "(n * (100 - p) + 50) // 100",
+      "unit": "dev shannons",
+      "spent": 3000,
+      "available": 0,
+      "held": 0
+    }
+  ]
+}

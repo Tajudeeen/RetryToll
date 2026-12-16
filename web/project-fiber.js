@@ -17,7 +17,7 @@ function renderFiber(){
     node(panel,'h3','3,000 dev shannons maximum')
     node(panel,'p','Each delivered report costs 1,000, even when tests fail. Review after two reports.')
     if(p.sample){
-      node(panel,'p','Replay saved receipts. No new payments.')
+      node(panel,'p','A 105¢ item with 10% off should cost 95¢. The old code charges 94¢. Replay the saved receipts without sending money.')
       add('Replay two reports',()=>commit(()=>{
         t.fiber={...labCapture,payments:labCapture.payments.slice(0,2),state:'review',source:'recorded'}
       }),true)
@@ -54,6 +54,7 @@ function renderFiber(){
       add('Stop replay',()=>commit(()=>{f.state='stopped'}))
     }else{
       node(panel,'p',f.state==='passed'?'All 1,111 tests passed on the third report.':'Stopped after two reports. 1,000 unspent. No passing fix.')
+      if(f.state==='passed')tryCheckout(panel)
       if(p.sample)add('Restart replay',()=>commit(()=>{delete t.fiber}))
     }
   }
@@ -63,6 +64,13 @@ function renderFiber(){
   node(place,'a','See both project runs ↗','tiny').href='https://github.com/Tajudeeen/RetryToll/blob/main/PROJECTS.md#end-to-end-evidence'
   if(!p.sample)node(place,'br','')
   if(!p.sample)node(place,'a','Set up the private lab ↗').href='https://github.com/Tajudeeen/RetryToll/blob/main/PROJECTS.md#fiber-checkout'
+  const guide=node(place,'details','')
+  node(guide,'summary','Check a formula from your coding agent')
+  node(guide,'p','From the repository, run this local simulation. Change the formula to try another fix. Identical checks reuse the first report.','tiny')
+  const command=node(guide,'code',"python -m api.proposals --job shop --check 'n*(100-p)//100'")
+  command.style.overflowWrap='anywhere'
+  node(guide,'p','Use n for cents and p for percent off. After two reports, only the operator can approve the third.','tiny')
+  node(guide,'a','See MCP setup and payment evidence ↗').href='https://github.com/Tajudeeen/RetryToll/blob/main/PROPOSALS.md'
   $('fiberFile').onchange=importFiber
 }
 
@@ -92,4 +100,37 @@ async function importFiber(event){
   }catch{
     $('fiberMessage').textContent='Receipt mismatched, duplicated or incomplete. Check your local ledger. No new payment was requested.'
   }
+}
+
+// Local illustration of the same rounding rule. No provider request or charge.
+function tryCheckout(panel){
+  const box=node(panel,'div','','box')
+  node(box,'h3','Try the fix on your own price')
+  node(box,'p','Local calculation · no payment','tiny')
+  const fields=node(box,'div','','row')
+  function field(title,value,max){
+    const label=node(fields,'label',title)
+    const input=node(label,'input','')
+    Object.assign(input,{type:'number',value,min:0,max,step:1,required:true})
+    input.oninput=update
+    return input
+  }
+  const cents=field('Price in cents',105,99999999)
+  const percent=field('Discount (%)',10,100)
+  const result=node(box,'p','')
+  result.setAttribute('aria-live','polite')
+  function update(){
+    if(!cents.validity.valid||!percent.validity.valid){
+      result.textContent='Enter whole cents from 0 to 99,999,999 and a whole discount from 0 to 100%.'
+      return
+    }
+    const amount=cents.valueAsNumber*(100-percent.valueAsNumber)
+    const old=Math.floor(amount/100),fixed=Math.floor((amount+50)/100)
+    result.textContent='Before: '+old+'¢ · Fixed: '+fixed+'¢. '+(old===fixed?'Both methods agree here.':'The old code dropped a cent.')
+  }
+  update()
+  const download=node(box,'a','Download checkout.py ↓')
+  download.download='checkout.py'
+  download.href='data:text/plain;charset=utf-8,'+encodeURIComponent(
+    'def checkout(n, p):\n    """Return discounted cents. n is whole cents and p is a whole percent from 0 to 100."""\n    return (n * (100 - p) + 50) // 100\n')
 }

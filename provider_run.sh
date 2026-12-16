@@ -10,7 +10,9 @@ trap 'kill "$pid" 2>/dev/null || true' EXIT
 for _ in {1..20};do
   kill -0 "$pid"
   if python -c 'import socket;socket.create_connection(("127.0.0.1",8793),1).close()' 2>/dev/null; then
-    if [[ "${1:-}" == "--agent" ]]; then
+    if [[ "${1:-}" == "--proposals" ]]; then
+      python smoke_proposals.py --devnet
+    elif [[ "${1:-}" == "--agent" ]]; then
       shift
       python -m api.fiber_trial "$@"
     else

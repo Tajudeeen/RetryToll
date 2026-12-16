@@ -3,6 +3,7 @@
 
 [Try the replay](https://retrytoll.vercel.app) · [Watch the project demo](https://www.youtube.com/watch?v=GMDUIVMwXaE) · [Judge walkthrough](SUBMISSION.md)
 [Benchmark results and limits](benchmark/README.md) · [Try the private checkout workflow](PROJECTS.md#fiber-checkout)
+[Check your own checkout formula](PROPOSALS.md) · [Replay Fiber receipts and download the fix](https://retrytoll.vercel.app/projects/#verify) · [Scripted MCP run with three private Fiber payments](evidence/proposals.json)
 
 **[Review a $500 client job](https://retrytoll.vercel.app/projects/#sample)**. Two deployment attempts timed out. See how a third attempt would affect the remaining budget, or stop and inspect the logs. The sample is fictional. The [local project ledger and optional OpenRouter adapter](PROJECTS.md) track USD. The new [Fiber checkout](PROJECTS.md#fiber-checkout) attaches a recorded replay or local devnet receipts to the selected task in a separate unit.
 

@@ -25,8 +25,7 @@ with sync_playwright() as p:
     page.goto(origin + "/trial/#no-match")
     page.click("#execute")
     assert "cannot fix" in page.inner_text("#signalText")
-    assert page.is_hidden("#research")
-    page.click("#stopTrial")
+    assert page.inner_text("#status")=="Invalid target"
     page.click("#research summary")
     answers = dict(role="agency", overrun="no", intent="current")
     for name, value in answers.items():
@@ -36,5 +35,18 @@ with sync_playwright() as p:
     page.click("#sendFeedback")
     page.locator("#feedback").wait_for(state="hidden")
     assert sent == [answers]
+    def project_page(route):
+        return route.fulfill(body=Path('dist/projects/index.html').read_text(),content_type='text/html')
+
+    page.route(origin+'/projects/',project_page)
+    page.goto(origin+'/projects/')
+    assert page.is_hidden('#research')
+    page.get_by_role('button',name='Stop here').click()
+    page.click('#research summary')
+    for name,value in answers.items():
+        page.select_option('#'+name,value=value)
+    assert len(sent)==1
+    page.click('#sendFeedback')
+    page.locator('#feedback').wait_for(state='hidden')
+    assert sent==[answers, answers]
     browser.close()
-    print("Opt-in feedback passed against the intercepted endpoint")

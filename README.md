@@ -1,8 +1,10 @@
 # RetryToll | Budgeted checkout repair
 [Review and recovery](OPERATIONS.md) · [Deployment guide](DEPLOY.md) · [Private API client](api/client.py)
 
-[Try the replay](https://retrytoll.vercel.app) · [Watch the live devnet recording](https://www.youtube.com/watch?v=EIKrsci6Uzg) · [Judge walkthrough](SUBMISSION.md)
-**[Review a $500 client job](https://retrytoll.vercel.app/projects/#sample)**. Two deployment attempts timed out. See how a third attempt would affect the remaining budget, or stop and inspect the logs. The sample is fictional. The [local project ledger and optional OpenRouter adapter](PROJECTS.md) came after the video. They track USD separately from the private Fiber demo.
+[Try the replay](https://retrytoll.vercel.app) · [Watch the project demo](https://www.youtube.com/watch?v=GMDUIVMwXaE) · [Judge walkthrough](SUBMISSION.md)
+[Benchmark results and limits](benchmark/README.md) · [Try the private checkout workflow](PROJECTS.md#fiber-checkout)
+
+**[Review a $500 client job](https://retrytoll.vercel.app/projects/#sample)**. Two deployment attempts timed out. See how a third attempt would affect the remaining budget, or stop and inspect the logs. The sample is fictional. The [local project ledger and optional OpenRouter adapter](PROJECTS.md) track USD. The new [Fiber checkout](PROJECTS.md#fiber-checkout) attaches a recorded replay or local devnet receipts to the selected task in a separate unit.
 
 
 RetryToll helps freelancers and small agencies decide when to stop paying for coding agent retries on fixed-price jobs.
@@ -14,7 +16,7 @@ A human review can skip a useless check or miss a working fix. The [comparison](
 ## Two minutes to test the decision
 
 1. Open [a repair that can succeed](https://retrytoll.vercel.app/trial/#review). Run the checks, save the review, refresh and resume. Stop to see the missed fix. Run again and approve to download the Python patch.
-2. Try [an impossible price](https://retrytoll.vercel.app/trial/#no-match). Inspect the conflicting row. Stopping here avoids the final 100 simulated credits. A simple automated precheck could also catch this contradiction.
+2. Try [an impossible price](https://retrytoll.vercel.app/trial/#no-match). Inspect the conflicting row. The range check blocks this run before the first purchase.
 3. [Check the separate Fiber recording](https://retrytoll.vercel.app/payments/). Compare both channel balances before and after settlement and use the mismatch test. The receipts belong to the recorded lab job. Your local run creates no invoice.
 
 ## Verify the build
@@ -27,6 +29,7 @@ The browser source is in [web](web), the policy implementation in [sdk](sdk), th
 
 | Path | What runs | How costs work |
 | --- | --- | --- |
+| [Client projects](PROJECTS.md) | Track USD by task and inspect a recorded or imported Fiber verification | USD and dev shannons are separate. The browser sends no payment. |
 | [Custom tasks](https://retrytoll.vercel.app/tasks/) | Check JSON locally or choose Railway server for an in-memory preview on Vercel | Simulated credits. Set the price, cap, review point and call count. |
 | [Repair workspace](https://retrytoll.vercel.app/workspace/) | Replay a recorded Qwen checkout repair | Saved receipt hashes and simulated charges |
 | [Python SDK](sdk/README.md) | Wrap a fixed-price callback in a local SQLite policy gate | Accounts for the declared charge. The callback controls any real billing. |
@@ -73,7 +76,7 @@ bash dev.sh bash local_agent.sh --settlement
 python audit.py settlement.json
 ```
 
-For recorded model proposals with fresh devnet payments, use `bash dev.sh bash -ec 'python channels.py && python settlement.py'` instead. Both exercises stop a child after a hold arrives, recover it and automatically decline then approve the repair. A new run produces new hashes. The hosted inspector uses the newer Qwen capture. The video, local Python replay and original comparison use the earlier experiment.
+For recorded model proposals with fresh devnet payments, use `bash dev.sh bash -ec 'python channels.py && python settlement.py'` instead. Both exercises stop a child after a hold arrives, recover it and automatically decline then approve the repair. A new run produces new hashes. The hosted inspector uses the newer Qwen capture. The earlier video, local Python replay and original comparison use the earlier experiment. The latest demo covers Projects, checkout tests and recorded agent payments.
 
 The offline audit reruns the oracle and checks five receipt records, cancellation and channel deltas for consistency. It cannot authenticate a private chain. The original RPCs are only available while running a lab.
 

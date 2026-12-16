@@ -28,3 +28,5 @@ cases.json
 /receipt*.json
 /response.json
 /retrytoll-project*.json
+/fiber-request*.json
+/fiber-receipt*.json

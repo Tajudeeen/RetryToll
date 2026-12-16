@@ -46,3 +46,9 @@ Use one anonymous row per consenting participant. Ask permission separately befo
 | --- | --- | --- | --- | --- | --- | --- |
 
 No interview data has been entered. Leave unknown values blank.
+
+## Fieldwork status, 16 December 2026
+
+One informal reviewer could not identify the intended customer. This prompted the fixed-price project view. The reviewer did not report an amount lost or agree to pay. The Railway HTTP logs available for 13 December 06:10 to 16 December 05:30 UTC showed zero successful POST requests to /v1/feedback with status 201. This is a bounded log observation. It cannot establish how many people used the interface. No interviews or revenue are claimed.
+
+The opt-in questions now appear after a decision on the [sample project](https://retrytoll.vercel.app/projects/#sample) as well as the checkout trial. Both feed the same aggregate counters. An answer about a second job is a stated intention. Enter actual follow-up work separately in the interview table above. No automatic survey submissions are permitted in release tests.

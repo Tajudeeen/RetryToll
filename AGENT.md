@@ -38,7 +38,7 @@ printf nearest | python api/client.py approve --task "$RETRYTOLL_TASK" --operati
 
 ## Measure the tradeoff
 
-Run `python trial_bench.py`. Both policies search the same rules using the same quote, cap and cache. The numbers below are simulated credits.
+Run `python trial_bench.py` for the original comparison without prechecks. The browser and new API task creation now reject out-of-range expected prices before a purchase. See the [frozen comparison](benchmark/README.md). Both policies search the same rules using the same quote, cap and cache. The numbers below are simulated credits.
 
 | Test | Automatic | Stop at review | Approve |
 | --- | --- | --- | --- |

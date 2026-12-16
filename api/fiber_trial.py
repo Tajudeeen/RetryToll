@@ -85,7 +85,7 @@ def recover_trial(folder):
         return gate.report()
 
 
-def exercise(folder, scripted=False):
+def exercise(folder, scripted=False, record_stop=False):
     operator = secrets.token_hex(32)
     app = LabService(folder / "agent.sqlite", operator)
     with make_server("127.0.0.1", 0, app) as server:
@@ -113,19 +113,25 @@ def exercise(folder, scripted=False):
         proposal = dict(operation="nearest",candidate="nearest")
         if request(url,data["agent_token"],path+"approve",proposal)[0]!=403:
             raise RuntimeError("Agent permissions failed")
+        stopped = False
         if not scripted:
             from api.reviewer import decide
             if not decide(url,operator,app.authorized):
-                server.shutdown()
-                return None
-        status, reviewed = request(url,operator,path+"approve",proposal) if scripted else request(
-            url,data["agent_token"],path+"check",proposal)
-        if status != 200 or not reviewed["result"]["valid"]:
-            raise RuntimeError("Review failed")
-        final = run()
-        after = inspect_channel(3,0)
-        if final["result"] != reviewed["result"] or final["report"] != reviewed["report"]:
-            raise RuntimeError("Restart changed the ledger")
+                if not record_stop:
+                    server.shutdown()
+                    return None
+                stopped = True
+                final = None
+                after = inspect_channel(3,0)
+        if not stopped:
+            status, reviewed = request(url,operator,path+"approve",proposal) if scripted else request(
+                url,data["agent_token"],path+"check",proposal)
+            if status != 200 or not reviewed["result"]["valid"]:
+                raise RuntimeError("Review failed")
+            final = run()
+            after = inspect_channel(3,0)
+            if final["result"] != reviewed["result"] or final["report"] != reviewed["report"]:
+                raise RuntimeError("Restart changed the ledger")
         server.shutdown()
     receipts = []
     job = Coordinator(folder/"fiber.sqlite",3000)
@@ -136,7 +142,7 @@ def exercise(folder, scripted=False):
             receipts.append(dict(mode=mode,hash=h,invoice=invoice["status"],payer=payer["status"],
                                  amount=int(invoice["invoice"]["amount"],16),fee=int(payer["fee"],16),
                                  failed=json.loads(raw)["failed"]))
-    return dict(before=before,paused=paused,after=after,receipts=receipts,
+    return dict(before=before,paused=paused,after=after,receipts=receipts,stopped=stopped,
                 review=first,completion=final,agent_approval_status=403)
 
 

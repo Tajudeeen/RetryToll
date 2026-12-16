@@ -50,6 +50,10 @@ def validate_policy(policy):
             n, p, expected = row
             if not (0 <= expected <= n <= 10**9 and 0 <= p <= 100):
                 raise ValueError()
+            # No supported rounding rule can produce a price outside this interval.
+            raw = n * (100 - p)
+            if not raw // 100 <= expected <= (raw + 99) // 100:
+                raise ValueError("Expected price outside the possible rounding range")
         if len({tuple(row[:2]) for row in cases}) != len(cases):
             raise ValueError()
         return

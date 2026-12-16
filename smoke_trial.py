@@ -33,8 +33,8 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('#scenario').selectedIndex===2")
     page.click("#execute")
     assert "cannot fix" in page.inner_text("#signalText")
-    page.click("#stopTrial")
-    assert "avoided 100" in page.inner_text("#compare")
+    assert page.inner_text("#total").startswith("0 /")
+    assert "avoided 300" in page.inner_text("#compare")
     page.select_option("#scenario",index=3)
     page.click("#execute")
     assert page.inner_text("#status")=="Budget reached"

@@ -30,6 +30,15 @@ with sync_playwright() as playwright:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         if os.getenv('CAPTURE'):
             page.screenshot(path=f'/tmp/project{width}.png')
+        action('Replay two reports').click()
+        assert '2,000 / 3,000' in page.inner_text('#fiber')
+        action('Stop replay').click()
+        assert '1,000 unspent' in page.inner_text('#fiber')
+        action('Restart replay').click()
+        action('Replay two reports').click()
+        action('Replay approval').click()
+        page.get_by_text('All 1,111 tests passed', exact=False).wait_for()
+        assert '$32.00' in page.inner_text('#totals')
         action('Stop here').click()
         action('Reopen task').wait_for()
         assert '$32.00' in page.inner_text('#totals')
@@ -40,6 +49,35 @@ with sync_playwright() as playwright:
         submit(name='Pilot', value='100', other='25', budget='5')
         page.click('#add')
         submit(name='Checkout', limit='1')
+        with page.expect_download() as job:
+            action('Create devnet request').click()
+        request = json.loads(job.value.path().read_text())
+        from api.project_fiber import receipt
+        from pathlib import Path
+        capture = json.loads(Path('evidence/agent-fiber.json').read_text())
+        def send_fiber():
+            data = receipt(request,capture)
+            page.set_input_files('#fiberFile',dict(name='test.json',mimeType='application/json',
+                                                  buffer=json.dumps(data).encode()))
+        send_fiber()
+        page.locator('#fiberMessage').get_by_text('Receipt mismatched',exact=False).wait_for()
+        for i,r in enumerate(capture['receipts']):
+            new='0x'+str(i+1)*64
+            r['hash']=new
+            capture['completion']['report']['calls'][i]['payment']=new
+            if i<2:
+                capture['review']['report']['calls'][i]['payment']=new
+            else:
+                capture['completion']['result']['payment']=new
+        send_fiber()
+        page.get_by_text('All 1,111 tests passed',exact=False).wait_for()
+        page.reload()
+        assert '3,000 / 3,000' in page.inner_text('#fiber')
+        with page.expect_download() as report:
+            page.click('#export')
+        exported=json.loads(report.value.path().read_text())
+        assert len(exported['project']['tasks'][0]['fiber']['payments'])==3
+        assert exported['summary']['paid']==0
         action('Log charge').click()
         submit(cost='0.75', outcome='Timeout')
         action('Plan next call').click()

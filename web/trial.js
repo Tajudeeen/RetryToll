@@ -63,11 +63,14 @@ function baseline() {
   return {spent,passed:false}
 }
 // A rounding rule can never escape the floor/ceiling interval.
-function explain(){
-  const conflict=rows.find(([n,p,y])=>{
+function conflictRow(){
+  return rows.find(([n,p,y])=>{
     const exact=n*(100-p)
     return y<Math.floor(exact/100)||y>Math.ceil(exact/100)
   })
+}
+function explain(){
+  const conflict=conflictRow()
   el('signal').dataset.blocked=String(!!conflict)
   el('signalTitle').textContent=conflict?'Check the brief before paying again':'The failures are different'
   if(conflict){
@@ -96,17 +99,21 @@ function render() {
     Passed:['All supplied tests passed','The Python fix covers your examples. Check other boundary cases before using it.'],
     'No match':['No rule passed','Check your expected prices or investigate a different discount policy.'],
     'Budget reached':['Next check blocked','The next test costs 100 credits. Edit the budget to start a new run.'],
+    'Invalid target':['No checks purchased','Correct the expected price and run again. The comparison below skips this free precheck.'],
     Stopped:['Stopped by reviewer','The final rule was skipped. No passing fix was delivered.']
   }
   ;[el('action').textContent,el('detail').textContent]=descriptions[phase]
   el('choices').hidden=!pending
-  el('signal').hidden=el('hold').hidden=!pending
-  if(pending)explain()
+  el('hold').hidden=!pending
+  el('signal').hidden=!pending && phase!=='Invalid target'
+  if(pending||phase==='Invalid target')explain()
+  if(phase==='Invalid target')el('signalTitle').textContent='This price is outside the rounding range'
   el('research').hidden=location.hostname!=='retrytoll.vercel.app'||pending||phase==='Ready'
   el('saveState').textContent=''
-  const impossible=rows.some(([n,p,y])=>y<Math.floor(n*(100-p)/100)||y>Math.ceil(n*(100-p)/100))
+  const impossible=!!conflictRow()
   el('contrast').href=impossible?'#review':'#no-match'
   el('contrast').textContent=impossible?'Try a repair that needs the last check →':'Try a repair no rule can fix →'
+  el('saveCases').disabled=phase==='Invalid target'
   el('outcomes').hidden=pending || phase==='Ready'
   el('patchTrial').hidden=!passed
   if(!el('outcomes').hidden){
@@ -121,7 +128,14 @@ function save(name,data){
 }
 el('scenario').onchange=example
 for(const id of ['cases','budget'])el(id).oninput=()=>{el('scenario').selectedIndex=4;reset()}
-el('execute').onclick=()=>{if(prepare())advance()}
+el('execute').onclick=()=>{
+  if(!prepare())return
+  if(!conflictRow())return advance()
+  phase='Invalid target'
+  render()
+  el('decision').focus({preventScroll:true})
+  if(innerWidth<=700)el('decision').scrollIntoView({block:'start'})
+}
 el('approveTrial').onclick=()=>{if(phase==='Review')advance()}
 el('stopTrial').onclick=()=>{if(phase==='Review'){phase='Stopped';render()}}
 el('trialExport').onclick=()=>save('review.json',JSON.stringify({unit:'simulated credits',phase,cap,calls,automatic:baseline()},null,2))
@@ -194,21 +208,7 @@ el('resumeTrial').onclick=()=>{
     if(prepare())advance()
   }catch{el('saveState').textContent='Cannot resume this snapshot. Try a new run.'}
 }
-el('feedback').onsubmit=async event=>{
-  event.preventDefault()
-  const button=el('sendFeedback')
-  if(button.disabled)return
-  button.disabled=true
-  el('thanks').textContent='Sending…'
-  try{
-    const answers=Object.fromEntries(['role','overrun','intent'].map(id=>[id,el(id).value]))
-    const response=await fetch('/backend/v1/feedback',{method:'POST',credentials:'omit',redirect:'error',
-      headers:{'Content-Type':'application/json'},body:JSON.stringify(answers),signal:AbortSignal.timeout(30000)})
-    if(response.status!==201||!(await response.json()).recorded)throw Error()
-    el('feedback').hidden=true
-    el('thanks').textContent='Thanks. Your answers have been counted.'
-  }catch{el('thanks').textContent='No confirmation received. Your run is unaffected.';button.disabled=false}
-}
+/*feedback*/
 function choose(){
   const index=['#review','#first','#no-match','#cap'].indexOf(location.hash)
   if(index<0)return

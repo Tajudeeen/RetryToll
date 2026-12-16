@@ -1,0 +1,401 @@
+[
+  {
+    "capture": {
+      "before": {
+        "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+        "channel": "0x1a7c31ddbfc390c8b5dd1ed0e5793d5de347256da51ac51845875a248415203d",
+        "provider": 3,
+        "outpoint": {
+          "tx_hash": "0xd095bd2d95699812facf162ef8ad84011145d700e04be6ad8005d67b1fad9c34",
+          "index": "0x0"
+        },
+        "block": "0xe4fdd857c8375d5301490bf0bb127395a79cea3ef1276f2620ef07606efacb64",
+        "height": 79,
+        "capacity": 60000000000,
+        "payer": 40000000000,
+        "receiver": 0
+      },
+      "paused": {
+        "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+        "channel": "0x1a7c31ddbfc390c8b5dd1ed0e5793d5de347256da51ac51845875a248415203d",
+        "provider": 3,
+        "outpoint": {
+          "tx_hash": "0xd095bd2d95699812facf162ef8ad84011145d700e04be6ad8005d67b1fad9c34",
+          "index": "0x0"
+        },
+        "block": "0xe4fdd857c8375d5301490bf0bb127395a79cea3ef1276f2620ef07606efacb64",
+        "height": 79,
+        "capacity": 60000000000,
+        "payer": 39999998000,
+        "receiver": 2000
+      },
+      "after": {
+        "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+        "channel": "0x1a7c31ddbfc390c8b5dd1ed0e5793d5de347256da51ac51845875a248415203d",
+        "provider": 3,
+        "outpoint": {
+          "tx_hash": "0xd095bd2d95699812facf162ef8ad84011145d700e04be6ad8005d67b1fad9c34",
+          "index": "0x0"
+        },
+        "block": "0xe4fdd857c8375d5301490bf0bb127395a79cea3ef1276f2620ef07606efacb64",
+        "height": 79,
+        "capacity": 60000000000,
+        "payer": 39999997000,
+        "receiver": 3000
+      },
+      "receipts": [
+        {
+          "mode": "down",
+          "hash": "0xb6a0c1a84bafa1d169119a17b7d59fed1ac5229b570c3cd6b4fa99dd5eaaacd1",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 500
+        },
+        {
+          "mode": "up",
+          "hash": "0x4ad1a614f2812e74c2abc44e322c6437aba0756fb564ab33875ddc4ec11378a9",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 383
+        },
+        {
+          "mode": "nearest",
+          "hash": "0x59253c9557f32632f79a1aeaee2010cff28fc5cbc8b7d5bd0942b01e4264ec4b",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 0
+        }
+      ],
+      "stopped": false,
+      "review": {
+        "error": "Operator approval required",
+        "report": {
+          "task": "2763f56a7eb463004c3fb7c5c61c9e92",
+          "unit": "dev shannons",
+          "cap": 3000,
+          "max_calls": 3,
+          "review_after": 2,
+          "spent": 2000,
+          "held": 0,
+          "available": 1000,
+          "calls": [
+            {
+              "operation": "down",
+              "tool": "checkout-v1",
+              "digest": "de3ab95e50ad3796e3f0bf7b1ac9c2f97956f21c26db026dda5277ffe7294e34",
+              "cost": 1000,
+              "decision": "automatic",
+              "state": "completed",
+              "started": 1797401399,
+              "elapsed_ms": 470,
+              "payment": "0xb6a0c1a84bafa1d169119a17b7d59fed1ac5229b570c3cd6b4fa99dd5eaaacd1",
+              "failed": 500,
+              "total": 1111
+            },
+            {
+              "operation": "up",
+              "tool": "checkout-v1",
+              "digest": "5cc8d1cb43ae1748bf72fa3376dee404ffb2b5276db89b45976f5435183ee710",
+              "cost": 1000,
+              "decision": "automatic",
+              "state": "completed",
+              "started": 1797401400,
+              "elapsed_ms": 433,
+              "payment": "0x4ad1a614f2812e74c2abc44e322c6437aba0756fb564ab33875ddc4ec11378a9",
+              "failed": 383,
+              "total": 1111
+            }
+          ],
+          "reviews": [
+            {
+              "operation": "nearest",
+              "tool": "checkout-v1",
+              "digest": "65dd68ea150d30fa14b1a41ebe376c8f5bf155619ab528db2e58ee5e0eb7c6e7",
+              "cost": 1000,
+              "requested": 1797401400,
+              "status": "pending"
+            }
+          ]
+        },
+        "mode": "nearest"
+      },
+      "completion": {
+        "result": {
+          "failed": 0,
+          "payment": "0x59253c9557f32632f79a1aeaee2010cff28fc5cbc8b7d5bd0942b01e4264ec4b",
+          "total": 1111,
+          "valid": true
+        },
+        "report": {
+          "task": "2763f56a7eb463004c3fb7c5c61c9e92",
+          "unit": "dev shannons",
+          "cap": 3000,
+          "max_calls": 3,
+          "review_after": 2,
+          "spent": 3000,
+          "held": 0,
+          "available": 0,
+          "calls": [
+            {
+              "operation": "down",
+              "tool": "checkout-v1",
+              "digest": "de3ab95e50ad3796e3f0bf7b1ac9c2f97956f21c26db026dda5277ffe7294e34",
+              "cost": 1000,
+              "decision": "automatic",
+              "state": "completed",
+              "started": 1797401399,
+              "elapsed_ms": 470,
+              "payment": "0xb6a0c1a84bafa1d169119a17b7d59fed1ac5229b570c3cd6b4fa99dd5eaaacd1",
+              "failed": 500,
+              "total": 1111
+            },
+            {
+              "operation": "up",
+              "tool": "checkout-v1",
+              "digest": "5cc8d1cb43ae1748bf72fa3376dee404ffb2b5276db89b45976f5435183ee710",
+              "cost": 1000,
+              "decision": "automatic",
+              "state": "completed",
+              "started": 1797401400,
+              "elapsed_ms": 433,
+              "payment": "0x4ad1a614f2812e74c2abc44e322c6437aba0756fb564ab33875ddc4ec11378a9",
+              "failed": 383,
+              "total": 1111
+            },
+            {
+              "operation": "nearest",
+              "tool": "checkout-v1",
+              "digest": "65dd68ea150d30fa14b1a41ebe376c8f5bf155619ab528db2e58ee5e0eb7c6e7",
+              "cost": 1000,
+              "decision": "approved",
+              "state": "completed",
+              "started": 1797401400,
+              "elapsed_ms": 430,
+              "payment": "0x59253c9557f32632f79a1aeaee2010cff28fc5cbc8b7d5bd0942b01e4264ec4b",
+              "failed": 0,
+              "total": 1111
+            }
+          ],
+          "reviews": [
+            {
+              "operation": "nearest",
+              "tool": "checkout-v1",
+              "digest": "65dd68ea150d30fa14b1a41ebe376c8f5bf155619ab528db2e58ee5e0eb7c6e7",
+              "cost": 1000,
+              "requested": 1797401400,
+              "status": "approved"
+            }
+          ]
+        },
+        "mode": "nearest"
+      },
+      "agent_approval_status": 403
+    },
+    "receipt": {
+      "request": {
+        "format": "retrytoll-fiber-1",
+        "cap": 3000,
+        "project": "bcac7a3d-f800-492c-8f97-9c19e1997da5",
+        "task": "67e69036-4d4e-41fe-bf14-59ad719081ff",
+        "operation": "de32da86-0b0d-452d-9e4b-e9bff5eae934"
+      },
+      "payments": [
+        {
+          "mode": "down",
+          "hash": "0xb6a0c1a84bafa1d169119a17b7d59fed1ac5229b570c3cd6b4fa99dd5eaaacd1",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 500
+        },
+        {
+          "mode": "up",
+          "hash": "0x4ad1a614f2812e74c2abc44e322c6437aba0756fb564ab33875ddc4ec11378a9",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 383
+        },
+        {
+          "mode": "nearest",
+          "hash": "0x59253c9557f32632f79a1aeaee2010cff28fc5cbc8b7d5bd0942b01e4264ec4b",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 0
+        }
+      ],
+      "funding": {
+        "tx_hash": "0xd095bd2d95699812facf162ef8ad84011145d700e04be6ad8005d67b1fad9c34",
+        "index": "0x0"
+      },
+      "channel": "0x1a7c31ddbfc390c8b5dd1ed0e5793d5de347256da51ac51845875a248415203d",
+      "state": "passed"
+    }
+  },
+  {
+    "capture": {
+      "before": {
+        "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+        "channel": "0x1a7c31ddbfc390c8b5dd1ed0e5793d5de347256da51ac51845875a248415203d",
+        "provider": 3,
+        "outpoint": {
+          "tx_hash": "0xd095bd2d95699812facf162ef8ad84011145d700e04be6ad8005d67b1fad9c34",
+          "index": "0x0"
+        },
+        "block": "0xe4fdd857c8375d5301490bf0bb127395a79cea3ef1276f2620ef07606efacb64",
+        "height": 79,
+        "capacity": 60000000000,
+        "payer": 39999997000,
+        "receiver": 3000
+      },
+      "paused": {
+        "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+        "channel": "0x1a7c31ddbfc390c8b5dd1ed0e5793d5de347256da51ac51845875a248415203d",
+        "provider": 3,
+        "outpoint": {
+          "tx_hash": "0xd095bd2d95699812facf162ef8ad84011145d700e04be6ad8005d67b1fad9c34",
+          "index": "0x0"
+        },
+        "block": "0xe4fdd857c8375d5301490bf0bb127395a79cea3ef1276f2620ef07606efacb64",
+        "height": 79,
+        "capacity": 60000000000,
+        "payer": 39999995000,
+        "receiver": 5000
+      },
+      "after": {
+        "genesis": "0x94ace61b1135ccfeafe58addfbf55b9135e661f79cc1c24fe897f76ad824ef19",
+        "channel": "0x1a7c31ddbfc390c8b5dd1ed0e5793d5de347256da51ac51845875a248415203d",
+        "provider": 3,
+        "outpoint": {
+          "tx_hash": "0xd095bd2d95699812facf162ef8ad84011145d700e04be6ad8005d67b1fad9c34",
+          "index": "0x0"
+        },
+        "block": "0xe4fdd857c8375d5301490bf0bb127395a79cea3ef1276f2620ef07606efacb64",
+        "height": 79,
+        "capacity": 60000000000,
+        "payer": 39999995000,
+        "receiver": 5000
+      },
+      "receipts": [
+        {
+          "mode": "down",
+          "hash": "0x31a85a4339a9152f728828995e5d031e7f0e391bbac41fc43594fa1199013353",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 500
+        },
+        {
+          "mode": "up",
+          "hash": "0x325bed47641f37458c4187ce47113c79eeb72c13b425747ae548e3b8a979e34a",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 383
+        }
+      ],
+      "stopped": true,
+      "review": {
+        "error": "Operator approval required",
+        "report": {
+          "task": "4ffa5c932365db77408fd00cb6a9791c",
+          "unit": "dev shannons",
+          "cap": 3000,
+          "max_calls": 3,
+          "review_after": 2,
+          "spent": 2000,
+          "held": 0,
+          "available": 1000,
+          "calls": [
+            {
+              "operation": "down",
+              "tool": "checkout-v1",
+              "digest": "de3ab95e50ad3796e3f0bf7b1ac9c2f97956f21c26db026dda5277ffe7294e34",
+              "cost": 1000,
+              "decision": "automatic",
+              "state": "completed",
+              "started": 1797401406,
+              "elapsed_ms": 478,
+              "payment": "0x31a85a4339a9152f728828995e5d031e7f0e391bbac41fc43594fa1199013353",
+              "failed": 500,
+              "total": 1111
+            },
+            {
+              "operation": "up",
+              "tool": "checkout-v1",
+              "digest": "5cc8d1cb43ae1748bf72fa3376dee404ffb2b5276db89b45976f5435183ee710",
+              "cost": 1000,
+              "decision": "automatic",
+              "state": "completed",
+              "started": 1797401406,
+              "elapsed_ms": 420,
+              "payment": "0x325bed47641f37458c4187ce47113c79eeb72c13b425747ae548e3b8a979e34a",
+              "failed": 383,
+              "total": 1111
+            }
+          ],
+          "reviews": [
+            {
+              "operation": "nearest",
+              "tool": "checkout-v1",
+              "digest": "65dd68ea150d30fa14b1a41ebe376c8f5bf155619ab528db2e58ee5e0eb7c6e7",
+              "cost": 1000,
+              "requested": 1797401407,
+              "status": "pending"
+            }
+          ]
+        },
+        "mode": "nearest"
+      },
+      "completion": null,
+      "agent_approval_status": 403
+    },
+    "receipt": {
+      "request": {
+        "format": "retrytoll-fiber-1",
+        "cap": 3000,
+        "project": "bcac7a3d-f800-492c-8f97-9c19e1997da5",
+        "task": "9ec47c3f-7f6c-4572-91b5-7dcd7b1fac99",
+        "operation": "522ff051-672f-49cc-a9a6-4393798995c6"
+      },
+      "payments": [
+        {
+          "mode": "down",
+          "hash": "0x31a85a4339a9152f728828995e5d031e7f0e391bbac41fc43594fa1199013353",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 500
+        },
+        {
+          "mode": "up",
+          "hash": "0x325bed47641f37458c4187ce47113c79eeb72c13b425747ae548e3b8a979e34a",
+          "invoice": "Paid",
+          "payer": "Success",
+          "amount": 1000,
+          "fee": 0,
+          "failed": 383
+        }
+      ],
+      "funding": {
+        "tx_hash": "0xd095bd2d95699812facf162ef8ad84011145d700e04be6ad8005d67b1fad9c34",
+        "index": "0x0"
+      },
+      "channel": "0x1a7c31ddbfc390c8b5dd1ed0e5793d5de347256da51ac51845875a248415203d",
+      "state": "stopped"
+    }
+  }
+]

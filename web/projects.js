@@ -173,6 +173,9 @@ function render(){
   const detail=$('detail'),ledger=$('ledger')
   for(const box of [detail,ledger,$('actions')])box.replaceChildren()
   $('stage').textContent=t?.pending?'Spending decision':'Task details'
+  $('research').hidden=location.hostname!=='retrytoll.vercel.app'||!t||
+    !(t.stopped||t.fiber?.payments?.length===3||t.fiber?.state==='stopped'||t.log.some(r=>r.at))
+  renderFiber()
   $('taskName').textContent=t?.name||'No task selected'
   if(!t){node(detail,'p','Allocate part of the AI budget to a task. You can log existing charges or review a new call.');return}
   const q=t.pending,room=t.limit-spent(t)-held(t)

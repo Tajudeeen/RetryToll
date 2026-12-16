@@ -1,0 +1,151 @@
+task,policy,state,spent,repeats,reviews,failed_approvals,matched,missed,matched_savings
+1-floor,uncached,passed,100,0,0,0,1,0,0
+1-floor,cached,passed,100,0,0,0,1,0,0
+1-floor,review,passed,100,0,0,0,1,0,0
+1-floor,precheck,passed,100,0,0,0,1,0,0
+1-floor,always_stop,passed,100,0,0,0,1,0,0
+1-ceiling,uncached,passed,300,1,0,0,1,0,-100
+1-ceiling,cached,passed,200,0,0,0,1,0,0
+1-ceiling,review,passed,200,0,0,0,1,0,0
+1-ceiling,precheck,passed,200,0,0,0,1,0,0
+1-ceiling,always_stop,passed,200,0,0,0,1,0,0
+1-nearest,uncached,passed,400,1,0,0,1,0,-100
+1-nearest,cached,passed,300,0,0,0,1,0,0
+1-nearest,review,passed,300,0,1,0,1,0,0
+1-nearest,precheck,passed,300,0,0,0,1,0,0
+1-nearest,always_stop,paused,200,0,1,0,0,1,0
+1-outside,uncached,no match,400,1,0,0,0,0,0
+1-outside,cached,no match,300,0,0,0,0,0,0
+1-outside,review,paused,200,0,1,0,0,0,0
+1-outside,precheck,impossible,0,0,0,0,0,0,0
+1-outside,always_stop,paused,200,0,1,0,0,0,0
+1-inconsistent,uncached,no match,400,1,0,0,0,0,0
+1-inconsistent,cached,no match,300,0,0,0,0,0,0
+1-inconsistent,review,no match,300,0,1,1,0,0,0
+1-inconsistent,precheck,no match,300,0,0,0,0,0,0
+1-inconsistent,always_stop,paused,200,0,1,0,0,0,0
+2-floor,uncached,passed,100,0,0,0,1,0,0
+2-floor,cached,passed,100,0,0,0,1,0,0
+2-floor,review,passed,100,0,0,0,1,0,0
+2-floor,precheck,passed,100,0,0,0,1,0,0
+2-floor,always_stop,passed,100,0,0,0,1,0,0
+2-ceiling,uncached,passed,300,1,0,0,1,0,-100
+2-ceiling,cached,passed,200,0,0,0,1,0,0
+2-ceiling,review,passed,200,0,0,0,1,0,0
+2-ceiling,precheck,passed,200,0,0,0,1,0,0
+2-ceiling,always_stop,passed,200,0,0,0,1,0,0
+2-nearest,uncached,passed,400,1,0,0,1,0,-100
+2-nearest,cached,passed,300,0,0,0,1,0,0
+2-nearest,review,passed,300,0,1,0,1,0,0
+2-nearest,precheck,passed,300,0,0,0,1,0,0
+2-nearest,always_stop,paused,200,0,1,0,0,1,0
+2-outside,uncached,no match,400,1,0,0,0,0,0
+2-outside,cached,no match,300,0,0,0,0,0,0
+2-outside,review,paused,200,0,1,0,0,0,0
+2-outside,precheck,impossible,0,0,0,0,0,0,0
+2-outside,always_stop,paused,200,0,1,0,0,0,0
+2-inconsistent,uncached,no match,400,1,0,0,0,0,0
+2-inconsistent,cached,no match,300,0,0,0,0,0,0
+2-inconsistent,review,no match,300,0,1,1,0,0,0
+2-inconsistent,precheck,no match,300,0,0,0,0,0,0
+2-inconsistent,always_stop,paused,200,0,1,0,0,0,0
+3-floor,uncached,passed,100,0,0,0,1,0,0
+3-floor,cached,passed,100,0,0,0,1,0,0
+3-floor,review,passed,100,0,0,0,1,0,0
+3-floor,precheck,passed,100,0,0,0,1,0,0
+3-floor,always_stop,passed,100,0,0,0,1,0,0
+3-ceiling,uncached,passed,300,1,0,0,1,0,-100
+3-ceiling,cached,passed,200,0,0,0,1,0,0
+3-ceiling,review,passed,200,0,0,0,1,0,0
+3-ceiling,precheck,passed,200,0,0,0,1,0,0
+3-ceiling,always_stop,passed,200,0,0,0,1,0,0
+3-nearest,uncached,passed,400,1,0,0,1,0,-100
+3-nearest,cached,passed,300,0,0,0,1,0,0
+3-nearest,review,passed,300,0,1,0,1,0,0
+3-nearest,precheck,passed,300,0,0,0,1,0,0
+3-nearest,always_stop,paused,200,0,1,0,0,1,0
+3-outside,uncached,no match,400,1,0,0,0,0,0
+3-outside,cached,no match,300,0,0,0,0,0,0
+3-outside,review,paused,200,0,1,0,0,0,0
+3-outside,precheck,impossible,0,0,0,0,0,0,0
+3-outside,always_stop,paused,200,0,1,0,0,0,0
+3-inconsistent,uncached,no match,400,1,0,0,0,0,0
+3-inconsistent,cached,no match,300,0,0,0,0,0,0
+3-inconsistent,review,no match,300,0,1,1,0,0,0
+3-inconsistent,precheck,no match,300,0,0,0,0,0,0
+3-inconsistent,always_stop,paused,200,0,1,0,0,0,0
+4-floor,uncached,passed,100,0,0,0,1,0,0
+4-floor,cached,passed,100,0,0,0,1,0,0
+4-floor,review,passed,100,0,0,0,1,0,0
+4-floor,precheck,passed,100,0,0,0,1,0,0
+4-floor,always_stop,passed,100,0,0,0,1,0,0
+4-ceiling,uncached,passed,300,1,0,0,1,0,-100
+4-ceiling,cached,passed,200,0,0,0,1,0,0
+4-ceiling,review,passed,200,0,0,0,1,0,0
+4-ceiling,precheck,passed,200,0,0,0,1,0,0
+4-ceiling,always_stop,passed,200,0,0,0,1,0,0
+4-nearest,uncached,cap,300,1,0,0,0,1,0
+4-nearest,cached,passed,300,0,0,0,1,0,0
+4-nearest,review,passed,300,0,1,0,1,0,0
+4-nearest,precheck,passed,300,0,0,0,1,0,0
+4-nearest,always_stop,paused,200,0,1,0,0,1,0
+4-outside,uncached,cap,300,1,0,0,0,0,0
+4-outside,cached,no match,300,0,0,0,0,0,0
+4-outside,review,paused,200,0,1,0,0,0,0
+4-outside,precheck,impossible,0,0,0,0,0,0,0
+4-outside,always_stop,paused,200,0,1,0,0,0,0
+4-inconsistent,uncached,cap,300,1,0,0,0,0,0
+4-inconsistent,cached,no match,300,0,0,0,0,0,0
+4-inconsistent,review,no match,300,0,1,1,0,0,0
+4-inconsistent,precheck,no match,300,0,0,0,0,0,0
+4-inconsistent,always_stop,paused,200,0,1,0,0,0,0
+5-floor,uncached,passed,100,0,0,0,1,0,0
+5-floor,cached,passed,100,0,0,0,1,0,0
+5-floor,review,passed,100,0,0,0,1,0,0
+5-floor,precheck,passed,100,0,0,0,1,0,0
+5-floor,always_stop,passed,100,0,0,0,1,0,0
+5-ceiling,uncached,cap,200,1,0,0,0,1,0
+5-ceiling,cached,passed,200,0,0,0,1,0,0
+5-ceiling,review,passed,200,0,0,0,1,0,0
+5-ceiling,precheck,passed,200,0,0,0,1,0,0
+5-ceiling,always_stop,passed,200,0,0,0,1,0,0
+5-nearest,uncached,cap,200,1,0,0,0,0,0
+5-nearest,cached,cap,200,0,0,0,0,0,0
+5-nearest,review,cap,200,0,0,0,0,0,0
+5-nearest,precheck,cap,200,0,0,0,0,0,0
+5-nearest,always_stop,cap,200,0,0,0,0,0,0
+5-outside,uncached,cap,200,1,0,0,0,0,0
+5-outside,cached,cap,200,0,0,0,0,0,0
+5-outside,review,cap,200,0,0,0,0,0,0
+5-outside,precheck,impossible,0,0,0,0,0,0,0
+5-outside,always_stop,cap,200,0,0,0,0,0,0
+5-inconsistent,uncached,cap,200,1,0,0,0,0,0
+5-inconsistent,cached,cap,200,0,0,0,0,0,0
+5-inconsistent,review,cap,200,0,0,0,0,0,0
+5-inconsistent,precheck,cap,200,0,0,0,0,0,0
+5-inconsistent,always_stop,cap,200,0,0,0,0,0,0
+6-floor,uncached,cap,0,0,0,0,0,0,0
+6-floor,cached,cap,0,0,0,0,0,0,0
+6-floor,review,cap,0,0,0,0,0,0,0
+6-floor,precheck,cap,0,0,0,0,0,0,0
+6-floor,always_stop,cap,0,0,0,0,0,0,0
+6-ceiling,uncached,cap,0,0,0,0,0,0,0
+6-ceiling,cached,cap,0,0,0,0,0,0,0
+6-ceiling,review,cap,0,0,0,0,0,0,0
+6-ceiling,precheck,cap,0,0,0,0,0,0,0
+6-ceiling,always_stop,cap,0,0,0,0,0,0,0
+6-nearest,uncached,cap,0,0,0,0,0,0,0
+6-nearest,cached,cap,0,0,0,0,0,0,0
+6-nearest,review,cap,0,0,0,0,0,0,0
+6-nearest,precheck,cap,0,0,0,0,0,0,0
+6-nearest,always_stop,cap,0,0,0,0,0,0,0
+6-outside,uncached,cap,0,0,0,0,0,0,0
+6-outside,cached,cap,0,0,0,0,0,0,0
+6-outside,review,cap,0,0,0,0,0,0,0
+6-outside,precheck,impossible,0,0,0,0,0,0,0
+6-outside,always_stop,cap,0,0,0,0,0,0,0
+6-inconsistent,uncached,cap,0,0,0,0,0,0,0
+6-inconsistent,cached,cap,0,0,0,0,0,0,0
+6-inconsistent,review,cap,0,0,0,0,0,0,0
+6-inconsistent,precheck,cap,0,0,0,0,0,0,0
+6-inconsistent,always_stop,cap,0,0,0,0,0,0,0

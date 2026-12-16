@@ -1,3 +1,19 @@
+# Release evidence · 16 December 2026
+
+Use the [updated demo](https://www.youtube.com/watch?v=GMDUIVMwXaE) and [Projects](https://retrytoll.vercel.app/projects/#sample). The original review below is historical.
+
+| Judging criterion | Current evidence | Limit |
+|---|---|---|
+| Functional completeness | [Browser to devnet and back](PROJECTS.md#end-to-end-evidence) | Fixed checkout suite |
+| User flow and experience | [Mobile and desktop paths](smoke_projects.py) | Local files for devnet |
+| Fiber and CKB relevance | [Five project payments](evidence/project-fiber.json) | Private chain, one operator |
+| Technical soundness | [Reconciliation and retry tests](tests/test_project_fiber.py) | Unsigned local reports |
+| User friendliness | [Wallet-free sample](https://retrytoll.vercel.app/projects/#sample) | Independent usability study pending |
+| Market viability | [Target users and pilot](PILOT.md) | No paid adoption documented |
+| Documentation quality | [Setup and recovery](PROJECTS.md) | Requires local Linux for private nodes |
+| Practical usefulness | [Matched costs and missed fixes](benchmark/README.md) | Synthetic cases only |
+| Further development | [Pilot milestones](SUBMISSION.md) | Independent verifier still needed |
+
 # RetryToll mock judging · 13 December 2026
 
 **Verdict.** Worth submitting as a working experiment. The hardest question is why an agency would pay for RetryToll when its runner can already cap spending and reuse results. This run shows a decision the operator can make. It offers no evidence yet that customers value that decision enough to switch.

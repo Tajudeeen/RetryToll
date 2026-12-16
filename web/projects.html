@@ -37,7 +37,7 @@ section p,details p{margin:9px 0}.tiny{font-size:13px}.pill{color:#343ec0;backgr
 #ledger article{border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}
 pre{overflow:auto;font-size:13px;background:var(--navy);color:white;padding:14px;border-radius:10px}
 summary{padding:6px 0}#choice{max-width:min(300px,100%)}#tasks{margin-top:16px}#actions{display:flex;flex-wrap:wrap;gap:9px}
-[hidden]{display:none!important}
+#research select{display:block;width:100%;margin-top:5px}#fiber{overflow-wrap:anywhere}#fiber .row{justify-content:flex-start}#fiber summary{font-size:13px}#fiber output{display:block;color:#833e11} [hidden]{display:none!important}
 @media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.grid>div{display:contents}.grid section{min-width:0}.grid.has-task #decision{order:-1}#totals{grid-template-columns:1fr 1fr;padding:18px}.links{order:3;width:100%;gap:14px;font-size:13px}section{padding:16px}main{padding-top:20px}.task{padding:13px 6px}.task small{font-size:12px}.row{gap:8px}#decision{scroll-margin-top:15px}#note:not(:empty){position:sticky;top:5px;z-index:2}}
 </style>
 <header><nav><a class="brand" href="/"><img src="/retrytoll.svg" alt="">RetryToll</a>
@@ -50,9 +50,10 @@ summary{padding:6px 0}#choice{max-width:min(300px,100%)}#tasks{margin-top:16px}#
 <section id="totals" aria-label="Project financial summary"></section>
 <div class="grid">
 <div><section><div class="row"><h2>Task budgets</h2><button id="add">+ Add task</button></div><p id="allocation"></p><div id="tasks"></div></section>
-<section><h2>Where does Fiber fit?</h2><p>The project ledger tracks dollar costs. A separate lab run used CKB-funded Fiber channels to pay for proposals and verified reports. See how a cancelled payment left both balances unchanged.</p><div class="row"><a href="/workspace/">Replay a repair →</a><a href="/payments/">Inspect Fiber receipts →</a></div></section>
+<section id="fiber" aria-label="Fiber checkout verification"></section>
 </div>
 <div id="review"><section id="decision" tabindex="-1"><div class="kicker" id="stage"></div><h2 id="taskName"></h2><div id="detail"></div><div id="actions"></div><div id="ledger"></div></section>
+<!--feedback-->
 <section><details id="connect"><summary>Use OpenRouter from your computer</summary>
 <p>In your own project, add a task and plan a call. Download a one-call allowance and run the Python adapter locally with your own API key. Import the resulting cost receipt here.</p>
 <p>The dashboard checks your estimate before approval. The adapter uses the approved model once per local database. The provider sets the actual price, which can exceed your estimate. No dollar limits apply to calls outside the adapter.</p>
@@ -63,4 +64,5 @@ summary{padding:6px 0}#choice{max-width:min(300px,100%)}#tasks{margin-top:16px}#
 <footer><b>RetryToll</b><a href="/tasks/">Check JSON</a><a href="https://github.com/Tajudeeen/RetryToll">Source code ↗</a><span>Local project ledger · No wallet needed</span></footer>
 <dialog id="modal"><form id="form"><h2 id="formTitle"></h2><div id="fields"></div><div id="error" role="alert"></div><div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit">Save</button></div></form></dialog>
 <input id="file" type="file" accept=".json" hidden>
+<input id="fiberFile" type="file" accept=".json" hidden>
 <script>/*PROJECTS*/</script></html>

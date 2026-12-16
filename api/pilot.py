@@ -61,7 +61,10 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     cases = json.loads(args.cases.read_text()) if args.cases else [[109,10,98],[105,10,95]]
-    result = pilot(cases, args.cap, args.review)
+    try:
+        result = pilot(cases, args.cap, args.review)
+    except ValueError as exc:
+        parser.error(str(exc) or "Invalid cases or budget")
     raw = json.dumps(result, indent=2)
     if args.out:
         with args.out.open("x") as file:

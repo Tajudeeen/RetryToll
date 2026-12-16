@@ -99,7 +99,7 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(result,self.call(200,path+"check",body,token))
 
     def test_case_validation(self):
-        for cases in [[],[[1,True,1]],[[10,100,11]],[[10,101,5]],[[1,1,1]]*2,[[1,0,1,2]]]:
+        for cases in [[],[[101,50,49]],[[101,50,52]],[[1,True,1]],[[10,100,11]],[[10,101,5]],[[1,1,1]]*2,[[1,0,1,2]]]:
             self.call(400,"/v1/tasks",dict(cap=300,price=100,max_calls=3,
                       review_after=2,cases=cases),self.admin)
 

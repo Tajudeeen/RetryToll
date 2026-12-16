@@ -72,12 +72,20 @@ def trial():
         'href="/trial/"', 'href="/trial/" aria-current="page"'
     ).replace("Connecting…", "Simulated credits")
     foot = shell[shell.index("<footer>"):shell.index('<template id="setup">')]
-    body = (ROOT / "web/trial.html").read_text()
-    script = (ROOT / "web/trial.js").read_text()
+    body = (ROOT / "web/trial.html").read_text().replace("<!--feedback-->", (ROOT/"web/feedback.html").read_text())
+    script = (ROOT / "web/trial.js").read_text().replace("/*feedback*/", (ROOT/"web/feedback.js").read_text())
     return head + body + foot + "<script>" + script + "</script></html>"
 
 
 def projects():
     page = (ROOT / "web/projects.html").read_text()
+    page = page.replace("<!--feedback-->", (ROOT/"web/feedback.html").read_text())
     script = (ROOT / "web/projects.js").read_text()
-    return page.replace("/*PROJECTS*/", script)
+    script += "\n{const el = $;\n" + (ROOT/"web/feedback.js").read_text() + "\n}"
+    from api.fiber_audit import audit as audit_agent
+    capture = json.loads((ROOT / "evidence/agent-fiber.json").read_text())
+    audit_agent(capture)
+    payload = json.dumps(dict(payments=capture["receipts"], channel=capture["before"]["channel"],
+                              funding=capture["before"]["outpoint"])).replace("<", "\\u003c")
+    fiber = (ROOT / "web/project-fiber.js").read_text()
+    return page.replace("/*PROJECTS*/", "const labCapture="+payload+";\n"+fiber+"\n"+script)

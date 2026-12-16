@@ -1,0 +1,422 @@
+[
+  {
+    "id": "1-floor",
+    "cases": [
+      [
+        109,
+        10,
+        98
+      ]
+    ],
+    "cap": 400,
+    "solution": "down"
+  },
+  {
+    "id": "1-ceiling",
+    "cases": [
+      [
+        109,
+        10,
+        99
+      ]
+    ],
+    "cap": 400,
+    "solution": "up"
+  },
+  {
+    "id": "1-nearest",
+    "cases": [
+      [
+        109,
+        10,
+        98
+      ],
+      [
+        105,
+        10,
+        95
+      ]
+    ],
+    "cap": 400,
+    "solution": "nearest"
+  },
+  {
+    "id": "1-outside",
+    "cases": [
+      [
+        105,
+        10,
+        93
+      ]
+    ],
+    "cap": 400,
+    "solution": null
+  },
+  {
+    "id": "1-inconsistent",
+    "cases": [
+      [
+        109,
+        10,
+        99
+      ],
+      [
+        105,
+        10,
+        94
+      ]
+    ],
+    "cap": 400,
+    "solution": null
+  },
+  {
+    "id": "2-floor",
+    "cases": [
+      [
+        209,
+        10,
+        188
+      ]
+    ],
+    "cap": 400,
+    "solution": "down"
+  },
+  {
+    "id": "2-ceiling",
+    "cases": [
+      [
+        209,
+        10,
+        189
+      ]
+    ],
+    "cap": 400,
+    "solution": "up"
+  },
+  {
+    "id": "2-nearest",
+    "cases": [
+      [
+        209,
+        10,
+        188
+      ],
+      [
+        205,
+        10,
+        185
+      ]
+    ],
+    "cap": 400,
+    "solution": "nearest"
+  },
+  {
+    "id": "2-outside",
+    "cases": [
+      [
+        205,
+        10,
+        183
+      ]
+    ],
+    "cap": 400,
+    "solution": null
+  },
+  {
+    "id": "2-inconsistent",
+    "cases": [
+      [
+        209,
+        10,
+        189
+      ],
+      [
+        205,
+        10,
+        184
+      ]
+    ],
+    "cap": 400,
+    "solution": null
+  },
+  {
+    "id": "3-floor",
+    "cases": [
+      [
+        309,
+        10,
+        278
+      ]
+    ],
+    "cap": 400,
+    "solution": "down"
+  },
+  {
+    "id": "3-ceiling",
+    "cases": [
+      [
+        309,
+        10,
+        279
+      ]
+    ],
+    "cap": 400,
+    "solution": "up"
+  },
+  {
+    "id": "3-nearest",
+    "cases": [
+      [
+        309,
+        10,
+        278
+      ],
+      [
+        305,
+        10,
+        275
+      ]
+    ],
+    "cap": 400,
+    "solution": "nearest"
+  },
+  {
+    "id": "3-outside",
+    "cases": [
+      [
+        305,
+        10,
+        273
+      ]
+    ],
+    "cap": 400,
+    "solution": null
+  },
+  {
+    "id": "3-inconsistent",
+    "cases": [
+      [
+        309,
+        10,
+        279
+      ],
+      [
+        305,
+        10,
+        274
+      ]
+    ],
+    "cap": 400,
+    "solution": null
+  },
+  {
+    "id": "4-floor",
+    "cases": [
+      [
+        409,
+        10,
+        368
+      ]
+    ],
+    "cap": 300,
+    "solution": "down"
+  },
+  {
+    "id": "4-ceiling",
+    "cases": [
+      [
+        409,
+        10,
+        369
+      ]
+    ],
+    "cap": 300,
+    "solution": "up"
+  },
+  {
+    "id": "4-nearest",
+    "cases": [
+      [
+        409,
+        10,
+        368
+      ],
+      [
+        405,
+        10,
+        365
+      ]
+    ],
+    "cap": 300,
+    "solution": "nearest"
+  },
+  {
+    "id": "4-outside",
+    "cases": [
+      [
+        405,
+        10,
+        363
+      ]
+    ],
+    "cap": 300,
+    "solution": null
+  },
+  {
+    "id": "4-inconsistent",
+    "cases": [
+      [
+        409,
+        10,
+        369
+      ],
+      [
+        405,
+        10,
+        364
+      ]
+    ],
+    "cap": 300,
+    "solution": null
+  },
+  {
+    "id": "5-floor",
+    "cases": [
+      [
+        509,
+        10,
+        458
+      ]
+    ],
+    "cap": 299,
+    "solution": "down"
+  },
+  {
+    "id": "5-ceiling",
+    "cases": [
+      [
+        509,
+        10,
+        459
+      ]
+    ],
+    "cap": 299,
+    "solution": "up"
+  },
+  {
+    "id": "5-nearest",
+    "cases": [
+      [
+        509,
+        10,
+        458
+      ],
+      [
+        505,
+        10,
+        455
+      ]
+    ],
+    "cap": 299,
+    "solution": "nearest"
+  },
+  {
+    "id": "5-outside",
+    "cases": [
+      [
+        505,
+        10,
+        453
+      ]
+    ],
+    "cap": 299,
+    "solution": null
+  },
+  {
+    "id": "5-inconsistent",
+    "cases": [
+      [
+        509,
+        10,
+        459
+      ],
+      [
+        505,
+        10,
+        454
+      ]
+    ],
+    "cap": 299,
+    "solution": null
+  },
+  {
+    "id": "6-floor",
+    "cases": [
+      [
+        609,
+        10,
+        548
+      ]
+    ],
+    "cap": 99,
+    "solution": "down"
+  },
+  {
+    "id": "6-ceiling",
+    "cases": [
+      [
+        609,
+        10,
+        549
+      ]
+    ],
+    "cap": 99,
+    "solution": "up"
+  },
+  {
+    "id": "6-nearest",
+    "cases": [
+      [
+        609,
+        10,
+        548
+      ],
+      [
+        605,
+        10,
+        545
+      ]
+    ],
+    "cap": 99,
+    "solution": "nearest"
+  },
+  {
+    "id": "6-outside",
+    "cases": [
+      [
+        605,
+        10,
+        543
+      ]
+    ],
+    "cap": 99,
+    "solution": null
+  },
+  {
+    "id": "6-inconsistent",
+    "cases": [
+      [
+        609,
+        10,
+        549
+      ],
+      [
+        605,
+        10,
+        544
+      ]
+    ],
+    "cap": 99,
+    "solution": null
+  }
+]
